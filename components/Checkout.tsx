@@ -79,7 +79,7 @@ export default function Checkout({ locale }: { locale: Locale }) {
   if (ready && rows.length === 0) {
     return (
       <main className="mx-auto max-w-xl px-4 py-24 text-center">
-        <h1 className="font-display text-3xl">{d.cart_empty}</h1>
+        <h1 className="font-serif-d text-5xl">{d.cart_empty}</h1>
         <Link href={`/${locale}#tartas`} className="mt-6 inline-block rounded-full bg-coral px-6 py-3 text-white">{d.back_menu}</Link>
       </main>
     );
@@ -88,7 +88,7 @@ export default function Checkout({ locale }: { locale: Locale }) {
   return (
     <main className="mx-auto grid max-w-5xl gap-8 px-4 py-10 md:grid-cols-5">
       <section className="md:col-span-3">
-        <h1 className="font-display text-3xl">{d.cart}</h1>
+        <h1 className="font-serif-d text-5xl">{d.cart}</h1>
         <ul className="mt-6 divide-y divide-cocoa/10">
           {rows.map(({ l, p }) => (
             <li key={l.key} className="flex gap-4 py-4">
@@ -98,7 +98,7 @@ export default function Checkout({ locale }: { locale: Locale }) {
                 <p className="text-xs text-cocoa/60">
                   {[l.flavour && p.flavours?.find((f) => f.id === l.flavour)?.label[locale], l.inscription && `«${l.inscription}»`].filter(Boolean).join(" · ")}
                 </p>
-                {p.kind === "custom" && <span className="mt-1 inline-block rounded-full bg-blush px-2 py-0.5 text-[10px] track">{d.custom_badge}</span>}
+                {p.kind === "custom" && <span className="mt-1 inline-block rounded-full bg-blush px-2 py-0.5 text-[10px]">{d.custom_badge}</span>}
                 <div className="mt-2 flex items-center gap-3 text-sm">
                   <div className="flex items-center rounded-full border border-cocoa/20">
                     <button className="h-8 w-8" onClick={() => setQty(l.key, l.qty - 1)} aria-label="-">−</button>
@@ -120,15 +120,15 @@ export default function Checkout({ locale }: { locale: Locale }) {
       </section>
 
       <form onSubmit={submit} className="space-y-4 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-cocoa/5 md:col-span-2 md:self-start">
-        <h2 className="font-display text-xl">{d.your_data}</h2>
+        <h2 className="font-serif-d text-3xl">{d.your_data}</h2>
         <input type="text" name="website" value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
-        <label className="block text-sm"><span className="mb-1 block text-xs track text-cocoa/60">{d.name}</span>
+        <label className="block text-sm"><span className="mb-1 block text-xs text-cocoa/60">{d.name}</span>
           <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" maxLength={80} className="w-full rounded-xl border border-cocoa/20 px-4 py-2.5 outline-none focus:border-coral" /></label>
-        <label className="block text-sm"><span className="mb-1 block text-xs track text-cocoa/60">{d.phone}</span>
+        <label className="block text-sm"><span className="mb-1 block text-xs text-cocoa/60">{d.phone}</span>
           <input value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" inputMode="tel" autoComplete="tel" maxLength={24} className="w-full rounded-xl border border-cocoa/20 px-4 py-2.5 outline-none focus:border-coral" /></label>
 
         <div>
-          <p className="mb-1 text-xs track text-cocoa/60">{d.pickup}</p>
+          <p className="mb-1 text-xs text-cocoa/60">{d.pickup}</p>
           <p className="mb-2 text-xs text-cocoa/60">{d.earliest} {leadText}</p>
           <div className="grid grid-cols-2 gap-2">
             <select value={date} onChange={(e) => { setDate(e.target.value); setTime(""); }} aria-label={d.date} className="rounded-xl border border-cocoa/20 bg-white px-3 py-2.5 outline-none focus:border-coral">
@@ -141,7 +141,7 @@ export default function Checkout({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <label className="block text-sm"><span className="mb-1 block text-xs track text-cocoa/60">{d.notes}</span>
+        <label className="block text-sm"><span className="mb-1 block text-xs text-cocoa/60">{d.notes}</span>
           <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} maxLength={500} className="w-full rounded-xl border border-cocoa/20 px-4 py-2.5 outline-none focus:border-coral" /></label>
 
         {needsConfirm && <p className="rounded-xl bg-blush/60 p-3 text-xs">{d.custom_note}</p>}

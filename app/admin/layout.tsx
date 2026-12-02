@@ -4,7 +4,7 @@ export const viewport = { themeColor: "#171210" };
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es">
-      <body className="!bg-[#171210] !text-[#f4ece4]">{children}</body>
+      <body className="!bg-adm-bg !text-adm-ink">{children}</body>
     </html>
   );
 }

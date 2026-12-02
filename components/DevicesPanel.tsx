@@ -48,8 +48,8 @@ export default function DevicesPanel({ onClose }: { onClose: () => void }) {
       <p className="mt-1 text-sm text-white/60">{a.dev_intro}</p>
 
       <form onSubmit={add} className="mt-4 flex flex-wrap gap-2">
-        <input value={label} onChange={(e) => setLabel(e.target.value)} maxLength={40} placeholder={a.dev_name_ph} className="min-w-0 flex-1 rounded-xl border border-white/20 bg-white/5 px-4 py-2.5 outline-none focus:border-[#e8625f]" />
-        <button className="rounded-full bg-[#e8625f] px-5 py-2.5 font-medium text-white">{a.dev_add}</button>
+        <input value={label} onChange={(e) => setLabel(e.target.value)} maxLength={40} placeholder={a.dev_name_ph} className="min-w-0 flex-1 rounded-xl border border-white/20 bg-white/5 px-4 py-2.5 outline-none focus:border-coral" />
+        <button className="rounded-full bg-coral px-5 py-2.5 font-medium text-white">{a.dev_add}</button>
       </form>
       {err && <p className="mt-2 text-sm text-red-400">{err}</p>}
 

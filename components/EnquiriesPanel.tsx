@@ -40,10 +40,10 @@ export default function EnquiriesPanel({ list, mark, lang }: { list: Enquiry[]; 
 function Item({ e, mark, a, fmtDate }: { e: Enquiry; mark: (id: string, h: boolean) => void; a: (typeof AD)["es"]; fmtDate: (d: string) => string }) {
   const row = (k: string, v: string) => v && <p><span className="text-white/50">{k}: </span>{v}</p>;
   return (
-    <article className={`rounded-2xl p-4 ${e.handled ? "bg-white/[0.04] opacity-70 ring-1 ring-white/10" : "bg-[#2a1b19] ring-2 ring-[#e8625f]"}`}>
+    <article className={`rounded-2xl p-4 ${e.handled ? "bg-white/[0.04] opacity-70 ring-1 ring-white/10" : "bg-adm-hot ring-2 ring-coral"}`}>
       <div className="flex items-start justify-between gap-2">
         <p className="text-lg font-medium">{e.name} <span className="ml-1 rounded bg-white/10 px-1.5 py-0.5 align-middle text-[10px] font-normal tracking-wider text-white/60">{(e.locale ?? "es").toUpperCase()}</span></p>
-        <span className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${e.handled ? "bg-white/10 text-white/60" : "bg-[#e8625f] text-white"}`}>{e.handled ? a.enq_done : a.enq_new}</span>
+        <span className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${e.handled ? "bg-white/10 text-white/60" : "bg-coral text-white"}`}>{e.handled ? a.enq_done : a.enq_new}</span>
       </div>
       <p className="mt-2 inline-block rounded-lg bg-white/10 px-3 py-1.5 font-semibold"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="mr-2 inline -mt-0.5 opacity-70" aria-hidden><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>{fmtDate(e.date)}</p>
       <div className="mt-3 space-y-1 text-[15px]">
@@ -52,7 +52,7 @@ function Item({ e, mark, a, fmtDate }: { e: Enquiry; mark: (id: string, h: boole
       {e.message && <p className="mt-3 whitespace-pre-line rounded-lg bg-white/5 p-2.5 text-sm text-white/80">{e.message}</p>}
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm">
         <a className="underline" href={`tel:${e.phone}`}>{e.phone}</a>
-        <a className="text-emerald-300 underline" target="_blank" rel="noreferrer" href={waLink(e.phone, fill(a.enq_wa, { n: e.name }))}>WhatsApp</a>
+        <a className="text-emerald-300 underline" target="_blank" rel="noopener noreferrer" href={waLink(e.phone, fill(a.enq_wa, { n: e.name }))}>WhatsApp</a>
       </div>
       <button onClick={() => mark(e.id, !e.handled)} className={`mt-4 w-full rounded-full px-4 py-2.5 text-sm font-medium ${e.handled ? "border border-white/15 text-white/60" : "bg-emerald-500 text-white"}`}>
         {e.handled ? a.enq_reopen : a.enq_mark}

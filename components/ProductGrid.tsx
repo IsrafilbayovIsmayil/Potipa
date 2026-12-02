@@ -23,18 +23,18 @@ export default function ProductGrid({ category, locale, tone = "dark", kind }: {
   const d = t(locale);
   return (
     <>
-      <div className={`snap-row -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:gap-x-6 md:gap-y-10 md:overflow-visible md:px-0 ${category === "bodas" ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
+      <div className={`snap-row -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:flex-wrap md:justify-center md:gap-x-6 md:gap-y-12 md:overflow-visible md:px-0`}>
         {items.map((p) => (
-          <button key={p.id} onClick={() => setOpen(p)} className="group w-[76vw] max-w-[340px] shrink-0 snap-center text-left md:w-auto md:max-w-none">
+          <button key={p.id} onClick={() => setOpen(p)} className={`group w-[76vw] max-w-[340px] shrink-0 snap-center text-left md:max-w-none ${category === "bodas" ? "md:w-[calc(50%-0.75rem)]" : items.length % 4 === 0 || items.length % 3 === 1 ? "md:w-[calc(25%-1.125rem)]" : "md:w-[calc(33.333%-1rem)]"}`}>
             <Tilt max={7} className="rounded-[30px]">
-              <div className={`relative aspect-[3/4] ${dark ? "bg-roast" : "bg-blush"}`}>
+              <div className={`relative aspect-[3/4] ${dark ? "bg-roast" : "bg-crema"}`}>
                 <Image src={p.image} alt={p.name[locale]} fill sizes="(min-width:768px) 33vw, 76vw" className="object-cover" />
-                <span className="absolute bottom-4 left-4 rounded-full bg-coral px-4 py-2 text-base font-semibold text-cocoa">{priceText(p, locale)}</span>
+                <span className="absolute bottom-4 left-4 rounded-full bg-white px-4 py-2 text-base font-semibold text-cocoa">{priceText(p, locale)}</span>
                 {p.kind === "custom" && <span className="absolute right-3 top-3 rounded-full bg-cocoa/75 px-3 py-1 text-[11px] font-medium text-crema backdrop-blur">{d.custom_badge}</span>}
               </div>
             </Tilt>
-            <h3 className={`mt-4 font-display text-lg leading-snug ${dark ? "text-crema" : "text-cocoa"}`}>{p.name[locale]}</h3>
-            {p.serves && <p className={`mt-0.5 text-sm ${dark ? "text-crema/60" : "text-cocoa/60"}`}>{p.serves[locale]}</p>}
+            <h3 className={`mt-4 font-serif-d text-2xl leading-tight ${dark ? "text-crema" : "text-cocoa"}`}>{p.name[locale]}</h3>
+            <p className={`mt-1 min-h-5 text-sm ${dark ? "text-crema/70" : "text-cocoa/70"}`}>{p.serves ? p.serves[locale] : "\u00a0"}</p>
           </button>
         ))}
       </div>
@@ -72,7 +72,7 @@ export function ProductModal({ p, locale, onClose }: { p: Product; locale: Local
           <div className="flex flex-col gap-4 p-6">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h3 className="font-display text-2xl leading-tight">{p.name[locale]}</h3>
+                <h3 className="font-serif-d text-3xl leading-tight">{p.name[locale]}</h3>
                 {p.serves && <p className="mt-1 text-sm text-cocoa/60">{p.serves[locale]}</p>}
               </div>
               <button onClick={onClose} aria-label="Close" className="rounded-full p-1 text-2xl leading-none text-cocoa/50 hover:text-cocoa">×</button>
@@ -82,7 +82,7 @@ export function ProductModal({ p, locale, onClose }: { p: Product; locale: Local
 
             {p.flavours && (
               <div>
-                <p className="mb-2 text-xs track text-cocoa/60">{d.flavour}</p>
+                <p className="mb-2 text-xs text-cocoa/60">{d.flavour}</p>
                 <div className="flex flex-wrap gap-2">
                   {p.flavours.map((f) => (
                     <button key={f.id} onClick={() => setFlavour(f.id)} className={`rounded-full border px-4 py-1.5 text-sm ${flavour === f.id ? "border-coral bg-coral text-white" : "border-cocoa/20 hover:border-coral"}`}>{f.label[locale]}</button>
@@ -92,7 +92,7 @@ export function ProductModal({ p, locale, onClose }: { p: Product; locale: Local
             )}
             {p.inscription && (
               <label className="block">
-                <span className="mb-2 block text-xs track text-cocoa/60">{d.inscription}</span>
+                <span className="mb-2 block text-xs text-cocoa/60">{d.inscription}</span>
                 <input value={inscription} maxLength={120} onChange={(e) => setInscription(e.target.value)} placeholder={d.inscription_ph} className="w-full rounded-xl border border-cocoa/20 bg-white px-4 py-2.5 outline-none focus:border-coral" />
               </label>
             )}

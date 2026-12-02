@@ -7,8 +7,8 @@ export default function WeddingForm({ locale }: { locale: Locale }) {
   const d = t(locale);
   const [state, setState] = useState<"idle" | "sending" | "ok" | "err">("idle");
   const [err, setErr] = useState("");
-  const input = "w-full rounded-xl border border-black/5 bg-[#f8f6f6] px-4 py-3.5 text-[15px] outline-none transition focus:border-coral focus:bg-white";
-  const label = "mb-1.5 block text-xs font-semibold text-black/55";
+  const input = "w-full rounded-xl border border-black/30 bg-white px-4 py-3.5 text-[15px] outline-none transition focus:border-coral focus:bg-white";
+  const label = "mb-1.5 block text-xs font-semibold text-black/65";
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -26,16 +26,16 @@ export default function WeddingForm({ locale }: { locale: Locale }) {
     return (
       <div className="rounded-3xl bg-white p-8 text-center ring-1 ring-black/10">
         <p className="font-script text-4xl text-coral">{d.w_script}</p>
-        <h3 className="mt-2 text-2xl font-bold">{d.f_ok_t}</h3>
+        <h2 className="mt-2 font-serif-d text-4xl">{d.f_ok_t}</h2>
         <p className="mt-3 text-black/65">{d.f_ok_d}</p>
         <p className="mt-6 text-sm text-black/60">{d.f_photos}</p>
-        <a href={wa} target="_blank" rel="noreferrer" className="mt-3 inline-flex h-12 items-center justify-center rounded-full border border-black/10 px-6 text-sm font-semibold hover:border-gold hover:text-gold">{d.f_photos_cta}</a>
+        <a href={wa} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex h-12 items-center justify-center rounded-full border border-black/10 px-6 text-sm font-semibold hover:border-gold hover:text-gold">{d.f_photos_cta}</a>
       </div>
     );
   }
   return (
     <form onSubmit={submit} className="rounded-3xl bg-white p-6 ring-1 ring-black/10 md:p-9">
-      <h3 className="mb-6 text-xl font-bold">{d.f_title}</h3>
+      <h2 className="mb-8 font-serif-d text-4xl md:text-5xl">{d.f_title}</h2>
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       <div className="grid gap-4 sm:grid-cols-2">
         <div><label className={label} htmlFor="w-name">{d.f_name}</label><input id="w-name" name="name" required minLength={2} autoComplete="name" className={input} /></div>
@@ -45,7 +45,7 @@ export default function WeddingForm({ locale }: { locale: Locale }) {
         <div>
           <label className={label} htmlFor="w-guests">{d.f_guests}</label>
           <select id="w-guests" name="guests" className={input} defaultValue="">
-            <option value="" disabled>—</option>
+            <option value="" disabled>…</option>
             {[d.g1, d.g2, d.g3, d.g4].map((g) => <option key={g} value={g}>{g}</option>)}
           </select>
         </div>
@@ -56,7 +56,7 @@ export default function WeddingForm({ locale }: { locale: Locale }) {
       <button disabled={state === "sending"} className="mt-6 h-14 w-full rounded-xl bg-coral text-base font-bold text-white transition hover:bg-coral-dark disabled:opacity-60">
         {state === "sending" ? d.f_sending : d.f_send}
       </button>
-      <p className="mt-4 text-center text-xs text-black/50">{d.f_photos}</p>
+      <p className="mt-4 text-center text-xs text-black/65">{d.f_photos}</p>
     </form>
   );
 }

@@ -16,7 +16,7 @@ type Slide = {
 export default function HeroScene({ locale }: { locale: Locale }) {
   const d = t(locale);
   const slides: Slide[] = [
-    { script: d.w_script, title: `${d.w_t1} ${d.w_t2}`, scene: "mar", cake: { src: "/img/cut/azul-completa.webp", w: 1021, h: 1400 }, height: [44, 56], href: "#contacto", cta: d.w_cta2 },
+    { script: d.w_script, title: `${d.w_t1} ${d.w_t2}`, scene: "mar", cake: { src: "/img/cut/azul-completa.webp", w: 1020, h: 1364 }, height: [44, 56], href: "#contacto", cta: d.w_cta2 },
     { script: d.hs2, title: d.ht2, scene: "jardin", cake: { src: "/img/cut/boda-100.webp", w: 482, h: 766 }, height: [46, 60], href: "#contacto", cta: d.w_cta2 },
     { script: d.hs3, title: d.ht3, scene: "piedra", cake: { src: "/img/cut/tarta-birthday.webp", w: 453, h: 429 }, height: [30, 40], href: "#contacto", cta: d.w_cta2 },
     { script: d.hs4, title: d.ht4, scene: "vela", cake: { src: "/img/cut/red-velvet.webp", w: 525, h: 546 }, height: [30, 38], href: `/${locale}/tartas`, cta: d.nav_cakes },
@@ -54,7 +54,7 @@ export default function HeroScene({ locale }: { locale: Locale }) {
       onMouseLeave={() => { setPaused(false); root.current?.style.setProperty("--px", "0"); root.current?.style.setProperty("--py", "0"); }}
       onTouchStart={(e) => { sx.current = e.touches[0].clientX; }}
       onTouchEnd={(e) => { if (sx.current == null) return; const dx = e.changedTouches[0].clientX - sx.current; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); sx.current = null; }}
-      className="relative isolate h-[calc(100svh-61px)] min-h-[600px] max-h-[940px] overflow-hidden bg-[#1c1512] text-white [--px:0] [--py:0]"
+      className="relative isolate h-[calc(100svh-61px)] min-h-[600px] max-h-[940px] overflow-hidden bg-stage text-white [--px:0] [--py:0]"
     >
       {slides.map((sl, k) => (
         <div key={k} aria-hidden={k !== i} className={`absolute inset-0 transition-opacity duration-[1300ms] ease-out ${k === i ? "z-10 opacity-100" : "z-0 opacity-0"}`}>
@@ -74,7 +74,7 @@ export default function HeroScene({ locale }: { locale: Locale }) {
                 key={k === i ? `c${i}` : "c"}
                 src={sl.cake.src} alt="" width={sl.cake.w} height={sl.cake.h} priority={k === 0}
                 sizes="(min-width:768px) 40vw, 70vw"
-                className={`relative h-full w-auto max-w-none drop-shadow-[0_18px_24px_rgba(0,0,0,.35)] ${k === i ? "cakein" : ""}`}
+                className={`relative h-full w-auto max-w-none cake-shadow ${k === i ? "cakein" : ""}`}
               />
             </div>
           </div>
@@ -84,12 +84,12 @@ export default function HeroScene({ locale }: { locale: Locale }) {
 
       <div className="relative z-30 mx-auto flex h-full max-w-6xl flex-col px-5 pt-10 md:justify-center md:pt-0">
         <div key={`t${i}`} className="max-w-xl text-center md:-mt-16 md:text-left">
-          <p className="rise font-script text-3xl text-[#f3dcc8] md:text-4xl">{cur.script}</p>
+          <p className="rise font-script text-3xl text-peach md:text-4xl">{cur.script}</p>
           <h1 className="rise mt-1 font-serif-d text-[2.75rem] leading-[1.02] [animation-delay:.08s] sm:text-6xl md:text-7xl lg:text-[5.6rem]">{cur.title}</h1>
           <p className="rise mt-5 hidden max-w-md text-lg leading-relaxed text-white/80 [animation-delay:.16s] md:block">{d.w_sub}</p>
           <div className="rise mt-6 flex justify-center gap-3 [animation-delay:.24s] md:mt-8 md:justify-start">
-            <Link href={cur.href} className="btn bg-white px-7 text-cocoa hover:bg-[#f3dcc8]">{cur.cta}</Link>
-            <span className="hidden sm:inline-flex"><Link href="#tartas" className="btn border border-white/45 px-7 text-white hover:border-white hover:bg-white/10">{d.col_title}</Link></span>
+            <Link href={cur.href} className="btn bg-white px-7 text-cocoa transition-colors hover:bg-peach">{cur.cta}</Link>
+            <span className="hidden sm:inline-flex"><Link href="#tartas" className="btn border border-white/60 px-7 text-white transition-colors hover:border-white hover:bg-white hover:text-cocoa">{d.col_title}</Link></span>
           </div>
         </div>
       </div>
@@ -98,18 +98,18 @@ export default function HeroScene({ locale }: { locale: Locale }) {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 pb-5">
           <div className="flex items-center gap-5">
             {slides.map((_, k) => (
-              <button key={k} onClick={() => go(k)} aria-label={`${k + 1} / ${slides.length}`} aria-current={k === i}
-                className={`text-left text-xs tabular-nums tracking-wider transition ${k === i ? "text-white" : "text-white/45 hover:text-white/80"}`}>
+              <button key={k} onClick={() => go(k)} aria-label={`${String(k + 1).padStart(2, "0")} de ${String(slides.length).padStart(2, "0")}`} aria-current={k === i}
+                className={`group min-h-11 py-2.5 text-left text-xs tabular-nums transition-colors ${k === i ? "text-white" : "text-white/60 hover:text-white"}`}>
                 {String(k + 1).padStart(2, "0")}
-                <span className="mt-1.5 block h-px w-8 overflow-hidden bg-white/25 md:w-12">
+                <span className="mt-1.5 block h-px w-8 overflow-hidden bg-white/25 transition-[width] duration-300 group-hover:w-12 md:w-12 md:group-hover:w-16">
                   {k === i && <span key={`p${i}${paused}`} className="block h-full origin-left bg-white" style={{ animation: paused || still ? "none" : `prog ${MS}ms linear both` }} />}
                 </span>
               </button>
             ))}
           </div>
           <div className="hidden gap-2 md:flex">
-            <button onClick={() => go(i - 1)} aria-label="‹" className="grid h-10 w-10 place-items-center rounded-full border border-white/30 hover:border-white"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M15 6l-6 6 6 6" /></svg></button>
-            <button onClick={() => go(i + 1)} aria-label="›" className="grid h-10 w-10 place-items-center rounded-full border border-white/30 hover:border-white"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M9 6l6 6-6 6" /></svg></button>
+            <button onClick={() => go(i - 1)} aria-label={d.prev} className="grid h-11 w-11 place-items-center rounded-full border border-white/40 transition-colors hover:border-white hover:bg-white hover:text-cocoa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M15 6l-6 6 6 6" /></svg></button>
+            <button onClick={() => go(i + 1)} aria-label={d.next} className="grid h-11 w-11 place-items-center rounded-full border border-white/40 transition-colors hover:border-white hover:bg-white hover:text-cocoa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M9 6l6 6-6 6" /></svg></button>
           </div>
         </div>
       </div>

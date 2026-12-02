@@ -10,14 +10,12 @@ type Item = { id: string | null; src: string; w: number; h: number; tall?: boole
 const ITEMS: Item[] = [
   { id: "boda-100", src: "/img/cut/boda-100.webp", w: 482, h: 766, tall: true },
   { id: "red-velvet", src: "/img/cut/red-velvet.webp", w: 525, h: 546 },
-  { id: "ferrero", src: "/img/cut/ferrero.webp", w: 537, h: 555 },
   { id: "tarta-personalizada", src: "/img/cut/tarta-birthday.webp", w: 453, h: 429 },
   { id: "medovik", src: "/img/cut/medovik.webp", w: 536, h: 486 },
-  { id: null, src: "/img/cut/azul-completa.webp", w: 1021, h: 1400, tall: true },
+  { id: null, src: "/img/cut/azul-completa.webp", w: 1020, h: 1364, tall: true },
   { id: "pistacho-frambuesa", src: "/img/cut/pistacho.webp", w: 516, h: 561 },
   { id: "carrot-cake", src: "/img/cut/carrot.webp", w: 495, h: 490 },
   { id: "red-velvet-mini", src: "/img/cut/red-velvet-mini.webp", w: 1074, h: 1022 },
-  { id: "tiramisu-grande", src: "/img/cut/tiramisu-grande.webp", w: 504, h: 597 },
 ];
 const N = ITEMS.length;
 const STEP = (Math.PI * 2) / N;
@@ -71,11 +69,11 @@ export default function CakeRing({ locale }: { locale: Locale }) {
   const Rx = wide ? 560 : 150, Ry = wide ? 130 : 70, base = wide ? 250 : 170;
 
   return (
-    <section id="tartas" className="relative scroll-mt-16 overflow-hidden bg-[#1c1512] py-16 text-white md:py-20">
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-b from-[#3a2c24] to-[#1c1512]" />
-      <div className="pointer-events-none absolute left-1/2 top-0 h-full w-[80%] -translate-x-1/2 bg-[radial-gradient(ellipse_at_50%_35%,rgba(255,226,190,.16),transparent_60%)]" />
+    <section id="tartas" className="relative scroll-mt-16 overflow-hidden bg-stage py-16 text-white md:py-20">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-b from-stage-2 to-stage" />
+      <div className="pointer-events-none absolute left-1/2 top-0 h-full w-[80%] -translate-x-1/2 stage-glow" />
       <div className="relative mx-auto max-w-6xl px-5 text-center">
-        <h2 className="font-serif-d text-4xl md:text-6xl">{d.col_title}</h2>
+        <h2 className="font-serif-d text-5xl md:text-6xl">{d.col_title}</h2>
         <p className="mt-2 text-sm text-white/55">{d.ring_hint}</p>
       </div>
 
@@ -105,15 +103,15 @@ export default function CakeRing({ locale }: { locale: Locale }) {
       </div>
 
       <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-5">
-        <button onClick={() => step(-1)} aria-label="‹" className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/30 hover:border-white"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M15 6l-6 6 6 6" /></svg></button>
+        <button onClick={() => step(-1)} aria-label={d.prev} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/40 transition-colors hover:bg-white hover:text-cocoa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M15 6l-6 6 6 6" /></svg></button>
         <div key={front} className="rise min-w-0 text-center" aria-live="polite">
           <p className="font-serif-d text-2xl leading-tight md:text-3xl">{p ? p.name[locale] : d.ring_wedding}</p>
           <p className="mt-1 text-sm text-white/60">{p ? priceText(p, locale) : d.col1s}</p>
           {p && p.kind === "fixed"
-            ? <button onClick={() => setOpen(p)} className="btn mt-4 bg-white px-7 text-cocoa hover:bg-[#f3dcc8]">{d.ring_open}</button>
-            : <Link href="#contacto" className="btn mt-4 bg-white px-7 text-cocoa hover:bg-[#f3dcc8]">{d.ring_quote}</Link>}
+            ? <button onClick={() => setOpen(p)} className="btn mt-4 bg-white px-7 text-cocoa transition-colors hover:bg-peach">{d.ring_open}</button>
+            : <Link href="#contacto" className="btn mt-4 bg-white px-7 text-cocoa transition-colors hover:bg-peach">{d.ring_quote}</Link>}
         </div>
-        <button onClick={() => step(1)} aria-label="›" className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/30 hover:border-white"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M9 6l6 6-6 6" /></svg></button>
+        <button onClick={() => step(1)} aria-label={d.next} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/40 transition-colors hover:bg-white hover:text-cocoa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M9 6l6 6-6 6" /></svg></button>
       </div>
       {open && <ProductModal p={open} locale={locale} onClose={() => setOpen(null)} />}
     </section>

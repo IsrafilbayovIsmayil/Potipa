@@ -38,9 +38,9 @@ export default function AdminLogin() {
         <input value={value} onChange={(e) => setValue(mode === "device" ? e.target.value.toUpperCase() : e.target.value)} type={mode === "owner" ? "password" : "text"}
           autoFocus autoComplete="off" autoCapitalize="characters" maxLength={mode === "device" ? 9 : 64}
           placeholder={mode === "device" ? "XXXX-XXXX" : a.pw_ph}
-          className="mt-3 w-full rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-center text-xl tracking-widest outline-none focus:border-[#e8625f]" />
+          className="mt-3 w-full rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-center text-xl tracking-widest outline-none focus:border-coral" />
         {err && <p className="mt-3 text-sm text-red-400">{err}</p>}
-        <button disabled={busy || !value} className="mt-4 w-full rounded-full bg-[#e8625f] py-3 font-medium text-white disabled:opacity-50">{mode === "device" ? a.btn_link : a.btn_enter}</button>
+        <button disabled={busy || !value} className="mt-4 w-full rounded-full bg-coral py-3 font-medium text-white disabled:opacity-50">{mode === "device" ? a.btn_link : a.btn_enter}</button>
       </form>
     </main>
   );

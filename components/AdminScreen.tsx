@@ -111,7 +111,7 @@ export default function AdminScreen({ role, label }: { role: "owner" | "staff"; 
 
   return (
     <div className="min-h-screen pb-10">
-      <header className="sticky top-0 z-20 border-b border-white/10 bg-[#171210]/95 backdrop-blur">
+      <header className="sticky top-0 z-20 border-b border-white/10 bg-adm-bg/95 backdrop-blur">
         <div className="flex items-center gap-2 px-4 py-2.5 lg:px-6">
           <h1 className="font-display text-xl">PoTiPa</h1>
           <span title={online ? "●" : a.offline} className={`h-2.5 w-2.5 rounded-full ${online ? "bg-emerald-400" : "bg-red-500 animate-pulse"}`} />
@@ -121,12 +121,12 @@ export default function AdminScreen({ role, label }: { role: "owner" | "staff"; 
             <AdminLangSwitch />
             <PushButton compact />
             <button onClick={sound ? chime : enableSound} title={sound ? a.sound_on : a.sound_off}
-              className={sound ? icon : `${icon} pulse-ring border-transparent bg-[#e8625f]`}>{sound ? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15L6 17Z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg> : <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15L6 17Z"/><path d="M10 21a2 2 0 0 0 4 0"/><path d="M4 4l16 16"/></svg>}</button>
+              className={sound ? icon : `${icon} pulse-ring border-transparent bg-coral`}>{sound ? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15L6 17Z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg> : <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15L6 17Z"/><path d="M10 21a2 2 0 0 0 4 0"/><path d="M4 4l16 16"/></svg>}</button>
             {owner && (
               <div className="relative">
                 <button onClick={() => setMenu((v) => !v)} aria-label={a.menu} className={icon}>⋯</button>
                 {menu && (
-                  <div className="absolute right-0 top-12 w-52 overflow-hidden rounded-2xl border border-white/10 bg-[#241b17] shadow-xl">
+                  <div className="absolute right-0 top-12 w-52 overflow-hidden rounded-2xl border border-white/10 bg-adm-card shadow-xl">
                     <button onClick={() => { setShowDevices((v) => !v); setMenu(false); }} className="block w-full px-4 py-3 text-left text-sm hover:bg-white/5">{a.menu_devices}</button>
                     <button onClick={logout} className="block w-full border-t border-white/10 px-4 py-3 text-left text-sm text-white/60 hover:bg-white/5">{a.menu_logout}</button>
                   </div>
@@ -135,11 +135,11 @@ export default function AdminScreen({ role, label }: { role: "owner" | "staff"; 
             )}
           </div>
         </div>
-        {!sound && <button onClick={enableSound} className="block w-full bg-[#e8625f] px-4 py-2 text-center text-sm font-medium text-white">{a.sound_banner}</button>}
+        {!sound && <button onClick={enableSound} className="block w-full bg-coral px-4 py-2 text-center text-sm font-medium text-white">{a.sound_banner}</button>}
         <div className="flex gap-1 px-3 pb-1 pt-1 lg:px-6">
           {([["orders", a.view_orders, fresh.length], ["enq", a.view_enq, newEnq]] as const).map(([k, t, n]) => (
             <button key={k} onClick={() => setView(k)} className={`rounded-full px-4 py-1.5 text-sm ${view === k ? "bg-white/15 font-medium text-white" : "text-white/50"}`}>
-              {t} {n > 0 && <span className="ml-1 rounded-full bg-[#e8625f] px-1.5 text-xs font-bold text-white">{n}</span>}
+              {t} {n > 0 && <span className="ml-1 rounded-full bg-coral px-1.5 text-xs font-bold text-white">{n}</span>}
             </button>
           ))}
         </div>
@@ -147,7 +147,7 @@ export default function AdminScreen({ role, label }: { role: "owner" | "staff"; 
           {tabs.map((x) => (
             <button key={x.k} onClick={() => setTab(x.k)}
               className={`flex-1 rounded-full px-2 py-2 text-sm ${tab === x.k ? "bg-white/15 font-medium text-white" : "text-white/50"}`}>
-              {x.t} <span className={`ml-1 rounded-full px-1.5 text-xs font-bold ${x.k === "new" && x.n ? "bg-[#e8625f] text-white" : "bg-white/10"}`}>{x.n}</span>
+              {x.t} <span className={`ml-1 rounded-full px-1.5 text-xs font-bold ${x.k === "new" && x.n ? "bg-coral text-white" : "bg-white/10"}`}>{x.n}</span>
             </button>
           ))}
         </nav>
@@ -193,8 +193,8 @@ export default function AdminScreen({ role, label }: { role: "owner" | "staff"; 
 function Column({ title, count, accent, cls, children }: { title: string; count: number; accent?: boolean; cls: string; children: React.ReactNode }) {
   return (
     <section className={cls}>
-      <h2 className="mb-3 hidden items-center gap-2 text-sm track text-white/60 lg:flex">{title}
-        <span className={`grid h-6 min-w-6 place-items-center rounded-full px-1.5 text-xs font-bold ${accent && count ? "bg-[#e8625f] text-white" : "bg-white/10"}`}>{count}</span></h2>
+      <h2 className="mb-3 hidden items-center gap-2 text-sm text-white/60 lg:flex">{title}
+        <span className={`grid h-6 min-w-6 place-items-center rounded-full px-1.5 text-xs font-bold ${accent && count ? "bg-coral text-white" : "bg-white/10"}`}>{count}</span></h2>
       <div className="space-y-4">{children}</div>
     </section>
   );
@@ -221,7 +221,7 @@ function Card({ o, now, onMove, owner, lang }: { o: Order; now: number; onMove: 
   const isNew = o.status === "new";
   const btn = "rounded-full px-4 py-2.5 text-sm font-medium";
   return (
-    <article className={`rounded-2xl p-4 ${isNew ? "bg-[#2a1b19] ring-2 ring-[#e8625f] pulse-ring" : "bg-white/[0.06] ring-1 ring-white/10"}`}>
+    <article className={`rounded-2xl p-4 ${isNew ? "bg-adm-hot ring-2 ring-coral pulse-ring" : "bg-white/[0.06] ring-1 ring-white/10"}`}>
       <div className="flex items-start justify-between gap-2">
         <div>
           <p className="text-xs text-white/50">#{o.number} · {ago(now - new Date(o.createdAt).getTime(), lang)}</p>
@@ -233,7 +233,7 @@ function Card({ o, now, onMove, owner, lang }: { o: Order; now: number; onMove: 
       <ul className="mt-3 space-y-1.5 text-[15px]">
         {o.items.map((i, k) => (
           <li key={k}><b>{i.qty}×</b> {itemName(i, lang)}{i.flavour && <span className="text-white/60"> · {flavourName(i, lang)}</span>}
-            {i.inscription && <div className="ml-6 text-sm italic text-[#f5b8b5]">«{i.inscription}»</div>}</li>
+            {i.inscription && <div className="ml-6 text-sm italic text-adm-pink">«{i.inscription}»</div>}</li>
         ))}
       </ul>
       {o.notes && <p className="mt-3 rounded-lg bg-white/5 p-2.5 text-sm text-white/80">{o.notes}</p>}
@@ -241,11 +241,11 @@ function Card({ o, now, onMove, owner, lang }: { o: Order; now: number; onMove: 
         <span className="text-white/60">{o.totalCents ? eur(o.totalCents) : ""}{o.needsConfirmation ? a.plus_tbc : ""}</span>
         <span className="flex gap-3">
           <a className="underline" href={`tel:${o.phone}`}>{o.phone}</a>
-          <a className="text-emerald-300 underline" target="_blank" rel="noreferrer" href={waLink(o.phone, waGreeting(o.locale ?? "es", o.name, o.number))}>WhatsApp</a>
+          <a className="text-emerald-300 underline" target="_blank" rel="noopener noreferrer" href={waLink(o.phone, waGreeting(o.locale ?? "es", o.name, o.number))}>WhatsApp</a>
         </span>
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
-        {isNew && <button onClick={() => onMove(o.id, "accepted")} className={`${btn} flex-1 bg-[#e8625f] text-white`}>{a.accept}</button>}
+        {isNew && <button onClick={() => onMove(o.id, "accepted")} className={`${btn} flex-1 bg-coral text-white`}>{a.accept}</button>}
         {o.status === "accepted" && <button onClick={() => onMove(o.id, "ready")} className={`${btn} flex-1 bg-emerald-500 text-white`}>{a.ready_btn}</button>}
         {o.status === "ready" && <button onClick={() => onMove(o.id, "done")} className={`${btn} flex-1 bg-white text-black`}>{a.done_btn}</button>}
         {o.status !== "new" && <button onClick={() => onMove(o.id, "new")} className={`${btn} border border-white/15 text-white/60`}>↩</button>}
