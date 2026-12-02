@@ -24,15 +24,22 @@ export default function HeroScene({ locale }: { locale: Locale }) {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const [still, setStill] = useState(false);
+  const [done, setDone] = useState(false); // autoplay runs one full cycle, then the scene rests
+  const advances = useRef(0);
   const root = useRef<HTMLElement>(null);
   const go = useCallback((n: number) => setI((n + slides.length) % slides.length), [slides.length]);
 
   useEffect(() => { setStill(window.matchMedia("(prefers-reduced-motion: reduce)").matches); }, []);
   useEffect(() => {
-    if (paused || still) return;
-    const id = setTimeout(() => go(i + 1), MS);
+    if (paused || still || done) return;
+    const id = setTimeout(() => {
+      if (document.hidden) return;
+      advances.current += 1;
+      go(i + 1);
+      if (advances.current >= slides.length) setDone(true);
+    }, MS);
     return () => clearTimeout(id);
-  }, [i, paused, still, go]);
+  }, [i, paused, still, done, go, slides.length]);
 
   // pointer parallax: wall drifts against the cake for depth
   const onMove = (e: React.PointerEvent) => {
@@ -86,7 +93,6 @@ export default function HeroScene({ locale }: { locale: Locale }) {
         <div key={`t${i}`} className="max-w-xl text-center md:-mt-16 md:text-left">
           <p className="rise font-script text-3xl text-peach md:text-4xl">{cur.script}</p>
           <h1 className="rise mt-1 font-serif-d text-[2.75rem] leading-[1.02] [animation-delay:.08s] sm:text-6xl md:text-7xl lg:text-[5.6rem]">{cur.title}</h1>
-          <p className="rise mt-5 hidden max-w-md text-lg leading-relaxed text-white/80 [animation-delay:.16s] md:block">{d.w_sub}</p>
           <div className="rise mt-6 flex justify-center gap-3 [animation-delay:.24s] md:mt-8 md:justify-start">
             <Link href={cur.href} className="btn bg-white px-7 text-cocoa transition-colors hover:bg-peach">{cur.cta}</Link>
             <span className="hidden sm:inline-flex"><Link href="#tartas" className="btn border border-white/60 px-7 text-white transition-colors hover:border-white hover:bg-white hover:text-cocoa">{d.col_title}</Link></span>
@@ -101,8 +107,8 @@ export default function HeroScene({ locale }: { locale: Locale }) {
               <button key={k} onClick={() => go(k)} aria-label={`${String(k + 1).padStart(2, "0")} de ${String(slides.length).padStart(2, "0")}`} aria-current={k === i}
                 className={`group min-h-11 py-2.5 text-left text-xs tabular-nums transition-colors ${k === i ? "text-white" : "text-white/60 hover:text-white"}`}>
                 {String(k + 1).padStart(2, "0")}
-                <span className="mt-1.5 block h-px w-8 overflow-hidden bg-white/25 transition-[width] duration-300 group-hover:w-12 md:w-12 md:group-hover:w-16">
-                  {k === i && <span key={`p${i}${paused}`} className="block h-full origin-left bg-white" style={{ animation: paused || still ? "none" : `prog ${MS}ms linear both` }} />}
+                <span className="mt-1.5 block h-px w-12 origin-left scale-x-[.67] overflow-hidden bg-white/25 transition-transform duration-300 group-hover:scale-x-100 md:w-16 md:scale-x-75">
+                  {k === i && <span key={`p${i}${paused}`} className="block h-full origin-left bg-white" style={{ animation: paused || still || done ? "none" : `prog ${MS}ms linear both` }} />}
                 </span>
               </button>
             ))}

@@ -14,8 +14,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   // unknown first segment: render the shell in Spanish and let the page's notFound() show the 404 inside it
   const locale = isLocale(raw) ? raw : "es";
   return (
-    <html lang={locale}>
-      <body>
+    <html lang={locale} className="overflow-x-clip">
+      <body className="overflow-x-clip">
         <a href="#main" className="skip">{t(locale).skip}</a>
         <CartProvider>
           <Header locale={locale} />

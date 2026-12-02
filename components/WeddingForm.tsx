@@ -7,7 +7,7 @@ export default function WeddingForm({ locale }: { locale: Locale }) {
   const d = t(locale);
   const [state, setState] = useState<"idle" | "sending" | "ok" | "err">("idle");
   const [err, setErr] = useState("");
-  const input = "w-full rounded-xl border border-black/30 bg-white px-4 py-3.5 text-[15px] outline-none transition focus:border-coral focus:bg-white";
+  const input = "w-full rounded-xl border border-black/45 bg-white px-4 py-3.5 text-[15px] outline-none transition focus:border-coral focus:bg-white";
   const label = "mb-1.5 block text-xs font-semibold text-black/65";
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {

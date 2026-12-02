@@ -42,7 +42,7 @@ function Item({ e, mark, a, fmtDate }: { e: Enquiry; mark: (id: string, h: boole
   return (
     <article className={`rounded-2xl p-4 ${e.handled ? "bg-white/[0.04] opacity-70 ring-1 ring-white/10" : "bg-adm-hot ring-2 ring-coral"}`}>
       <div className="flex items-start justify-between gap-2">
-        <p className="text-lg font-medium">{e.name} <span className="ml-1 rounded bg-white/10 px-1.5 py-0.5 align-middle text-[10px] font-normal tracking-wider text-white/60">{(e.locale ?? "es").toUpperCase()}</span></p>
+        <p className="text-lg font-medium">{e.name} <span className="ml-1 rounded bg-white/10 px-1.5 py-0.5 align-middle text-[10px] font-normal text-white/60">{(e.locale ?? "es").toUpperCase()}</span></p>
         <span className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${e.handled ? "bg-white/10 text-white/60" : "bg-coral text-white"}`}>{e.handled ? a.enq_done : a.enq_new}</span>
       </div>
       <p className="mt-2 inline-block rounded-lg bg-white/10 px-3 py-1.5 font-semibold"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="mr-2 inline -mt-0.5 opacity-70" aria-hidden><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>{fmtDate(e.date)}</p>

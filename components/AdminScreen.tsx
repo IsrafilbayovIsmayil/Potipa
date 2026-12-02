@@ -225,7 +225,7 @@ function Card({ o, now, onMove, owner, lang }: { o: Order; now: number; onMove: 
       <div className="flex items-start justify-between gap-2">
         <div>
           <p className="text-xs text-white/50">#{o.number} · {ago(now - new Date(o.createdAt).getTime(), lang)}</p>
-          <p className="mt-0.5 text-lg font-medium">{o.name} <span title={a.lang_chip} className="ml-1 rounded bg-white/10 px-1.5 py-0.5 align-middle text-[10px] font-normal tracking-wider text-white/60">{(o.locale ?? "es").toUpperCase()}</span></p>
+          <p className="mt-0.5 text-lg font-medium">{o.name} <span title={a.lang_chip} className="ml-1 rounded bg-white/10 px-1.5 py-0.5 align-middle text-[10px] font-normal text-white/60">{(o.locale ?? "es").toUpperCase()}</span></p>
         </div>
         {o.needsConfirmation && <span className="rounded-full bg-amber-400/20 px-2.5 py-1 text-[11px] font-medium text-amber-200">{a.to_confirm}</span>}
       </div>
