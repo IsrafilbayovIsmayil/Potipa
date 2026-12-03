@@ -15,6 +15,13 @@ export const CAKE_IMG: Record<string, { src: string; w: number; h: number }> = {
   "tarta-imagen": { src: "/img/cake/tarta-imagen.webp", w: 849, h: 810 },
   "tiramisu-grande": { src: "/img/cake/tiramisu-grande.webp", w: 944, h: 865 },
   "tiramisu-mini": { src: "/img/cake/tiramisu-mini.webp", w: 791, h: 810 },
+  "besos-fresa-lima": { src: "/img/cake/besos-fresa-lima.webp", w: 758, h: 1200 },
+  "gran-caramelo": { src: "/img/cake/gran-caramelo.webp", w: 805, h: 1200 },
+  "magia-arandano": { src: "/img/cake/magia-arandano.webp", w: 768, h: 1200 },
+  "paraiso-tropical": { src: "/img/cake/paraiso-tropical.webp", w: 752, h: 1200 },
+  "pastel-ferrero": { src: "/img/cake/pastel-ferrero.webp", w: 762, h: 1200 },
+  "pastel-pistacho": { src: "/img/cake/pastel-pistacho.webp", w: 796, h: 1200 },
+  "sueno-frambuesa": { src: "/img/cake/sueno-frambuesa.webp", w: 773, h: 1200 },
   "real-boda-vintage": { src: "/img/real/boda-vintage.jpg", w: 1170, h: 1170 },
   "arco-iris": { src: "/img/arco-iris.jpg", w: 530, h: 810 },
 };
@@ -24,4 +31,5 @@ export const PRODUCT_CUT: Record<string, keyof typeof CAKE_IMG> = {
   "red-velvet": "red-velvet", medovik: "medovik", ferrero: "ferrero", "pistacho-frambuesa": "pistacho", "tiramisu-grande": "tiramisu-grande",
   "tiramisu-mini": "tiramisu-mini", "carrot-cake": "carrot", "red-velvet-mini": "red-velvet-mini", bomba: "bomba", "tarta-imagen": "tarta-imagen",
   "tarta-decorada": "tarta-birthday", "tarta-personalizada": "olivia", "boda-50": "boda-50", "boda-100": "boda-100",
+  "pastel-ferrero": "pastel-ferrero", "delicia-pistacho": "pastel-pistacho", "paraiso-tropical": "paraiso-tropical", "sueno-frambuesa": "sueno-frambuesa", "magia-arandano": "magia-arandano", "gran-caramelo": "gran-caramelo", "besos-fresa-lima": "besos-fresa-lima",
 };

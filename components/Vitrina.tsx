@@ -7,7 +7,8 @@ import { CAKE_IMG } from "@/lib/cakes";
 import { ProductModal, priceText } from "./ProductGrid";
 
 /** House cakes in the shop's display case: whole cut-out cakes standing on glass shelves, a paper tag under each. */
-const CAKES: { id: string; img: keyof typeof CAKE_IMG }[] = [
+export type VitrinaItem = { id: string; img: keyof typeof CAKE_IMG };
+export const HOUSE: VitrinaItem[] = [
   { id: "red-velvet", img: "red-velvet" },
   { id: "medovik", img: "medovik" },
   { id: "ferrero", img: "ferrero" },
@@ -17,12 +18,24 @@ const CAKES: { id: string; img: keyof typeof CAKE_IMG }[] = [
   { id: "red-velvet-mini", img: "red-velvet-mini" },
 ];
 
+/** The tall 2.5 kg line from the shop's posters: five layers, 15 people, 100 €. */
+export const TALL: VitrinaItem[] = [
+  { id: "sueno-frambuesa", img: "sueno-frambuesa" },
+  { id: "delicia-pistacho", img: "pastel-pistacho" },
+  { id: "magia-arandano", img: "magia-arandano" },
+  { id: "paraiso-tropical", img: "paraiso-tropical" },
+  { id: "pastel-ferrero", img: "pastel-ferrero" },
+  { id: "besos-fresa-lima", img: "besos-fresa-lima" },
+  { id: "gran-caramelo", img: "gran-caramelo" },
+];
+
 /** Opens/closes the detail sheet. Kept as a function so callers stay the same; the sheet animates itself in CSS. */
 export function withTransition(update: () => void) {
   update();
 }
 
-export default function Vitrina({ locale }: { locale: Locale }) {
+export default function Vitrina({ locale, items = HOUSE, tall = false }: { locale: Locale; items?: VitrinaItem[]; tall?: boolean }) {
+  const CAKES = items;
   const d = t(locale);
   const [open, setOpen] = useState<{ p: Product; vt: string } | null>(null);
   const [per, setPer] = useState(4);
@@ -47,7 +60,7 @@ export default function Vitrina({ locale }: { locale: Locale }) {
                 <li key={c.id} className="w-1/2 md:w-[23%]">
                   <button onClick={() => withTransition(() => setOpen({ p, vt }))} className="group relative flex w-full flex-col items-center text-left" aria-label={`${p.name[locale]}, ${priceText(p, locale)}`}>
                     <span aria-hidden className="absolute inset-x-[6%] -top-6 h-40 rounded-full bg-[radial-gradient(closest-side,var(--color-glow),transparent)] opacity-60 transition-opacity duration-500 group-hover:opacity-100 md:h-56" />
-                    <span className="relative flex h-36 w-full items-end justify-center md:h-52">
+                    <span className={`relative flex w-full items-end justify-center ${tall ? "h-56 md:h-80" : "h-36 md:h-52"}`}>
                       <span aria-hidden className="contact-shadow absolute bottom-[-4px] left-1/2 h-4 w-3/4 -translate-x-1/2" />
                       <Image src={img.src} alt="" width={img.w} height={img.h} sizes="(min-width:768px) 260px, 45vw"
                         className="relative h-auto max-h-full w-auto max-w-full transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.04]" />
@@ -62,7 +75,7 @@ export default function Vitrina({ locale }: { locale: Locale }) {
               );
             })}
           </ul>
-          <div aria-hidden className="shelf absolute inset-x-0 top-[11.5rem] h-3 md:top-[16.5rem]" />
+          <div aria-hidden className={`shelf absolute inset-x-0 h-3 ${tall ? "top-[16.5rem] md:top-[23.5rem]" : "top-[11.5rem] md:top-[16.5rem]"}`} />
         </div>
       ))}
       <p className="relative z-10 px-6 pb-8 pt-10 text-center text-sm text-cocoa/75">{d.vit_hint}</p>

@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import WeddingForm from "@/components/WeddingForm";
 import HeroScene from "@/components/HeroScene";
 import CategoryStrip from "@/components/CategoryStrip";
-import Vitrina from "@/components/Vitrina";
+import Vitrina, { TALL } from "@/components/Vitrina";
 import CakeSpin from "@/components/CakeSpin";
 import LazyVideo from "@/components/LazyVideo";
 import WeddingGallery from "@/components/WeddingGallery";
@@ -43,6 +43,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <Link href={`/${locale}/tartas`} className="btn border border-cocoa/30 px-7 transition-colors hover:bg-cocoa hover:text-white">{d.see_all}</Link>
           </div>
           <div className="mt-10"><Vitrina locale={locale} /></div>
+          <div className="mt-20 text-center md:mt-28">
+            <h3 className="font-serif-d text-4xl md:text-6xl">{d.big_title}</h3>
+            <p className="mx-auto mt-3 max-w-md text-lg text-cocoa/75">{d.big_sub}</p>
+          </div>
+          <div className="mt-10"><Vitrina locale={locale} items={TALL} tall /></div>
         </div>
       </section>
 
