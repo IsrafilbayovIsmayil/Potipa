@@ -27,7 +27,8 @@ export default function HeroScene({ locale }: { locale: Locale }) {
   const [done, setDone] = useState(false); // autoplay runs one full cycle, then the scene rests
   const advances = useRef(0);
   const root = useRef<HTMLElement>(null);
-  const go = useCallback((n: number) => setI((n + slides.length) % slides.length), [slides.length]);
+  const [prev, setPrev] = useState(-1);
+  const go = useCallback((n: number) => setI((cur) => { setPrev(cur); return (n + slides.length) % slides.length; }), [slides.length]);
 
   useEffect(() => { setStill(window.matchMedia("(prefers-reduced-motion: reduce)").matches); }, []);
   useEffect(() => {
@@ -41,14 +42,6 @@ export default function HeroScene({ locale }: { locale: Locale }) {
     return () => clearTimeout(id);
   }, [i, paused, still, done, go, slides.length]);
 
-  const onMove = (e: React.PointerEvent) => {
-    if (still || e.pointerType !== "mouse" || !root.current) return;
-    const r = root.current.getBoundingClientRect();
-    root.current.style.setProperty("--px", (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
-    root.current.style.setProperty("--py", (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
-    root.current.style.setProperty("--sx", `${e.clientX - r.left}px`);
-    root.current.style.setProperty("--sy", `${e.clientY - r.top}px`);
-  };
   const sx = useRef<number | null>(null);
   const cur = slides[i];
 
@@ -56,14 +49,14 @@ export default function HeroScene({ locale }: { locale: Locale }) {
     <section
       ref={root}
       aria-roledescription="carousel"
-      onPointerMove={onMove}
       onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => { setPaused(false); root.current?.style.setProperty("--px", "0"); root.current?.style.setProperty("--py", "0"); }}
+      onMouseLeave={() => setPaused(false)}
       onTouchStart={(e) => { sx.current = e.touches[0].clientX; }}
       onTouchEnd={(e) => { if (sx.current == null) return; const dx = e.changedTouches[0].clientX - sx.current; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); sx.current = null; }}
-      className="relative isolate h-[calc(100svh-61px)] min-h-[600px] max-h-[940px] overflow-hidden bg-stage text-white [--px:0] [--py:0]"
+      className="relative isolate h-[calc(100svh-61px)] min-h-[600px] max-h-[940px] overflow-hidden bg-stage text-cocoa"
     >
       {slides.map((sl, k) => {
+        if (k !== i && k !== prev) return null; // only the current slide (and the one fading out) is rendered
         const img = CAKE_IMG[sl.cake];
         const on = k === i;
         return (
@@ -71,30 +64,28 @@ export default function HeroScene({ locale }: { locale: Locale }) {
             {/* floor the cake stands on */}
             <div aria-hidden className="floor absolute inset-x-0 bottom-0 h-[24%]" />
             {/* giant word standing on the floor, behind the cake */}
-            <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-[24%] flex justify-center overflow-hidden px-2 transition-transform duration-500 ease-out md:justify-end md:pr-[3%]" style={{ transform: "translate(calc(var(--px) * -6px), 0)" }}>
-              <span key={on ? `w${i}` : "w"} className={`giant-word ${on ? "word-in" : ""}`}>{sl.word}</span>
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-[24%] flex justify-center overflow-hidden px-2 md:justify-end md:pr-[3%]">
+              <span key={on ? `w${i}` : "w"} className={`giant-word ${on && prev !== -1 ? "word-in" : ""}`}>{sl.word}</span>
             </div>
             {/* the cake itself, whole, standing on the floor */}
-            <div className="absolute inset-x-4 bottom-[13%] top-[40%] transition-transform duration-500 ease-out md:inset-x-auto md:bottom-[13%] md:left-[46%] md:right-[3%] md:top-[8%]" style={{ transform: "translate(calc(var(--px) * 8px), 0)" }}>
-              <div key={on ? `d${i}` : "d"} className={`relative flex h-full w-full items-end justify-center ${on ? "cakein" : ""}`}>
+            <div className="absolute inset-x-4 bottom-[13%] top-[40%] md:inset-x-auto md:bottom-[13%] md:left-[46%] md:right-[3%] md:top-[8%]">
+              <div key={on ? `d${i}` : "d"} className={`relative flex h-full w-full items-end justify-center ${on && prev !== -1 ? "cakein" : ""}`}>
                 <span aria-hidden className="contact-shadow absolute bottom-[-3%] left-1/2 h-[9%] w-[60%] -translate-x-1/2" />
-                <Image src={img.src} alt="" width={img.w} height={img.h} priority={k === 0} sizes="(min-width:768px) 45vw, 80vw" className="relative h-auto max-h-full w-auto max-w-full drop-shadow-[0_24px_30px_var(--color-shadow)]" />
+                <Image src={img.src} alt="" width={img.w} height={img.h} priority={k === 0} sizes="(min-width:768px) 45vw, 80vw" className="relative h-auto max-h-full w-auto max-w-full" />
               </div>
             </div>
           </div>
         );
       })}
-      <div aria-hidden className="hero-spot pointer-events-none absolute inset-0 z-20" />
-      <div aria-hidden className="lights-on pointer-events-none absolute inset-0 z-40" />
       <div aria-hidden className="stage-glow pointer-events-none absolute inset-0 z-[5]" />
 
       <div className="relative z-30 mx-auto flex h-full max-w-6xl flex-col px-5 pt-8 md:justify-center md:pt-0">
         <div key={`t${i}`} className="max-w-xl text-center md:-mt-10 md:max-w-[44%] md:text-left">
-          <p className="rise font-script text-3xl text-peach md:text-4xl">{cur.script}</p>
+          <p className="rise font-script text-3xl text-coral md:text-4xl">{cur.script}</p>
           <h1 className="rise mt-1 font-serif-d text-[2.6rem] leading-[1.02] [animation-delay:.08s] sm:text-6xl md:text-7xl lg:text-[5.4rem]">{cur.title}</h1>
           <div className="rise mt-5 flex justify-center gap-3 [animation-delay:.2s] md:mt-8 md:justify-start">
-            <Link href={cur.href} className="btn bg-white px-7 text-cocoa transition-colors hover:bg-peach">{cur.cta}</Link>
-            <span className="hidden sm:inline-flex"><Link href="#tartas" className="btn border border-white/60 px-7 text-white transition-colors hover:border-white hover:bg-white hover:text-cocoa">{d.col_title}</Link></span>
+            <Link href={cur.href} className="btn bg-coral px-7 text-white transition-colors hover:bg-cocoa">{cur.cta}</Link>
+            <span className="hidden sm:inline-flex"><Link href="#tartas" className="btn border border-cocoa/30 px-7 text-cocoa transition-colors hover:border-cocoa hover:bg-cocoa hover:text-white">{d.col_title}</Link></span>
           </div>
         </div>
       </div>
@@ -104,17 +95,17 @@ export default function HeroScene({ locale }: { locale: Locale }) {
           <div className="flex items-center gap-5">
             {slides.map((_, k) => (
               <button key={k} onClick={() => go(k)} aria-label={`${String(k + 1).padStart(2, "0")} de ${String(slides.length).padStart(2, "0")}`} aria-current={k === i}
-                className={`group min-h-11 py-2.5 text-left text-xs tabular-nums transition-colors ${k === i ? "text-white" : "text-white/90 hover:text-white"}`}>
+                className={`group min-h-11 py-2.5 text-left text-xs tabular-nums transition-colors ${k === i ? "text-cocoa" : "text-cocoa/60 hover:text-cocoa"}`}>
                 {String(k + 1).padStart(2, "0")}
-                <span className="mt-1.5 block h-px w-12 origin-left scale-x-[.67] overflow-hidden bg-white/25 transition-transform duration-300 group-hover:scale-x-100 md:w-16 md:scale-x-75">
-                  {k === i && <span key={`p${i}${paused}`} className="block h-full origin-left bg-white" style={{ animation: paused || still || done ? "none" : `prog ${MS}ms linear both` }} />}
+                <span className="mt-1.5 block h-px w-12 origin-left scale-x-[.67] overflow-hidden bg-cocoa/20 transition-transform duration-300 group-hover:scale-x-100 md:w-16 md:scale-x-75">
+                  {k === i && <span key={`p${i}${paused}`} className="block h-full origin-left bg-coral" style={{ animation: paused || still || done ? "none" : `prog ${MS}ms linear both` }} />}
                 </span>
               </button>
             ))}
           </div>
           <div className="hidden gap-2 md:flex">
-            <button onClick={() => go(i - 1)} aria-label={d.prev} className="grid h-11 w-11 place-items-center rounded-full border border-white/40 transition-colors hover:border-white hover:bg-white hover:text-cocoa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M15 6l-6 6 6 6" /></svg></button>
-            <button onClick={() => go(i + 1)} aria-label={d.next} className="grid h-11 w-11 place-items-center rounded-full border border-white/40 transition-colors hover:border-white hover:bg-white hover:text-cocoa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M9 6l6 6-6 6" /></svg></button>
+            <button onClick={() => go(i - 1)} aria-label={d.prev} className="grid h-11 w-11 place-items-center rounded-full border border-cocoa/25 transition-colors hover:border-cocoa hover:bg-cocoa hover:text-white"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M15 6l-6 6 6 6" /></svg></button>
+            <button onClick={() => go(i + 1)} aria-label={d.next} className="grid h-11 w-11 place-items-center rounded-full border border-cocoa/25 transition-colors hover:border-cocoa hover:bg-cocoa hover:text-white"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M9 6l6 6-6 6" /></svg></button>
           </div>
         </div>
       </div>

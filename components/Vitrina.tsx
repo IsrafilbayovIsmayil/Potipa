@@ -32,7 +32,7 @@ export default function Vitrina({ locale }: { locale: Locale }) {
   useEffect(() => { const f = () => setPer(window.innerWidth >= 768 ? 4 : 2); f(); window.addEventListener("resize", f); return () => window.removeEventListener("resize", f); }, []);
   const shelves = Array.from({ length: Math.ceil(CAKES.length / per) }, (_, k) => CAKES.slice(k * per, k * per + per));
   return (
-    <div className="vitrina relative overflow-hidden rounded-[28px] bg-stage-2 text-white ring-1 ring-white/20" onPointerMove={(e) => {
+    <div className="vitrina relative overflow-hidden rounded-[28px] bg-stage-2 text-cocoa ring-1 ring-black/5" onPointerMove={(e) => {
       const r = e.currentTarget.getBoundingClientRect();
       e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
       e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
@@ -54,7 +54,7 @@ export default function Vitrina({ locale }: { locale: Locale }) {
                     <span className="relative flex h-36 w-full items-end justify-center md:h-52">
                       <span aria-hidden className="contact-shadow absolute bottom-[-4px] left-1/2 h-4 w-3/4 -translate-x-1/2" />
                       <Image src={img.src} alt="" width={img.w} height={img.h} sizes="(min-width:768px) 260px, 45vw" style={{ viewTransitionName: isOpen ? "none" : vt }}
-                        className="relative h-auto max-h-full w-auto max-w-full drop-shadow-[0_14px_18px_var(--color-shadow)] transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.04]" />
+                        className="relative h-auto max-h-full w-auto max-w-full transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.04]" />
                     </span>
                     <span className="tag relative z-10 mt-7 block w-full max-w-[11rem] origin-top rounded-sm bg-cream px-3 pb-2.5 pt-3 text-center text-cocoa shadow-[0_8px_18px_-8px_var(--color-shadow)] transition-transform duration-500">
                       <span className="block font-serif-d text-xl leading-tight">{p.name[locale]}</span>
@@ -70,7 +70,7 @@ export default function Vitrina({ locale }: { locale: Locale }) {
         </div>
       ))}
       <div aria-hidden className="glass pointer-events-none absolute inset-0 z-20" />
-      <p className="relative z-10 px-6 pb-8 pt-10 text-center text-sm text-white/90">{d.vit_hint}</p>
+      <p className="relative z-10 px-6 pb-8 pt-10 text-center text-sm text-cocoa/75">{d.vit_hint}</p>
       {open && <ProductModal p={open.p} locale={locale} viewTransitionName={open.vt} onClose={() => withTransition(() => setOpen(null))} />}
     </div>
   );

@@ -7,6 +7,7 @@ import WeddingForm from "@/components/WeddingForm";
 import HeroScene from "@/components/HeroScene";
 import CakeRing from "@/components/CakeRing";
 import CakeSpin from "@/components/CakeSpin";
+import LazyVideo from "@/components/LazyVideo";
 import WeddingGallery from "@/components/WeddingGallery";
 import { isLocale, t } from "@/lib/i18n";
 import { SHOP } from "@/lib/shop";
@@ -46,24 +47,24 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       </section>
 
       {/* HOW */}
-      <section className="bg-stage py-20 text-white md:py-32">
+      <section className="bg-stage-2 py-20 text-cocoa md:py-32">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-16">
           <div>
             <h2 className="font-serif-d text-5xl md:text-7xl">{d.exp_title}</h2>
-            <p className="mt-4 max-w-lg text-lg text-white/90">{d.exp_sub}</p>
+            <p className="mt-4 max-w-lg text-lg text-cocoa/75">{d.exp_sub}</p>
             <ol className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2">
               {steps.map(([a, b], i) => (
-                <li key={i} className="border-t border-white/40 pt-4">
-                  <span className="font-serif-d text-4xl text-sand">{i + 1}</span>
+                <li key={i} className="border-t border-black/15 pt-4">
+                  <span className="font-serif-d text-4xl text-coral">{i + 1}</span>
                   <h3 className="mt-1 font-serif-d text-2xl">{a}</h3>
-                  <p className="mt-1.5 leading-relaxed text-white/90">{b}</p>
+                  <p className="mt-1.5 leading-relaxed text-cocoa/75">{b}</p>
                 </li>
               ))}
             </ol>
           </div>
           <figure className="mx-auto w-full max-w-sm">
-            <video src="/video/proceso.mp4" poster="/video/proceso-poster.jpg" autoPlay muted loop playsInline preload="metadata" aria-label={d.proc_alt} className="aspect-[9/16] w-full rounded-[28px] object-cover shadow-[0_40px_70px_-30px_var(--color-shadow)]" />
-            <figcaption className="mt-3 text-center font-script text-2xl text-peach">{d.proc_cap}</figcaption>
+            <LazyVideo src="/video/proceso.mp4" poster="/video/proceso-poster.jpg" label={d.proc_alt} className="aspect-[9/16] w-full rounded-[28px] object-cover shadow-[0_40px_70px_-30px_var(--color-shadow)]" />
+            <figcaption className="mt-3 text-center font-script text-2xl text-coral">{d.proc_cap}</figcaption>
           </figure>
         </div>
       </section>

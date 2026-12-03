@@ -18,11 +18,11 @@ export default async function Tartas({ params }: { params: Promise<{ locale: str
   const d = t(locale);
   return (
     <main className="text-cocoa">
-      <section className="bg-stage pb-20 pt-14 text-white md:pb-28 md:pt-20">
+      <section className="bg-white pb-20 pt-14 text-cocoa md:pb-28 md:pt-20">
         <div className="mx-auto max-w-6xl px-4">
           <div className="text-center">
             <h1 className="font-serif-d text-6xl md:text-8xl">{d.vit_title}</h1>
-            <p className="mx-auto mt-4 max-w-md text-lg text-white/90">{d.vit_sub}</p>
+            <p className="mx-auto mt-4 max-w-md text-lg text-cocoa/75">{d.vit_sub}</p>
           </div>
           <div className="mt-12"><Vitrina locale={locale} /></div>
         </div>

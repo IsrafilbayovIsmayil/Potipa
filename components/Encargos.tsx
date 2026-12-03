@@ -35,7 +35,7 @@ export default function Encargos({ locale }: { locale: Locale }) {
                     <span aria-hidden className="peg absolute -top-3 left-1/2 h-7 w-3 -translate-x-1/2 rounded-sm" />
                     <span className="relative block aspect-[59/50] overflow-hidden bg-blush">
                       {PRODUCT_CUT[p.id]
-                        ? <Image src={CAKE_IMG[PRODUCT_CUT[p.id]].src} alt="" fill sizes="(min-width:768px) 300px, 68vw" style={{ viewTransitionName: isOpen ? "none" : vt }} className="object-contain p-4 drop-shadow-[0_12px_14px_var(--color-shadow)] transition-transform duration-700 group-hover:scale-[1.04]" />
+                        ? <Image src={CAKE_IMG[PRODUCT_CUT[p.id]].src} alt="" fill sizes="(min-width:768px) 300px, 68vw" style={{ viewTransitionName: isOpen ? "none" : vt }} className="object-contain p-4 transition-transform duration-700 group-hover:scale-[1.04]" />
                         : <Image src={p.image} alt="" fill sizes="(min-width:768px) 300px, 68vw" style={{ viewTransitionName: isOpen ? "none" : vt }} className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />}
                     </span>
                     <span className="mt-3 block font-serif-d text-2xl leading-tight">{p.name[locale]}</span>

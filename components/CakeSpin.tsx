@@ -24,7 +24,7 @@ export default function CakeSpin({ locale }: { locale: Locale }) {
   // load the clip only when the section comes near
   useEffect(() => {
     const el = wrap.current, v = vid.current; if (!el || !v) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { v.preload = "auto"; v.load(); io.disconnect(); } }, { rootMargin: "600px" });
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { v.preload = "auto"; v.load(); io.disconnect(); } }, { rootMargin: "150px" });
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -62,18 +62,18 @@ export default function CakeSpin({ locale }: { locale: Locale }) {
   }, [still, ready]);
 
   return (
-    <div ref={wrap} className={`relative bg-stage ${still ? "" : "h-[240svh]"}`}>
-      <section className={`${still ? "py-20" : "sticky top-[61px] h-[calc(100svh-61px)]"} relative overflow-hidden text-white`}>
+    <div ref={wrap} className={`relative bg-stage-2 ${still ? "" : "h-[240svh]"}`}>
+      <section className={`${still ? "py-20" : "sticky top-[61px] h-[calc(100svh-61px)]"} relative overflow-hidden text-cocoa`}>
         <div aria-hidden className="stage-glow pointer-events-none absolute inset-0" />
         <div className="relative mx-auto grid h-full max-w-6xl items-center gap-6 px-5 py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-16">
           <div className="text-center md:text-left">
-            <p className="font-script text-3xl text-peach md:text-4xl">{d.spin_kicker}</p>
+            <p className="font-script text-3xl text-coral md:text-4xl">{d.spin_kicker}</p>
             <h2 className="mt-1 font-serif-d text-4xl leading-[1.02] sm:text-5xl md:text-7xl">{d.spin_title}</h2>
-            <p className="mx-auto mt-3 max-w-sm text-sm text-white/90 sm:text-base md:mx-0 md:mt-4 md:text-lg">{d.spin_sub}</p>
-            <div role="tablist" aria-label={d.spin_title} className="mt-6 inline-flex rounded-full border border-white/25 p-1">
+            <p className="mx-auto mt-3 max-w-sm text-sm text-cocoa/75 sm:text-base md:mx-0 md:mt-4 md:text-lg">{d.spin_sub}</p>
+            <div role="tablist" aria-label={d.spin_title} className="mt-6 inline-flex rounded-full border border-black/15 p-1">
               {clips.map((cl, k) => (
                 <button key={cl.key} role="tab" aria-selected={k === c} onClick={() => { setC(k); setReady(false); }}
-                  className={`min-h-11 rounded-full px-4 text-sm transition-colors md:px-5 ${k === c ? "bg-white text-cocoa" : "text-white/80 hover:text-white"}`}>{cl.label}</button>
+                  className={`min-h-11 rounded-full px-4 text-sm transition-colors md:px-5 ${k === c ? "bg-cocoa text-white" : "text-cocoa/75 hover:text-cocoa"}`}>{cl.label}</button>
               ))}
             </div>
           </div>
@@ -92,10 +92,10 @@ export default function CakeSpin({ locale }: { locale: Locale }) {
               muted playsInline preload={c === 0 ? "none" : "auto"}
               onLoadedMetadata={() => setReady(true)}
               aria-label={clips[c].alt}
-              className="h-full w-auto rounded-[28px] object-cover shadow-[0_40px_80px_-30px_var(--color-shadow)] ring-1 ring-white/10"
+              className="h-full w-auto rounded-[28px] object-cover shadow-[0_40px_80px_-30px_var(--color-shadow)] ring-1 ring-black/5"
               controls={still}
             />
-            <p className="pointer-events-none absolute inset-x-0 bottom-4 text-center text-xs text-white/85 drop-shadow">{d.spin_hint}</p>
+            <p className="pointer-events-none absolute inset-x-0 bottom-4 text-center text-xs font-medium text-white [text-shadow:0_1px_3px_rgb(0_0_0/.6)]">{d.spin_hint}</p>
           </div>
         </div>
       </section>

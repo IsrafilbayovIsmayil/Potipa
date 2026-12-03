@@ -71,7 +71,7 @@ export function ProductModal({ p, locale, onClose, viewTransitionName }: { p: Pr
         <div className="grid sm:grid-cols-2">
           <div className="relative aspect-[6/5] bg-blush sm:aspect-auto sm:min-h-[460px]" style={viewTransitionName ? { viewTransitionName } : undefined}>
             {PRODUCT_CUT[p.id]
-              ? <Image src={CAKE_IMG[PRODUCT_CUT[p.id]].src} alt={p.name[locale]} fill sizes="(min-width:640px) 450px, 100vw" className="object-contain p-6 drop-shadow-[0_18px_22px_var(--color-shadow)]" />
+              ? <Image src={CAKE_IMG[PRODUCT_CUT[p.id]].src} alt={p.name[locale]} fill sizes="(min-width:640px) 450px, 100vw" className="object-contain p-6" />
               : <Image src={p.image} alt={p.name[locale]} fill sizes="(min-width:640px) 450px, 100vw" className="object-cover" />}
           </div>
           <div className="flex flex-col gap-4 p-6">

@@ -21,12 +21,13 @@
   --color-gold: #8a6d14;
   --color-gold-light: #d4af37;
   --color-blush: #fdeeeb;
-  --color-stage: #e85353; /* the logo salmon, the owner's colour: main brand surface */
-  --color-stage-2: #c94343;
-  --color-peach: #fff1ec;
-  --color-sand: #ffe1d9;
-  --color-glow: rgb(255 244 236 / .38);
-  --color-shadow: rgb(90 20 20 / .35);
+  --color-stage: #fffaf8; /* warm white: the page */
+  --color-salmon: #e85353; /* the logo colour, the owner's favourite: accents only */
+  --color-stage-2: #f7efec;
+  --color-peach: #fbe3de;
+  --color-sand: #e85353;
+  --color-glow: rgb(232 83 83 / .07);
+  --color-shadow: rgb(60 30 25 / .22);
   --color-adm-bg: #171210;
   --color-adm-card: #241b17;
   --color-adm-hot: #2a1b19;
@@ -35,16 +36,16 @@
   --color-pulse: rgb(200 71 63 / .7);
   --color-pulse-0: rgb(200 71 63 / 0);
   --color-tilt-glare: rgb(255 236 205 / .28);
-  --color-glass: rgb(255 255 255 / .06);
-  --color-glass-edge: rgb(255 255 255 / .14);
+  --color-glass: rgb(255 255 255 / .5);
+  --color-glass-edge: rgb(60 30 25 / .1);
   --color-peg: #b8915e;
   --color-peg-dark: #8c6a3f;
   --color-string: rgb(26 26 26 / .28);
-  --color-word-top: rgb(255 255 255 / .34);
-  --color-word-bottom: rgb(255 255 255 / .1);
+  --color-word-top: rgb(232 83 83 / .16);
+  --color-word-bottom: rgb(232 83 83 / .04);
   --color-spot: rgb(255 246 238 / .5);
-  --color-floor: #d84a4a;
-  --color-floor-edge: rgb(255 255 255 / .35);
+  --color-floor: #f4ebe7;
+  --color-floor-edge: rgb(60 30 25 / .08);
   --font-display: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Montserrat Variable", ui-sans-serif, system-ui, "Segoe UI", Arial, sans-serif;
   --font-script: "Sacramento", "Marck Script", cursive;
@@ -127,7 +128,7 @@ li:nth-child(even) .tag{transform:rotate(2.5deg)}
 .giant-word{font-family:var(--font-serif);font-weight:500;line-height:.74;letter-spacing:-.04em;white-space:nowrap;
   font-size:clamp(6rem,30vw,26rem);
   background:linear-gradient(to bottom,var(--color-word-top),var(--color-word-bottom));-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 18px 18px var(--color-shadow))}
+  }
 @keyframes wordin{from{opacity:0;transform:translateY(18%)}to{opacity:1;transform:none}}
 .word-in{animation:wordin 1.3s cubic-bezier(.2,.7,.2,1) .05s both}
 .hero-spot{background:radial-gradient(420px circle at var(--sx,70%) var(--sy,40%),var(--color-spot),transparent 70%);mix-blend-mode:soft-light}
@@ -137,5 +138,5 @@ li:nth-child(even) .tag{transform:rotate(2.5deg)}
 @media (prefers-reduced-motion:reduce){.word-in{animation:none}.lights-on{display:none}}
 
 /* a cake standing on the salmon floor: soft contact shadow under the stand */
-.floor{background:linear-gradient(to bottom,var(--color-floor),var(--color-stage-2));box-shadow:inset 0 1px 0 var(--color-floor-edge)}
+.floor{background:linear-gradient(to bottom,var(--color-floor),var(--color-stage));box-shadow:inset 0 1px 0 var(--color-floor-edge)}
 .contact-shadow{background:radial-gradient(closest-side,var(--color-shadow),transparent);filter:blur(6px)}
