@@ -10,7 +10,7 @@ type Item = { id: string | null; src: string; w: number; h: number; tall?: boole
 const ITEMS: Item[] = [
   { id: "boda-100", src: "/img/cut/boda-100.webp", w: 482, h: 766, tall: true },
   { id: "red-velvet", src: "/img/cut/red-velvet.webp", w: 525, h: 546 },
-  { id: "tarta-personalizada", src: "/img/cut/tarta-birthday.webp", w: 453, h: 429 },
+  { id: "tarta-decorada", src: "/img/cut/tarta-birthday.webp", w: 453, h: 429 },
   { id: "medovik", src: "/img/cut/medovik.webp", w: 536, h: 486 },
   { id: null, src: "/img/cut/azul-completa.webp", w: 1020, h: 1364, tall: true },
   { id: "pistacho-frambuesa", src: "/img/cut/pistacho.webp", w: 516, h: 561 },
@@ -28,6 +28,33 @@ export default function CakeRing({ locale }: { locale: Locale }) {
   const a = useRef(0), v = useRef(0), drag = useRef<{ x: number; a: number; t: number } | null>(null), raf = useRef(0);
 
   useEffect(() => { const f = () => setWide(window.innerWidth >= 768); f(); window.addEventListener("resize", f); return () => window.removeEventListener("resize", f); }, []);
+
+  // scroll-driven turntable: while the stage is pinned, scrolling turns the cakes once round
+  const pin = useRef<HTMLDivElement>(null);
+  const scrollA = useRef(0);
+  const [pinned, setPinned] = useState(false);
+  useEffect(() => {
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setPinned(!still);
+    if (still) return;
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        const el = pin.current; if (!el || drag.current) return;
+        const r = el.getBoundingClientRect();
+        const span = r.height - window.innerHeight;
+        const p = Math.min(1, Math.max(0, -r.top / Math.max(1, span)));
+        const next = -p * (N - 1) * STEP;
+        a.current += next - scrollA.current; scrollA.current = next;
+        cancelAnimationFrame(raf.current);
+        setAngle(a.current);
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const animateTo = useCallback((target: number) => {
     cancelAnimationFrame(raf.current);
@@ -69,7 +96,8 @@ export default function CakeRing({ locale }: { locale: Locale }) {
   const Rx = wide ? 560 : 150, Ry = wide ? 130 : 70, base = wide ? 250 : 170;
 
   return (
-    <section id="tartas" className="relative scroll-mt-16 overflow-hidden bg-stage py-16 text-white md:py-20">
+    <div ref={pin} id="tartas" className={`relative scroll-mt-16 bg-stage ${pinned ? "h-[260svh]" : ""}`}>
+    <section className={`${pinned ? "sticky top-[61px] flex h-[calc(100svh-61px)] flex-col justify-center" : "py-16 md:py-20"} relative overflow-hidden bg-stage text-white`}>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-b from-stage-2 to-stage" />
       <div className="pointer-events-none absolute left-1/2 top-0 h-full w-[80%] -translate-x-1/2 stage-glow" />
       <div className="relative mx-auto max-w-6xl px-5 text-center">
@@ -82,7 +110,7 @@ export default function CakeRing({ locale }: { locale: Locale }) {
         tabIndex={0}
         onKeyDown={(e) => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); }}
         onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
-        className="relative mx-auto mt-6 h-[300px] max-w-6xl cursor-grab touch-pan-y select-none active:cursor-grabbing md:h-[460px]"
+        className="relative mx-auto mt-4 h-[300px] w-full max-w-6xl cursor-grab touch-pan-y select-none active:cursor-grabbing md:h-[460px]"
       >
         {ITEMS.map((it, k) => {
           const th = k * STEP + angle;
@@ -115,5 +143,6 @@ export default function CakeRing({ locale }: { locale: Locale }) {
       </div>
       {open && <ProductModal p={open} locale={locale} onClose={() => setOpen(null)} />}
     </section>
+    </div>
   );
 }

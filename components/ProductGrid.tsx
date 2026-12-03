@@ -1,4 +1,5 @@
 "use client";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { PRODUCTS, eur, type Product } from "@/lib/products";
@@ -43,7 +44,7 @@ export default function ProductGrid({ category, locale, tone = "dark", kind }: {
   );
 }
 
-export function ProductModal({ p, locale, onClose }: { p: Product; locale: Locale; onClose: () => void }) {
+export function ProductModal({ p, locale, onClose, viewTransitionName }: { p: Product; locale: Locale; onClose: () => void; viewTransitionName?: string }) {
   const d = t(locale);
   const { add } = useCart();
   const [flavour, setFlavour] = useState(p.flavours?.[0]?.id);
@@ -62,11 +63,12 @@ export function ProductModal({ p, locale, onClose }: { p: Product; locale: Local
     setDone(true);
     setTimeout(onClose, 700);
   };
-  return (
+  if (typeof document === "undefined") return null;
+  return createPortal(
     <div className="fixed inset-0 z-50 grid place-items-end bg-cocoa/60 sm:place-items-center" onClick={onClose} role="dialog" aria-modal="true">
       <div className="max-h-[92vh] w-full overflow-auto rounded-t-3xl bg-cream text-cocoa sm:max-w-3xl sm:rounded-3xl" onClick={(e) => e.stopPropagation()}>
         <div className="grid sm:grid-cols-2">
-          <div className="relative aspect-[4/5] sm:aspect-auto sm:min-h-[460px]">
+          <div className="relative aspect-[4/5] sm:aspect-auto sm:min-h-[460px]" style={viewTransitionName ? { viewTransitionName } : undefined}>
             <Tilt touch max={8} className="absolute inset-0"><Image src={p.image} alt={p.name[locale]} fill sizes="450px" className="object-cover" /></Tilt>
           </div>
           <div className="flex flex-col gap-4 p-6">
@@ -107,11 +109,12 @@ export function ProductModal({ p, locale, onClose }: { p: Product; locale: Local
                 <span className="w-8 text-center">{qty}</span>
                 <button className="h-10 w-10 text-lg" onClick={() => setQty((q) => Math.min(20, q + 1))} aria-label="+">+</button>
               </div>
-              <button onClick={submit} className="flex-1 rounded-full bg-coral py-3 font-medium text-white hover:bg-coral-dark">{done ? "✓ " + d.added : d.add}</button>
+              <button onClick={submit} className="flex-1 rounded-full bg-coral py-3 font-medium text-white transition-colors hover:bg-cocoa">{done ? "✓ " + d.added : d.add}</button>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

@@ -8,7 +8,7 @@ const MS = 7000;
 const TABLE = 27; // % of the hero taken by the table surface
 
 type Slide = {
-  script: string; title: string; scene: string;
+  script: string; title: string; scene: string; word: string;
   cake: { src: string; w: number; h: number }; height: [number, number]; // cake height % (mobile, desktop)
   href: string; cta: string;
 };
@@ -16,10 +16,10 @@ type Slide = {
 export default function HeroScene({ locale }: { locale: Locale }) {
   const d = t(locale);
   const slides: Slide[] = [
-    { script: d.w_script, title: `${d.w_t1} ${d.w_t2}`, scene: "mar", cake: { src: "/img/cut/azul-completa.webp", w: 1020, h: 1364 }, height: [44, 56], href: "#contacto", cta: d.w_cta2 },
-    { script: d.hs2, title: d.ht2, scene: "jardin", cake: { src: "/img/cut/boda-100.webp", w: 482, h: 766 }, height: [46, 60], href: "#contacto", cta: d.w_cta2 },
-    { script: d.hs3, title: d.ht3, scene: "piedra", cake: { src: "/img/cut/tarta-birthday.webp", w: 453, h: 429 }, height: [30, 40], href: "#contacto", cta: d.w_cta2 },
-    { script: d.hs4, title: d.ht4, scene: "vela", cake: { src: "/img/cut/red-velvet.webp", w: 525, h: 546 }, height: [30, 38], href: `/${locale}/tartas`, cta: d.nav_cakes },
+    { script: d.w_script, title: `${d.w_t1} ${d.w_t2}`, scene: "mar", word: d.gw1, cake: { src: "/img/cut/azul-completa.webp", w: 1020, h: 1364 }, height: [44, 56], href: "#contacto", cta: d.w_cta2 },
+    { script: d.hs2, title: d.ht2, scene: "jardin", word: d.gw2, cake: { src: "/img/cut/boda-100.webp", w: 482, h: 766 }, height: [46, 60], href: "#contacto", cta: d.w_cta2 },
+    { script: d.hs3, title: d.ht3, scene: "piedra", word: d.gw3, cake: { src: "/img/cut/tarta-birthday.webp", w: 453, h: 429 }, height: [30, 40], href: "#contacto", cta: d.w_cta2 },
+    { script: d.hs4, title: d.ht4, scene: "vela", word: d.gw4, cake: { src: "/img/cut/red-velvet.webp", w: 525, h: 546 }, height: [30, 38], href: `/${locale}/tartas`, cta: d.nav_cakes },
   ];
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -47,6 +47,8 @@ export default function HeroScene({ locale }: { locale: Locale }) {
     const r = root.current.getBoundingClientRect();
     root.current.style.setProperty("--px", (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
     root.current.style.setProperty("--py", (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+    root.current.style.setProperty("--sx", `${e.clientX - r.left}px`);
+    root.current.style.setProperty("--sy", `${e.clientY - r.top}px`);
   };
   // swipe on touch
   const sx = useRef<number | null>(null);
@@ -70,6 +72,10 @@ export default function HeroScene({ locale }: { locale: Locale }) {
             <div className="absolute inset-x-[-3%] top-[-3%] transition-transform duration-500 ease-out" style={{ bottom: `${TABLE - 3}%`, transform: "translate(calc(var(--px) * -14px), calc(var(--py) * -8px))" }}>
               <Image src={`/img/scene-${sl.scene}-wall.jpg`} alt="" fill priority={k === 0} sizes="100vw" className="object-cover" />
             </div>
+            {/* a giant word standing on the table, behind the cake, like a set prop */}
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 flex justify-center overflow-hidden px-2 transition-transform duration-500 ease-out md:justify-end md:pr-[4%]" style={{ bottom: `${TABLE - 0.6}%`, transform: "translate(calc(var(--px) * -6px), 0)" }}>
+              <span key={k === i ? `w${i}` : "w"} className={`giant-word ${k === i ? "word-in" : ""}`}>{sl.word}</span>
+            </div>
             {/* table */}
             <div className="absolute inset-x-0 bottom-0" style={{ height: `${TABLE}%` }}>
               <Image src={`/img/scene-${sl.scene}-table.jpg`} alt="" fill priority={k === 0} sizes="100vw" className="object-cover object-top" />
@@ -87,6 +93,8 @@ export default function HeroScene({ locale }: { locale: Locale }) {
           </div>
         </div>
       ))}
+      <div aria-hidden className="hero-spot pointer-events-none absolute inset-0 z-20" />
+      <div aria-hidden className="lights-on pointer-events-none absolute inset-0 z-40" />
       <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-b from-black/45 via-transparent to-transparent md:bg-gradient-to-r md:from-black/60 md:via-black/20 md:to-transparent" />
 
       <div className="relative z-30 mx-auto flex h-full max-w-6xl flex-col px-5 pt-10 md:justify-center md:pt-0">

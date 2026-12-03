@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
-import ProductGrid from "@/components/ProductGrid";
+import Vitrina from "@/components/Vitrina";
+import Encargos from "@/components/Encargos";
 import { isLocale, t } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -16,22 +17,25 @@ export default async function Tartas({ params }: { params: Promise<{ locale: str
   if (!isLocale(locale)) notFound();
   const d = t(locale);
   return (
-    <main className="bg-cream pb-20 text-cocoa">
-      <div className="mx-auto max-w-6xl px-4 pt-12">
-        <div className="text-center">
-          <h1 className="font-serif-d text-5xl md:text-7xl">{d.cat_title}</h1>
-          <p className="mx-auto mt-3 max-w-md text-black/70">{d.cat_sub}</p>
+    <main className="text-cocoa">
+      <section className="bg-stage pb-20 pt-14 text-white md:pb-28 md:pt-20">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="text-center">
+            <h1 className="font-serif-d text-6xl md:text-8xl">{d.vit_title}</h1>
+            <p className="mx-auto mt-4 max-w-md text-lg text-white/75">{d.vit_sub}</p>
+          </div>
+          <div className="mt-12"><Vitrina locale={locale} /></div>
         </div>
-        <section className="mt-12 scroll-mt-20">
-          <h2 className="mb-8 font-serif-d text-4xl md:text-5xl">{d.sec_cakes}</h2>
-          <ProductGrid category="tartas" kind="fixed" locale={locale} tone="light" />
-        </section>
-        <section id="celebrar" className="mt-16 scroll-mt-20">
-          <h2 className="mb-3 font-serif-d text-4xl md:text-5xl">{d.sec_custom}</h2>
-          <p className="mb-6 max-w-lg text-black/70">{d.sec_custom_sub}</p>
-          <ProductGrid category="tartas" kind="custom" locale={locale} tone="light" />
-        </section>
-      </div>
+      </section>
+      <section id="celebrar" className="scroll-mt-20 bg-cream py-20 md:py-28">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="text-center">
+            <h2 className="font-serif-d text-5xl md:text-7xl">{d.enc_title}</h2>
+            <p className="mx-auto mt-4 max-w-md text-lg text-black/70">{d.enc_sub}</p>
+          </div>
+          <div className="mt-10"><Encargos locale={locale} /></div>
+        </div>
+      </section>
     </main>
   );
 }
