@@ -6,6 +6,10 @@
         "shadcn@latest",
         "mcp"
       ]
+    },
+    "inspo": {
+      "type": "http",
+      "url": "https://inspomcp.dev/api/mcp"
     }
   }
 }
