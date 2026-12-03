@@ -3,10 +3,11 @@ import { bakeryJsonLd, pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import ProductGrid from "@/components/ProductGrid";
 import WeddingForm from "@/components/WeddingForm";
 import HeroScene from "@/components/HeroScene";
 import CakeRing from "@/components/CakeRing";
+import CakeSpin from "@/components/CakeSpin";
+import WeddingGallery from "@/components/WeddingGallery";
 import { isLocale, t } from "@/lib/i18n";
 import { SHOP } from "@/lib/shop";
 
@@ -30,6 +31,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
       <CakeRing locale={locale} />
 
+      <CakeSpin locale={locale} />
+
       {/* WEDDINGS */}
       <section id="bodas" className="scroll-mt-16 py-20 md:py-32">
         <div className="mx-auto max-w-6xl px-5">
@@ -38,7 +41,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <h2 className="mt-1 font-serif-d text-5xl md:text-7xl">{d.sec_weddings}</h2>
             <p className="mx-auto mt-4 max-w-lg text-lg text-black/70">{d.sec_weddings_sub}</p>
           </div>
-          <div className="mx-auto mt-10 max-w-3xl"><ProductGrid category="bodas" locale={locale} tone="light" /></div>
+          <WeddingGallery locale={locale} />
         </div>
       </section>
 

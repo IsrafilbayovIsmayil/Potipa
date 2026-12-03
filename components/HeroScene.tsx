@@ -8,7 +8,7 @@ const MS = 7000;
 const TABLE = 27; // % of the hero taken by the table surface
 
 type Slide = {
-  script: string; title: string; scene: string; word: string;
+  script: string; title: string; scene: string; word: string; photo?: { src: string; pos: string };
   cake: { src: string; w: number; h: number }; height: [number, number]; // cake height % (mobile, desktop)
   href: string; cta: string;
 };
@@ -17,7 +17,7 @@ export default function HeroScene({ locale }: { locale: Locale }) {
   const d = t(locale);
   const slides: Slide[] = [
     { script: d.w_script, title: `${d.w_t1} ${d.w_t2}`, scene: "mar", word: d.gw1, cake: { src: "/img/cut/azul-completa.webp", w: 1020, h: 1364 }, height: [44, 56], href: "#contacto", cta: d.w_cta2 },
-    { script: d.hs2, title: d.ht2, scene: "jardin", word: d.gw2, cake: { src: "/img/cut/boda-100.webp", w: 482, h: 766 }, height: [46, 60], href: "#contacto", cta: d.w_cta2 },
+    { script: d.hs2, title: d.ht2, scene: "jardin", word: d.gw2, photo: { src: "/img/real/boda-vintage.jpg", pos: "60% 55%" }, cake: { src: "/img/cut/boda-100.webp", w: 482, h: 766 }, height: [46, 60], href: "#contacto", cta: d.w_cta2 },
     { script: d.hs3, title: d.ht3, scene: "piedra", word: d.gw3, cake: { src: "/img/cut/tarta-birthday.webp", w: 453, h: 429 }, height: [30, 40], href: "#contacto", cta: d.w_cta2 },
     { script: d.hs4, title: d.ht4, scene: "vela", word: d.gw4, cake: { src: "/img/cut/red-velvet.webp", w: 525, h: 546 }, height: [30, 38], href: `/${locale}/tartas`, cta: d.nav_cakes },
   ];
@@ -68,6 +68,12 @@ export default function HeroScene({ locale }: { locale: Locale }) {
       {slides.map((sl, k) => (
         <div key={k} aria-hidden={k !== i} className={`absolute inset-0 transition-opacity duration-[1300ms] ease-out ${k === i ? "z-10 opacity-100" : "z-0 opacity-0"}`}>
           <div key={k === i ? `on${i}` : "off"} className={`absolute inset-0 ${k === i ? "dolly" : ""}`}>
+            {sl.photo ? (
+              <div className="absolute inset-[-3%] transition-transform duration-500 ease-out" style={{ transform: "translate(calc(var(--px) * -10px), calc(var(--py) * -6px))" }}>
+                <Image src={sl.photo.src} alt="" fill sizes="100vw" className="object-cover" style={{ objectPosition: sl.photo.pos }} />
+                <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/25 to-black/10 md:bg-gradient-to-r md:from-black/55 md:via-black/15 md:to-transparent" />
+              </div>
+            ) : (<>
             {/* wall */}
             <div className="absolute inset-x-[-3%] top-[-3%] transition-transform duration-500 ease-out" style={{ bottom: `${TABLE - 3}%`, transform: "translate(calc(var(--px) * -14px), calc(var(--py) * -8px))" }}>
               <Image src={`/img/scene-${sl.scene}-wall.jpg`} alt="" fill priority={k === 0} sizes="100vw" className="object-cover" />
@@ -90,6 +96,7 @@ export default function HeroScene({ locale }: { locale: Locale }) {
                 className={`relative h-full w-auto max-w-none cake-shadow ${k === i ? "cakein" : ""}`}
               />
             </div>
+            </>)}
           </div>
         </div>
       ))}
