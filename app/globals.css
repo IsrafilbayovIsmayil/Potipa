@@ -20,13 +20,13 @@
   --color-crema: #f6f1ef;
   --color-gold: #8a6d14;
   --color-gold-light: #d4af37;
-  --color-blush: #fcefee;
-  --color-stage: #1c1512;
-  --color-stage-2: #3a2c24;
-  --color-peach: #f3dcc8;
-  --color-sand: #e9c9a0;
-  --color-glow: rgb(255 226 190 / .16);
-  --color-shadow: rgb(0 0 0 / .35);
+  --color-blush: #fdeeeb;
+  --color-stage: #e85353; /* the logo salmon, the owner's colour: main brand surface */
+  --color-stage-2: #c94343;
+  --color-peach: #fff1ec;
+  --color-sand: #ffe1d9;
+  --color-glow: rgb(255 244 236 / .38);
+  --color-shadow: rgb(90 20 20 / .35);
   --color-adm-bg: #171210;
   --color-adm-card: #241b17;
   --color-adm-hot: #2a1b19;
@@ -40,9 +40,11 @@
   --color-peg: #b8915e;
   --color-peg-dark: #8c6a3f;
   --color-string: rgb(26 26 26 / .28);
-  --color-word-top: rgb(255 255 255 / .3);
-  --color-word-bottom: rgb(255 255 255 / .07);
-  --color-spot: rgb(255 236 210 / .55);
+  --color-word-top: rgb(255 255 255 / .34);
+  --color-word-bottom: rgb(255 255 255 / .1);
+  --color-spot: rgb(255 246 238 / .5);
+  --color-floor: #d84a4a;
+  --color-floor-edge: rgb(255 255 255 / .35);
   --font-display: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Montserrat Variable", ui-sans-serif, system-ui, "Segoe UI", Arial, sans-serif;
   --font-script: "Sacramento", "Marck Script", cursive;
@@ -87,9 +89,6 @@ html[lang="ru"] .font-script { font-family: var(--font-script-ru); }
 @keyframes dolly{from{transform:scale(1)}to{transform:scale(1.06)}}
 .dolly{animation:dolly 9s cubic-bezier(.25,.1,.25,1) both;transform-origin:66% 72%}
 @keyframes cakein{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
-.hero-bg{filter:blur(34px) brightness(.55) saturate(1.15);transform:scale(1.1)}
-/* soft edges so a whole photo melts into what is behind it; nothing of the cake is cropped */
-.feather{-webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
 .cakein{animation:cakein 1.2s cubic-bezier(.2,.7,.2,1) .15s both}
 @media (prefers-reduced-motion:reduce){.dolly,.cakein{animation:none}}
 
@@ -134,5 +133,9 @@ li:nth-child(even) .tag{transform:rotate(2.5deg)}
 .hero-spot{background:radial-gradient(420px circle at var(--sx,70%) var(--sy,40%),var(--color-spot),transparent 70%);mix-blend-mode:soft-light}
 @property --r{syntax:"<length-percentage>";inherits:false;initial-value:0%}
 @keyframes lightson{from{--r:0%}to{--r:160%}}
-.lights-on{background:var(--color-cocoa);-webkit-mask-image:radial-gradient(circle at 68% 62%,transparent var(--r),#000 calc(var(--r) + 12%));mask-image:radial-gradient(circle at 68% 62%,transparent var(--r),#000 calc(var(--r) + 12%));animation:lightson 1.8s cubic-bezier(.6,0,.2,1) .15s both}
+.lights-on{background:var(--color-stage-2);-webkit-mask-image:radial-gradient(circle at 68% 62%,transparent var(--r),#000 calc(var(--r) + 12%));mask-image:radial-gradient(circle at 68% 62%,transparent var(--r),#000 calc(var(--r) + 12%));animation:lightson 1.8s cubic-bezier(.6,0,.2,1) .15s both}
 @media (prefers-reduced-motion:reduce){.word-in{animation:none}.lights-on{display:none}}
+
+/* a cake standing on the salmon floor: soft contact shadow under the stand */
+.floor{background:linear-gradient(to bottom,var(--color-floor),var(--color-stage-2));box-shadow:inset 0 1px 0 var(--color-floor-edge)}
+.contact-shadow{background:radial-gradient(closest-side,var(--color-shadow),transparent);filter:blur(6px)}

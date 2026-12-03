@@ -10,8 +10,8 @@ const MS = 7000;
 type Slide = { script: string; title: string; word: string; cake: keyof typeof CAKE_IMG; href: string; cta: string };
 
 /**
- * First screen. Each slide shows one real cake WHOLE (object-contain, never cropped), standing in front of a
- * blurred, enlarged copy of its own photo, so the light and colour around it are always its own.
+ * First screen. Each slide shows one real cake WHOLE (cut out with its crown, flowers and stand), standing on
+ * the salmon floor of the brand colour, with a giant word behind it like a set prop.
  */
 export default function HeroScene({ locale }: { locale: Locale }) {
   const d = t(locale);
@@ -68,18 +68,17 @@ export default function HeroScene({ locale }: { locale: Locale }) {
         const on = k === i;
         return (
           <div key={k} aria-hidden={!on} className={`absolute inset-0 transition-opacity duration-[1300ms] ease-out ${on ? "z-10 opacity-100" : "z-0 opacity-0"}`}>
-            {/* its own photo, blurred and enlarged, as the room around the cake */}
-            <div className="absolute inset-[-8%] transition-transform duration-700 ease-out" style={{ transform: "translate(calc(var(--px) * -16px), calc(var(--py) * -10px))" }}>
-              <Image src={img.src} alt="" fill priority={k === 0} sizes="40vw" className="hero-bg object-cover" />
-            </div>
-            {/* giant word standing behind the cake */}
-            <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-[16%] flex justify-center overflow-hidden px-2 transition-transform duration-500 ease-out md:bottom-[20%] md:justify-end md:pr-[3%]" style={{ transform: "translate(calc(var(--px) * -6px), 0)" }}>
+            {/* floor the cake stands on */}
+            <div aria-hidden className="floor absolute inset-x-0 bottom-0 h-[24%]" />
+            {/* giant word standing on the floor, behind the cake */}
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-[24%] flex justify-center overflow-hidden px-2 transition-transform duration-500 ease-out md:justify-end md:pr-[3%]" style={{ transform: "translate(calc(var(--px) * -6px), 0)" }}>
               <span key={on ? `w${i}` : "w"} className={`giant-word ${on ? "word-in" : ""}`}>{sl.word}</span>
             </div>
-            {/* the cake itself, whole */}
-            <div className="absolute inset-x-4 bottom-[9%] top-[44%] transition-transform duration-500 ease-out md:inset-x-auto md:bottom-[7%] md:left-[45%] md:right-[2%] md:top-[6%]" style={{ transform: "translate(calc(var(--px) * 8px), calc(var(--py) * 4px))" }}>
-              <div key={on ? `d${i}` : "d"} className={`flex h-full w-full items-center justify-center md:justify-end ${on ? "cakein" : ""}`}>
-                <Image src={img.src} alt="" width={img.w} height={img.h} priority={k === 0} sizes="(min-width:768px) 55vw, 92vw" className="feather h-auto max-h-full w-auto max-w-full" />
+            {/* the cake itself, whole, standing on the floor */}
+            <div className="absolute inset-x-4 bottom-[13%] top-[40%] transition-transform duration-500 ease-out md:inset-x-auto md:bottom-[13%] md:left-[46%] md:right-[3%] md:top-[8%]" style={{ transform: "translate(calc(var(--px) * 8px), 0)" }}>
+              <div key={on ? `d${i}` : "d"} className={`relative flex h-full w-full items-end justify-center ${on ? "cakein" : ""}`}>
+                <span aria-hidden className="contact-shadow absolute bottom-[-3%] left-1/2 h-[9%] w-[60%] -translate-x-1/2" />
+                <Image src={img.src} alt="" width={img.w} height={img.h} priority={k === 0} sizes="(min-width:768px) 45vw, 80vw" className="relative h-auto max-h-full w-auto max-w-full drop-shadow-[0_24px_30px_var(--color-shadow)]" />
               </div>
             </div>
           </div>
@@ -87,7 +86,7 @@ export default function HeroScene({ locale }: { locale: Locale }) {
       })}
       <div aria-hidden className="hero-spot pointer-events-none absolute inset-0 z-20" />
       <div aria-hidden className="lights-on pointer-events-none absolute inset-0 z-40" />
-      <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-b from-black/55 via-black/10 to-transparent md:bg-gradient-to-r md:from-black/60 md:via-black/15 md:to-transparent" />
+      <div aria-hidden className="stage-glow pointer-events-none absolute inset-0 z-[5]" />
 
       <div className="relative z-30 mx-auto flex h-full max-w-6xl flex-col px-5 pt-8 md:justify-center md:pt-0">
         <div key={`t${i}`} className="max-w-xl text-center md:-mt-10 md:max-w-[44%] md:text-left">
@@ -105,7 +104,7 @@ export default function HeroScene({ locale }: { locale: Locale }) {
           <div className="flex items-center gap-5">
             {slides.map((_, k) => (
               <button key={k} onClick={() => go(k)} aria-label={`${String(k + 1).padStart(2, "0")} de ${String(slides.length).padStart(2, "0")}`} aria-current={k === i}
-                className={`group min-h-11 py-2.5 text-left text-xs tabular-nums transition-colors ${k === i ? "text-white" : "text-white/60 hover:text-white"}`}>
+                className={`group min-h-11 py-2.5 text-left text-xs tabular-nums transition-colors ${k === i ? "text-white" : "text-white/90 hover:text-white"}`}>
                 {String(k + 1).padStart(2, "0")}
                 <span className="mt-1.5 block h-px w-12 origin-left scale-x-[.67] overflow-hidden bg-white/25 transition-transform duration-300 group-hover:scale-x-100 md:w-16 md:scale-x-75">
                   {k === i && <span key={`p${i}${paused}`} className="block h-full origin-left bg-white" style={{ animation: paused || still || done ? "none" : `prog ${MS}ms linear both` }} />}

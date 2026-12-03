@@ -99,11 +99,11 @@ export default function CakeRing({ locale }: { locale: Locale }) {
   return (
     <div ref={pin} id="tartas" className={`relative scroll-mt-16 bg-stage ${pinned ? "h-[260svh]" : ""}`}>
     <section className={`${pinned ? "sticky top-[61px] flex h-[calc(100svh-61px)] flex-col justify-center" : "py-16 md:py-20"} relative overflow-hidden bg-stage text-white`}>
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-b from-stage-2 to-stage" />
+      <div className="floor pointer-events-none absolute inset-x-0 bottom-0 h-[40%]" />
       <div className="pointer-events-none absolute left-1/2 top-0 h-full w-[80%] -translate-x-1/2 stage-glow" />
       <div className="relative mx-auto max-w-6xl px-5 text-center">
         <h2 className="font-serif-d text-5xl md:text-6xl">{d.col_title}</h2>
-        <p className="mt-2 text-sm text-white/55">{d.ring_hint}</p>
+        <p className="mt-2 text-sm text-white/90">{d.ring_hint}</p>
       </div>
 
       <div
@@ -124,7 +124,8 @@ export default function CakeRing({ locale }: { locale: Locale }) {
             <div key={k} aria-hidden={k !== front}
               className="absolute bottom-[14%] left-1/2 will-change-transform"
               style={{ transform: `translate3d(calc(-50% + ${x}px), ${y}px, 0) scale(${s})`, transformOrigin: "50% 100%", zIndex: Math.round(depth * 100), opacity: 0.15 + 0.85 * depth ** 1.3, filter: depth < 0.7 ? `blur(${(0.7 - depth) * 5}px) brightness(${0.6 + depth * 0.5})` : undefined }}>
-              <Image src={CAKE_IMG[it.img].src} alt="" width={CAKE_IMG[it.img].w} height={CAKE_IMG[it.img].h} draggable={false} sizes="(min-width:768px) 360px, 220px" className="feather relative w-auto max-w-none rounded-2xl" style={{ height: h }} />
+              <Image src={CAKE_IMG[it.img].src} alt="" width={CAKE_IMG[it.img].w} height={CAKE_IMG[it.img].h} draggable={false} sizes="(min-width:768px) 360px, 220px" className="relative w-auto max-w-none drop-shadow-[0_16px_20px_var(--color-shadow)]" style={{ height: h }} />
+              <span aria-hidden className="contact-shadow absolute bottom-[-6px] left-1/2 h-5 w-3/4 -translate-x-1/2" />
             </div>
           );
         })}
@@ -134,7 +135,7 @@ export default function CakeRing({ locale }: { locale: Locale }) {
         <button onClick={() => step(-1)} aria-label={d.prev} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/40 transition-colors hover:bg-white hover:text-cocoa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M15 6l-6 6 6 6" /></svg></button>
         <div key={front} className="rise min-w-0 text-center" aria-live="polite">
           <p className="font-serif-d text-2xl leading-tight md:text-3xl">{p ? p.name[locale] : d.ring_wedding}</p>
-          <p className="mt-1 text-sm text-white/60">{p ? priceText(p, locale) : d.col1s}</p>
+          <p className="mt-1 text-sm text-white/90">{p ? priceText(p, locale) : d.col1s}</p>
           {p && p.kind === "fixed"
             ? <button onClick={() => setOpen(p)} className="btn mt-4 bg-white px-7 text-cocoa transition-colors hover:bg-peach">{d.ring_open}</button>
             : <Link href="#contacto" className="btn mt-4 bg-white px-7 text-cocoa transition-colors hover:bg-peach">{d.ring_quote}</Link>}

@@ -69,7 +69,7 @@ export default function CakeSpin({ locale }: { locale: Locale }) {
           <div className="text-center md:text-left">
             <p className="font-script text-3xl text-peach md:text-4xl">{d.spin_kicker}</p>
             <h2 className="mt-1 font-serif-d text-4xl leading-[1.02] sm:text-5xl md:text-7xl">{d.spin_title}</h2>
-            <p className="mx-auto mt-3 max-w-sm text-sm text-white/75 sm:text-base md:mx-0 md:mt-4 md:text-lg">{d.spin_sub}</p>
+            <p className="mx-auto mt-3 max-w-sm text-sm text-white/90 sm:text-base md:mx-0 md:mt-4 md:text-lg">{d.spin_sub}</p>
             <div role="tablist" aria-label={d.spin_title} className="mt-6 inline-flex rounded-full border border-white/25 p-1">
               {clips.map((cl, k) => (
                 <button key={cl.key} role="tab" aria-selected={k === c} onClick={() => { setC(k); setReady(false); }}

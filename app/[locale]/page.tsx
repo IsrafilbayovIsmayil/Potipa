@@ -47,18 +47,24 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
       {/* HOW */}
       <section className="bg-stage py-20 text-white md:py-32">
-        <div className="mx-auto max-w-6xl px-5 text-center">
-          <h2 className="font-serif-d text-5xl md:text-7xl">{d.exp_title}</h2>
-          <p className="mx-auto mt-4 max-w-lg text-lg text-white/75">{d.exp_sub}</p>
-          <ol className="mt-14 grid gap-x-8 gap-y-10 text-left sm:grid-cols-2 lg:grid-cols-4">
-            {steps.map(([a, b], i) => (
-              <li key={i} className="border-t border-sand/40 pt-5">
-                <span className="font-serif-d text-5xl text-sand">{i + 1}</span>
-                <h3 className="mt-2 font-serif-d text-2xl">{a}</h3>
-                <p className="mt-2 leading-relaxed text-white/70">{b}</p>
-              </li>
-            ))}
-          </ol>
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-16">
+          <div>
+            <h2 className="font-serif-d text-5xl md:text-7xl">{d.exp_title}</h2>
+            <p className="mt-4 max-w-lg text-lg text-white/90">{d.exp_sub}</p>
+            <ol className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2">
+              {steps.map(([a, b], i) => (
+                <li key={i} className="border-t border-white/40 pt-4">
+                  <span className="font-serif-d text-4xl text-sand">{i + 1}</span>
+                  <h3 className="mt-1 font-serif-d text-2xl">{a}</h3>
+                  <p className="mt-1.5 leading-relaxed text-white/90">{b}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <figure className="mx-auto w-full max-w-sm">
+            <video src="/video/proceso.mp4" poster="/video/proceso-poster.jpg" autoPlay muted loop playsInline preload="metadata" aria-label={d.proc_alt} className="aspect-[9/16] w-full rounded-[28px] object-cover shadow-[0_40px_70px_-30px_var(--color-shadow)]" />
+            <figcaption className="mt-3 text-center font-script text-2xl text-peach">{d.proc_cap}</figcaption>
+          </figure>
         </div>
       </section>
 
