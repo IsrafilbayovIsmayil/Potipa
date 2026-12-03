@@ -69,7 +69,6 @@ export default function Vitrina({ locale }: { locale: Locale }) {
           <div aria-hidden className="shelf absolute inset-x-0 top-[11.5rem] h-3 md:top-[16.5rem]" />
         </div>
       ))}
-      <div aria-hidden className="glass pointer-events-none absolute inset-0 z-20" />
       <p className="relative z-10 px-6 pb-8 pt-10 text-center text-sm text-cocoa/75">{d.vit_hint}</p>
       {open && <ProductModal p={open.p} locale={locale} viewTransitionName={open.vt} onClose={() => withTransition(() => setOpen(null))} />}
     </div>

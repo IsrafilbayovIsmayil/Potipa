@@ -5,7 +5,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import WeddingForm from "@/components/WeddingForm";
 import HeroScene from "@/components/HeroScene";
-import CakeRing from "@/components/CakeRing";
+import CategoryStrip from "@/components/CategoryStrip";
+import Vitrina from "@/components/Vitrina";
 import CakeSpin from "@/components/CakeSpin";
 import LazyVideo from "@/components/LazyVideo";
 import WeddingGallery from "@/components/WeddingGallery";
@@ -30,9 +31,20 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(bakeryJsonLd(locale, d.w_sub)) }} />
       <HeroScene locale={locale} />
 
-      <CakeRing locale={locale} />
+      <CategoryStrip locale={locale} />
 
-      <CakeSpin locale={locale} />
+      <section id="tartas" className="scroll-mt-16 bg-white py-16 md:py-24">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="flex flex-col items-center gap-4 text-center md:flex-row md:items-end md:justify-between md:text-left">
+            <div>
+              <h2 className="font-serif-d text-5xl md:text-7xl">{d.vit_title}</h2>
+              <p className="mt-3 max-w-md text-lg text-cocoa/75">{d.vit_sub}</p>
+            </div>
+            <Link href={`/${locale}/tartas`} className="btn border border-cocoa/30 px-7 transition-colors hover:bg-cocoa hover:text-white">{d.see_all}</Link>
+          </div>
+          <div className="mt-10"><Vitrina locale={locale} /></div>
+        </div>
+      </section>
 
       {/* WEDDINGS */}
       <section id="bodas" className="scroll-mt-16 py-20 md:py-32">
@@ -45,6 +57,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <WeddingGallery locale={locale} />
         </div>
       </section>
+
+      <CakeSpin locale={locale} />
 
       {/* HOW */}
       <section className="bg-stage-2 py-20 text-cocoa md:py-32">

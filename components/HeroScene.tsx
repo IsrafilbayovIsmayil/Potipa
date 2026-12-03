@@ -53,7 +53,7 @@ export default function HeroScene({ locale }: { locale: Locale }) {
       onMouseLeave={() => setPaused(false)}
       onTouchStart={(e) => { sx.current = e.touches[0].clientX; }}
       onTouchEnd={(e) => { if (sx.current == null) return; const dx = e.changedTouches[0].clientX - sx.current; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); sx.current = null; }}
-      className="relative isolate h-[calc(100svh-61px)] min-h-[600px] max-h-[940px] overflow-hidden bg-stage text-cocoa"
+      className="relative isolate h-[calc(100svh-61px-96px)] min-h-[560px] max-h-[820px] md:h-[calc(100svh-61px-120px)] overflow-hidden bg-stage text-cocoa"
     >
       {slides.map((sl, k) => {
         if (k !== i && k !== prev) return null; // only the current slide (and the one fading out) is rendered
@@ -83,9 +83,9 @@ export default function HeroScene({ locale }: { locale: Locale }) {
         <div key={`t${i}`} className="max-w-xl text-center md:-mt-10 md:max-w-[44%] md:text-left">
           <p className="rise font-script text-3xl text-coral md:text-4xl">{cur.script}</p>
           <h1 className="rise mt-1 font-serif-d text-[2.6rem] leading-[1.02] [animation-delay:.08s] sm:text-6xl md:text-7xl lg:text-[5.4rem]">{cur.title}</h1>
-          <div className="rise mt-5 flex justify-center gap-3 [animation-delay:.2s] md:mt-8 md:justify-start">
-            <Link href={cur.href} className="btn bg-coral px-7 text-white transition-colors hover:bg-cocoa">{cur.cta}</Link>
-            <span className="hidden sm:inline-flex"><Link href="#tartas" className="btn border border-cocoa/30 px-7 text-cocoa transition-colors hover:border-cocoa hover:bg-cocoa hover:text-white">{d.col_title}</Link></span>
+          <div className="rise mt-5 flex flex-wrap justify-center gap-2 [animation-delay:.2s] sm:gap-3 md:mt-8 md:justify-start">
+            <Link href={cur.href} className="btn bg-coral px-5 text-white sm:px-7 transition-colors hover:bg-cocoa">{cur.cta}</Link>
+            <span className="inline-flex"><Link href="#tartas" className="btn border border-cocoa/30 px-5 text-cocoa sm:px-7 transition-colors hover:border-cocoa hover:bg-cocoa hover:text-white">{d.hero_see}</Link></span>
           </div>
         </div>
       </div>
