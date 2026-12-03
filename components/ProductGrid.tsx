@@ -45,7 +45,7 @@ export default function ProductGrid({ category, locale, tone = "dark", kind }: {
   );
 }
 
-export function ProductModal({ p, locale, onClose, viewTransitionName }: { p: Product; locale: Locale; onClose: () => void; viewTransitionName?: string }) {
+export function ProductModal({ p, locale, onClose }: { p: Product; locale: Locale; onClose: () => void }) {
   const d = t(locale);
   const { add } = useCart();
   const [flavour, setFlavour] = useState(p.flavours?.[0]?.id);
@@ -66,10 +66,10 @@ export function ProductModal({ p, locale, onClose, viewTransitionName }: { p: Pr
   };
   if (typeof document === "undefined") return null;
   return createPortal(
-    <div className="fixed inset-0 z-50 grid place-items-end bg-cocoa/60 sm:place-items-center" onClick={onClose} role="dialog" aria-modal="true">
-      <div className="max-h-[92vh] w-full overflow-auto rounded-t-3xl bg-cream text-cocoa sm:max-w-3xl sm:rounded-3xl" onClick={(e) => e.stopPropagation()}>
+    <div className="sheet-bg fixed inset-0 z-50 grid place-items-end bg-cocoa/60 sm:place-items-center" onClick={onClose} role="dialog" aria-modal="true">
+      <div className="sheet max-h-[92vh] w-full overflow-auto rounded-t-3xl bg-cream text-cocoa sm:max-w-3xl sm:rounded-3xl" onClick={(e) => e.stopPropagation()}>
         <div className="grid sm:grid-cols-2">
-          <div className="relative aspect-[6/5] bg-blush sm:aspect-auto sm:min-h-[460px]" style={viewTransitionName ? { viewTransitionName } : undefined}>
+          <div className="relative aspect-[6/5] bg-blush sm:aspect-auto sm:min-h-[460px]">
             {PRODUCT_CUT[p.id]
               ? <Image src={CAKE_IMG[PRODUCT_CUT[p.id]].src} alt={p.name[locale]} fill sizes="(min-width:640px) 450px, 100vw" className="object-contain p-6" />
               : <Image src={p.image} alt={p.name[locale]} fill sizes="(min-width:640px) 450px, 100vw" className="object-cover" />}
