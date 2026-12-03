@@ -5,9 +5,11 @@ import type { Locale } from "@/lib/i18n";
 import { productById, type Product } from "@/lib/products";
 import { ProductModal, priceText } from "./ProductGrid";
 import { withTransition } from "./Vitrina";
+import { CAKE_IMG } from "@/lib/cakes";
 
 /** Made-to-order cakes as polaroids pegged to a string, the way past orders hang in the shop. */
 const IDS = ["tarta-decorada", "bomba", "tarta-personalizada", "tarta-imagen", "arco-iris", "tiramisu-mini"];
+const IMG: Record<string, keyof typeof CAKE_IMG> = { "tarta-decorada": "tarta-birthday", bomba: "bomba", "tarta-personalizada": "olivia", "tarta-imagen": "tarta-imagen", "arco-iris": "arco-iris", "tiramisu-mini": "tiramisu-mini" };
 const TILT = [-4, 3, -2, 4, -3, 2];
 
 export default function Encargos({ locale }: { locale: Locale }) {
@@ -32,8 +34,8 @@ export default function Encargos({ locale }: { locale: Locale }) {
                     aria-label={`${p.name[locale]}, ${priceText(p, locale)}`}
                   >
                     <span aria-hidden className="peg absolute -top-3 left-1/2 h-7 w-3 -translate-x-1/2 rounded-sm" />
-                    <span className="relative block aspect-square overflow-hidden bg-crema">
-                      <Image src={p.image} alt="" fill sizes="(min-width:768px) 300px, 68vw" style={{ viewTransitionName: isOpen ? "none" : vt }} className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <span className="relative block overflow-hidden bg-stage">
+                      <Image src={CAKE_IMG[IMG[p.id]].src} alt="" width={CAKE_IMG[IMG[p.id]].w} height={CAKE_IMG[IMG[p.id]].h} sizes="(min-width:768px) 300px, 68vw" style={{ viewTransitionName: isOpen ? "none" : vt }} className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.03]" />
                     </span>
                     <span className="mt-3 block font-serif-d text-2xl leading-tight">{p.name[locale]}</span>
                     <span className="mt-1 flex items-baseline justify-between gap-2">

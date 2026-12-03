@@ -1,0 +1,22 @@
+/** Whole-cake photos (cropped from the shop's own posters, poster text painted out). Never crop these further: show them with object-contain. */
+export const CAKE_IMG: Record<string, { src: string; w: number; h: number }> = {
+  "azul": { src: "/img/full/azul.jpg", w: 1200, h: 1600 },
+  "boda-100": { src: "/img/full/boda-100.jpg", w: 944, h: 1015 },
+  "boda-50": { src: "/img/full/boda-50.jpg", w: 778, h: 1060 },
+  "bomba": { src: "/img/full/bomba.jpg", w: 944, h: 915 },
+  "carrot": { src: "/img/full/carrot.jpg", w: 944, h: 765 },
+  "ferrero": { src: "/img/full/ferrero.jpg", w: 944, h: 780 },
+  "medovik": { src: "/img/full/medovik.jpg", w: 944, h: 770 },
+  "olivia": { src: "/img/full/olivia.jpg", w: 944, h: 770 },
+  "pistacho": { src: "/img/full/pistacho.jpg", w: 944, h: 700 },
+  "red-velvet-mini": { src: "/img/full/red-velvet-mini.jpg", w: 944, h: 750 },
+  "red-velvet": { src: "/img/full/red-velvet.jpg", w: 944, h: 740 },
+  "tarta-birthday": { src: "/img/full/tarta-birthday.jpg", w: 944, h: 800 },
+  "tarta-imagen": { src: "/img/full/tarta-imagen.jpg", w: 944, h: 810 },
+  "tiramisu-grande": { src: "/img/full/tiramisu-grande.jpg", w: 944, h: 865 },
+  "tiramisu-mini": { src: "/img/full/tiramisu-mini.jpg", w: 944, h: 810 },
+  "real-boda-vintage": { src: "/img/real/boda-vintage.jpg", w: 1170, h: 1170 },
+  "real-boda-pisos": { src: "/img/real/boda-pisos.jpg", w: 1170, h: 1170 },
+  "real-boda-rosas": { src: "/img/real/boda-rosas.jpg", w: 1170, h: 1170 },
+  "arco-iris": { src: "/img/arco-iris.jpg", w: 530, h: 810 },
+};

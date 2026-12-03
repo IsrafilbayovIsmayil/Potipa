@@ -68,8 +68,8 @@ export function ProductModal({ p, locale, onClose, viewTransitionName }: { p: Pr
     <div className="fixed inset-0 z-50 grid place-items-end bg-cocoa/60 sm:place-items-center" onClick={onClose} role="dialog" aria-modal="true">
       <div className="max-h-[92vh] w-full overflow-auto rounded-t-3xl bg-cream text-cocoa sm:max-w-3xl sm:rounded-3xl" onClick={(e) => e.stopPropagation()}>
         <div className="grid sm:grid-cols-2">
-          <div className="relative aspect-[4/5] sm:aspect-auto sm:min-h-[460px]" style={viewTransitionName ? { viewTransitionName } : undefined}>
-            <Tilt touch max={8} className="absolute inset-0"><Image src={p.image} alt={p.name[locale]} fill sizes="450px" className="object-cover" /></Tilt>
+          <div className="relative aspect-[6/5] bg-stage sm:aspect-auto sm:min-h-[460px]" style={viewTransitionName ? { viewTransitionName } : undefined}>
+            <Image src={p.image} alt={p.name[locale]} fill sizes="(min-width:640px) 450px, 100vw" className="object-contain" />
           </div>
           <div className="flex flex-col gap-4 p-6">
             <div className="flex items-start justify-between gap-3">

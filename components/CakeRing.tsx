@@ -5,17 +5,18 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { t, type Locale } from "@/lib/i18n";
 import { productById, type Product } from "@/lib/products";
 import { ProductModal, priceText } from "./ProductGrid";
+import { CAKE_IMG } from "@/lib/cakes";
 
-type Item = { id: string | null; src: string; w: number; h: number; tall?: boolean };
+type Item = { id: string | null; img: keyof typeof CAKE_IMG; tall?: boolean };
 const ITEMS: Item[] = [
-  { id: "boda-100", src: "/img/cut/boda-100.webp", w: 482, h: 766, tall: true },
-  { id: "red-velvet", src: "/img/cut/red-velvet.webp", w: 525, h: 546 },
-  { id: "tarta-decorada", src: "/img/cut/tarta-birthday.webp", w: 453, h: 429 },
-  { id: "medovik", src: "/img/cut/medovik.webp", w: 536, h: 486 },
-  { id: null, src: "/img/cut/azul-completa.webp", w: 1020, h: 1364, tall: true },
-  { id: "pistacho-frambuesa", src: "/img/cut/pistacho.webp", w: 516, h: 561 },
-  { id: "carrot-cake", src: "/img/cut/carrot.webp", w: 495, h: 490 },
-  { id: "red-velvet-mini", src: "/img/cut/red-velvet-mini.webp", w: 1074, h: 1022 },
+  { id: "boda-100", img: "boda-100", tall: true },
+  { id: "red-velvet", img: "red-velvet" },
+  { id: "ferrero", img: "ferrero" },
+  { id: "tarta-decorada", img: "tarta-birthday" },
+  { id: "medovik", img: "medovik" },
+  { id: null, img: "azul", tall: true },
+  { id: "pistacho-frambuesa", img: "pistacho" },
+  { id: "carrot-cake", img: "carrot" },
 ];
 const N = ITEMS.length;
 const STEP = (Math.PI * 2) / N;
@@ -93,7 +94,7 @@ export default function CakeRing({ locale }: { locale: Locale }) {
   const front = ((Math.round(-angle / STEP) % N) + N) % N;
   const item = ITEMS[front];
   const p = item.id ? productById(item.id) : null;
-  const Rx = wide ? 560 : 150, Ry = wide ? 130 : 70, base = wide ? 250 : 170;
+  const Rx = wide ? 580 : 165, Ry = wide ? 120 : 70, base = wide ? 250 : 165;
 
   return (
     <div ref={pin} id="tartas" className={`relative scroll-mt-16 bg-stage ${pinned ? "h-[260svh]" : ""}`}>
@@ -118,13 +119,12 @@ export default function CakeRing({ locale }: { locale: Locale }) {
           const x = Math.sin(th) * Rx;
           const y = -(1 - depth) * Ry;
           const s = wide ? 0.3 + 0.7 * depth ** 1.6 : 0.2 + 0.8 * depth ** 2.4;
-          const h = base * (it.tall ? 1.35 : 1);
+          const h = base * (it.tall ? 1.3 : 1);
           return (
             <div key={k} aria-hidden={k !== front}
               className="absolute bottom-[14%] left-1/2 will-change-transform"
               style={{ transform: `translate3d(calc(-50% + ${x}px), ${y}px, 0) scale(${s})`, transformOrigin: "50% 100%", zIndex: Math.round(depth * 100), opacity: 0.15 + 0.85 * depth ** 1.3, filter: depth < 0.7 ? `blur(${(0.7 - depth) * 5}px) brightness(${0.6 + depth * 0.5})` : undefined }}>
-              <span aria-hidden className="absolute bottom-[-4%] left-1/2 h-[10%] w-[90%] -translate-x-1/2 rounded-[50%] bg-black/60 blur-[12px]" />
-              <Image src={it.src} alt="" width={it.w} height={it.h} draggable={false} sizes="(min-width:768px) 340px, 220px" className="relative w-auto max-w-none" style={{ height: h }} />
+              <Image src={CAKE_IMG[it.img].src} alt="" width={CAKE_IMG[it.img].w} height={CAKE_IMG[it.img].h} draggable={false} sizes="(min-width:768px) 360px, 220px" className="feather relative w-auto max-w-none rounded-2xl" style={{ height: h }} />
             </div>
           );
         })}

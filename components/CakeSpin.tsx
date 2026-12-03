@@ -7,6 +7,7 @@ export default function CakeSpin({ locale }: { locale: Locale }) {
   const d = t(locale);
   const clips = [
     { key: "lazos", label: d.spin_c1, src: "/video/giro.mp4", poster: "/video/giro-poster.jpg", alt: d.spin_alt },
+    { key: "encaje", label: d.spin_c3, src: "/video/giro-encaje.mp4", poster: "/video/giro-encaje-poster.jpg", alt: d.spin_alt3 },
     { key: "obras", label: d.spin_c2, src: "/video/giro-obras.mp4", poster: "/video/giro-obras-poster.jpg", alt: d.spin_alt2 },
   ];
   const [c, setC] = useState(0);
@@ -72,7 +73,7 @@ export default function CakeSpin({ locale }: { locale: Locale }) {
             <div role="tablist" aria-label={d.spin_title} className="mt-6 inline-flex rounded-full border border-white/25 p-1">
               {clips.map((cl, k) => (
                 <button key={cl.key} role="tab" aria-selected={k === c} onClick={() => { setC(k); setReady(false); }}
-                  className={`min-h-11 rounded-full px-5 text-sm transition-colors ${k === c ? "bg-white text-cocoa" : "text-white/80 hover:text-white"}`}>{cl.label}</button>
+                  className={`min-h-11 rounded-full px-4 text-sm transition-colors md:px-5 ${k === c ? "bg-white text-cocoa" : "text-white/80 hover:text-white"}`}>{cl.label}</button>
               ))}
             </div>
           </div>
