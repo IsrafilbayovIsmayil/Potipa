@@ -24,13 +24,13 @@ export const SPONGES: Opt[] = [
   { id: "almendra", color: "#e8cf9a", label: { es: "Almendra", ca: "Ametlla", en: "Almond", ru: "Миндальный" } },
   { id: "pistacho", color: "#b9bf6a", label: { es: "Pistacho", ca: "Pistatxo", en: "Pistachio", ru: "Фисташковый" } },
   { id: "coco", color: "#f4ead4", label: { es: "Coco", ca: "Coco", en: "Coconut", ru: "Кокосовый" } },
-  { id: "cremoso", color: "#ecd3a0", label: { es: "Cremoso", ca: "Cremós", en: "Creamy", ru: "Нежный сливочный" } },
+  { id: "cremoso", color: "#ecd3a0", label: { es: "Cremoso", ca: "Cremós", en: "Creamy", ru: "Сливочный" } },
   { id: "redvelvet", color: "#9e2b31", label: { es: "Red velvet", ca: "Red velvet", en: "Red velvet", ru: "Red velvet" } },
   { id: "zanahoria", color: "#c98a4b", label: { es: "Zanahoria", ca: "Pastanaga", en: "Carrot", ru: "Морковный" } },
 ];
 
 export const CREAMS: Opt[] = [
-  { id: "nata", color: "#fbf6ec", label: { es: "Crema de nata", ca: "Crema de nata", en: "Whipped cream", ru: "Сливочный крем" } },
+  { id: "nata", color: "#fbf6ec", label: { es: "Crema de nata", ca: "Crema de nata", en: "Fresh cream", ru: "Крем на сливках" } },
   { id: "nutella", color: "#7a4a2e", label: { es: "Crema de Nutella", ca: "Crema de Nutella", en: "Nutella cream", ru: "Крем с Nutella" } },
   { id: "pistacho", color: "#c3cf6c", label: { es: "Crema natural de pistacho", ca: "Crema natural de pistatxo", en: "Natural pistachio cream", ru: "Натуральный фисташковый крем" } },
   { id: "frambuesa", color: "#ee7a9a", label: { es: "Crema de frambuesa", ca: "Crema de gerds", en: "Raspberry cream", ru: "Малиновый крем" } },
@@ -72,13 +72,13 @@ export const COLOURS: Opt[] = [
 
 export const FINISHES: Opt[] = [
   { id: "liso", label: { es: "Lisa", ca: "Llisa", en: "Smooth", ru: "Гладкое" } },
-  { id: "espatula", label: { es: "Con espátula", ca: "Amb espàtula", en: "Palette-knife lines", ru: "Полосы шпателем" } },
+  { id: "espatula", label: { es: "Texturizada con espátula", ca: "Texturada amb espàtula", en: "Spatula texture", ru: "Фактура шпателем" } },
   { id: "coco", label: { es: "Coco rallado", ca: "Coco ratllat", en: "Grated coconut", ru: "Кокосовая стружка" } },
   { id: "merengue", label: { es: "Merengue flameado", ca: "Merenga flamejada", en: "Torched meringue", ru: "Обжаренное безе" } },
 ];
 
 export const DRIPS: Opt[] = [
-  { id: "none", label: { es: "Sin goteo", ca: "Sense degoteig", en: "No drip", ru: "Без подтёков" } },
+  { id: "none", label: { es: "Sin chorreado", ca: "Sense degoteig", en: "No drip", ru: "Без подтёков" } },
   { id: "rosa", color: "#f07aa8", label: { es: "Rosa", ca: "Rosa", en: "Pink", ru: "Розовые" } },
   { id: "blanco", color: "#fbf7f0", label: { es: "Chocolate blanco", ca: "Xocolata blanca", en: "White chocolate", ru: "Белый шоколад" } },
   { id: "chocolate", color: "#4a2a1c", label: { es: "Chocolate", ca: "Xocolata", en: "Chocolate", ru: "Шоколад" } },
@@ -90,7 +90,7 @@ export const BORDERS: Opt[] = [
   { id: "none", label: { es: "Sin borde", ca: "Sense vora", en: "No border", ru: "Без бордюра" } },
   { id: "rosetas", label: { es: "Rosetas de crema", ca: "Rosetes de crema", en: "Cream rosettes", ru: "Кремовые розетки" } },
   { id: "volantes", label: { es: "Volantes", ca: "Volants", en: "Ruffles", ru: "Рюши" } },
-  { id: "conchas", label: { es: "Cordón de conchas", ca: "Cordó de petxines", en: "Shell piping", ru: "Ракушки из крема" } },
+  { id: "conchas", label: { es: "Borde de conchas", ca: "Vora de petxines", en: "Shell border", ru: "Ракушки из крема" } },
 ];
 
 export const TOPPINGS: Opt[] = [
@@ -103,11 +103,11 @@ export const TOPPINGS: Opt[] = [
 ];
 
 export const EXTRAS_DECOR: Opt[] = [
-  { id: "corazones", label: { es: "Corazones grabados", ca: "Cors gravats", en: "Engraved hearts", ru: "Сердечки на боку" } },
+  { id: "corazones", label: { es: "Corazones grabados", ca: "Cors gravats", en: "Embossed hearts", ru: "Сердечки на боку" } },
   { id: "lazos", label: { es: "Lazos", ca: "Llaços", en: "Ribbon bows", ru: "Банты" } },
   { id: "flores", label: { es: "Flores", ca: "Flors", en: "Flowers", ru: "Цветы" } },
   { id: "encaje", label: { es: "Encaje", ca: "Puntes", en: "Lace", ru: "Кружево" } },
-  { id: "foto", label: { es: "Foto comestible", ca: "Foto comestible", en: "Edible photo", ru: "Съедобное фото" } },
+  { id: "foto", label: { es: "Foto comestible", ca: "Foto comestible", en: "Edible photo print", ru: "Съедобное фото" } },
   { id: "topper", label: { es: "Topper con nombre", ca: "Topper amb nom", en: "Name topper", ru: "Топпер с именем" } },
   { id: "velas", label: { es: "Velas", ca: "Espelmes", en: "Candles", ru: "Свечи" } },
 ];
@@ -169,11 +169,11 @@ export const BUILDER_T: Record<Locale, Record<string, string>> = {
   es: {
     photos_wa: "Mándanos tus fotos de ejemplo por WhatsApp.", photos_wa_cta: "Enviar fotos por WhatsApp", photos_wa_msg: "Hola, acabo de diseñar una tarta en la web. Os mando fotos de ejemplo:", title: "Diseña tu tarta", sub: "Elige tamaño, sabores y decoración. Te llamamos para confirmar los detalles y el precio.",
     s_size: "Tamaño", s_sponge: "Bizcocho", s_cream: "Crema", s_extras: "Capas extra", s_extras_hint: "Hasta 3",
-    s_colour: "Color", s_finish: "Acabado", s_drip: "Goteo", s_border_top: "Borde de arriba", s_border_bottom: "Borde de abajo",
+    s_colour: "Color", s_finish: "Acabado", s_drip: "Chorreado", s_border_top: "Borde superior", s_border_bottom: "Borde inferior",
     s_toppings: "Encima", s_toppings_hint: "Hasta 3", s_decor: "Detalles", s_text: "Texto en la tarta", s_text_ph: "Ej.: Felicidades Alexa",
     s_topper: "Nombre del topper", s_topper_ph: "Ej.: Lucía 30",
-    st_size: "Tamaño", st_inside: "Por dentro", st_outside: "Por fuera", st_decor: "Decoración", st_send: "Enviar",
-    v_out: "Vista exterior", v_in: "Corte", custom: "Otro color",
+    st_size: "Tamaño", st_inside: "Relleno", st_outside: "Cobertura", st_decor: "Decoración", st_send: "Enviar",
+    v_out: "Por fuera", v_in: "Por dentro", custom: "Otro color",
     from: "Desde", price_note: "Precio orientativo. Te confirmamos el precio final según el diseño.", price_quote: "Precio según diseño",
     photos: "Fotos de ejemplo", photos_hint: "Sube hasta 4 fotos de tartas que te gusten.", photos_add: "Añadir fotos", photos_up: "Subiendo…", photos_err: "No se pudo subir la foto.",
     date: "Fecha de recogida", name: "Tu nombre", phone: "Teléfono o WhatsApp", msg: "Algo más que debamos saber", msg_ph: "Alergias, colores, una idea…",
@@ -183,12 +183,12 @@ export const BUILDER_T: Record<Locale, Record<string, string>> = {
   },
   ca: {
     photos_wa: "Envia'ns les fotos d'exemple per WhatsApp.", photos_wa_cta: "Enviar fotos per WhatsApp", photos_wa_msg: "Hola, acabo de dissenyar un pastís a la web. Us envio fotos d'exemple:", title: "Dissenya el teu pastís", sub: "Tria mida, sabors i decoració. Et truquem per confirmar els detalls i el preu.",
-    s_size: "Mida", s_sponge: "Bescuit", s_cream: "Crema", s_extras: "Capes extra", s_extras_hint: "Fins a 3",
-    s_colour: "Color", s_finish: "Acabat", s_drip: "Degoteig", s_border_top: "Vora de dalt", s_border_bottom: "Vora de baix",
+    s_size: "Mida", s_sponge: "Pa de pessic", s_cream: "Crema", s_extras: "Capes extra", s_extras_hint: "Fins a 3",
+    s_colour: "Color", s_finish: "Acabat", s_drip: "Degoteig", s_border_top: "Vora superior", s_border_bottom: "Vora inferior",
     s_toppings: "A sobre", s_toppings_hint: "Fins a 3", s_decor: "Detalls", s_text: "Text al pastís", s_text_ph: "Ex.: Felicitats Alexa",
     s_topper: "Nom del topper", s_topper_ph: "Ex.: Lucía 30",
-    st_size: "Mida", st_inside: "Per dins", st_outside: "Per fora", st_decor: "Decoració", st_send: "Enviar",
-    v_out: "Vista exterior", v_in: "Tall", custom: "Un altre color",
+    st_size: "Mida", st_inside: "Farciment", st_outside: "Cobertura", st_decor: "Decoració", st_send: "Enviar",
+    v_out: "Per fora", v_in: "Per dins", custom: "Un altre color",
     from: "Des de", price_note: "Preu orientatiu. Et confirmem el preu final segons el disseny.", price_quote: "Preu segons disseny",
     photos: "Fotos d'exemple", photos_hint: "Puja fins a 4 fotos de pastissos que t'agradin.", photos_add: "Afegir fotos", photos_up: "Pujant…", photos_err: "No s'ha pogut pujar la foto.",
     date: "Data de recollida", name: "El teu nom", phone: "Telèfon o WhatsApp", msg: "Alguna cosa més que hàgim de saber", msg_ph: "Al·lèrgies, colors, una idea…",
@@ -198,12 +198,12 @@ export const BUILDER_T: Record<Locale, Record<string, string>> = {
   },
   en: {
     photos_wa: "Send us your example photos on WhatsApp.", photos_wa_cta: "Send photos on WhatsApp", photos_wa_msg: "Hi, I just designed a cake on your website. Here are some example photos:", title: "Design your cake", sub: "Choose the size, flavours and decoration. We'll call you to confirm the details and the price.",
-    s_size: "Size", s_sponge: "Sponge", s_cream: "Cream", s_extras: "Extra layers", s_extras_hint: "Up to 3",
+    s_size: "Size", s_sponge: "Sponge", s_cream: "Cream", s_extras: "Extra fillings", s_extras_hint: "Up to 3",
     s_colour: "Colour", s_finish: "Finish", s_drip: "Drip", s_border_top: "Top border", s_border_bottom: "Bottom border",
     s_toppings: "On top", s_toppings_hint: "Up to 3", s_decor: "Details", s_text: "Writing on the cake", s_text_ph: "e.g. Happy birthday Alexa",
     s_topper: "Topper name", s_topper_ph: "e.g. Lucía 30",
-    st_size: "Size", st_inside: "Inside", st_outside: "Outside", st_decor: "Decoration", st_send: "Send",
-    v_out: "Outside", v_in: "Slice", custom: "Other colour",
+    st_size: "Size", st_inside: "Filling", st_outside: "Frosting", st_decor: "Decoration", st_send: "Send",
+    v_out: "Outside", v_in: "Cross-section", custom: "Other colour",
     from: "From", price_note: "Guide price. We'll confirm the final price for your design.", price_quote: "Price depends on design",
     photos: "Example photos", photos_hint: "Upload up to 4 photos of cakes you like.", photos_add: "Add photos", photos_up: "Uploading…", photos_err: "Couldn't upload the photo.",
     date: "Collection date", name: "Your name", phone: "Phone or WhatsApp", msg: "Anything else we should know", msg_ph: "Allergies, colours, an idea…",
@@ -213,11 +213,11 @@ export const BUILDER_T: Record<Locale, Record<string, string>> = {
   },
   ru: {
     photos_wa: "Пришлите фото-примеры в WhatsApp.", photos_wa_cta: "Отправить фото в WhatsApp", photos_wa_msg: "Здравствуйте, я собрал(а) торт на сайте. Отправляю фото-примеры:", title: "Соберите свой торт", sub: "Выберите размер, вкус и декор. Мы перезвоним, чтобы уточнить детали и цену.",
-    s_size: "Размер", s_sponge: "Бисквит", s_cream: "Крем", s_extras: "Дополнительные слои", s_extras_hint: "До 3",
-    s_colour: "Цвет", s_finish: "Покрытие", s_drip: "Подтёки", s_border_top: "Бордюр сверху", s_border_bottom: "Бордюр снизу",
-    s_toppings: "Сверху", s_toppings_hint: "До 3", s_decor: "Детали", s_text: "Надпись на торте", s_text_ph: "Например: С днём рождения, Алекса",
+    s_size: "Размер", s_sponge: "Бисквит", s_cream: "Крем", s_extras: "Прослойки", s_extras_hint: "До 3",
+    s_colour: "Цвет", s_finish: "Отделка", s_drip: "Подтёки (дрип)", s_border_top: "Верхний бордюр", s_border_bottom: "Нижний бордюр",
+    s_toppings: "Украшение сверху", s_toppings_hint: "До 3", s_decor: "Детали", s_text: "Надпись на торте", s_text_ph: "Например: С днём рождения, Алекса",
     s_topper: "Имя на топпере", s_topper_ph: "Например: Люся 30",
-    st_size: "Размер", st_inside: "Внутри", st_outside: "Снаружи", st_decor: "Декор", st_send: "Отправить",
+    st_size: "Размер", st_inside: "Начинка", st_outside: "Покрытие", st_decor: "Декор", st_send: "Отправить",
     v_out: "Снаружи", v_in: "В разрезе", custom: "Свой цвет",
     from: "От", price_note: "Ориентировочная цена. Точную стоимость назовём после того, как посмотрим дизайн.", price_quote: "Цена по дизайну",
     photos: "Фото-примеры", photos_hint: "Загрузите до 4 фото тортов, которые вам нравятся.", photos_add: "Добавить фото", photos_up: "Загружаем…", photos_err: "Не удалось загрузить фото.",

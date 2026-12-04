@@ -123,7 +123,7 @@ export default function CakeBuilder({ locale }: { locale: Locale }) {
             <li key={s} className="relative">
               <button onClick={() => goStep(i)} aria-current={step === i ? "step" : undefined} className="group flex w-full flex-col items-center gap-1.5 rounded-xl px-0.5 py-0.5 text-center">
                 <span className={`grid h-[35px] w-[35px] place-items-center rounded-full border text-sm font-semibold transition ${step === i ? "border-cocoa bg-cocoa text-white" : i < step ? "border-cocoa bg-white text-cocoa" : "border-black/20 bg-white text-black/50 group-hover:border-black/45"}`}>{i < step ? "✓" : i + 1}</span>
-                <span className={`text-[11px] leading-tight sm:text-xs md:text-[13px] ${step === i ? "font-semibold text-cocoa" : "text-black/55"}`}>{T[s]}</span>
+                <span className={`whitespace-nowrap text-[11px] leading-tight sm:text-xs md:text-[13px] ${step === i ? "font-semibold text-cocoa" : "max-[379px]:sr-only text-black/55"}`}>{T[s]}</span>
               </button>
             </li>
           ))}
