@@ -251,7 +251,14 @@ function Outside({ d, ids }: { d: Design; ids: string }) {
   );
 }
 
-function Inside({ d, locale }: { d: Design; locale: Locale }) {
+export function sliceLegend(d: Design, locale: Locale) {
+  const lab = (list: typeof SPONGES, id: string) => list.find((o) => o.id === id)?.label[locale] ?? id;
+  const out = [{ label: lab(SPONGES, d.sponge), c: optColor(SPONGES, d.sponge) ?? "#f1dca6" }, { label: lab(CREAMS, d.cream), c: optColor(CREAMS, d.cream) ?? "#fbf6ec" }];
+  d.extras.forEach((x) => out.push({ label: lab(EXTRAS, x), c: optColor(EXTRAS, x) ?? "#ddd" }));
+  return out;
+}
+
+function Inside({ d, locale, labels = true }: { d: Design; locale: Locale; labels?: boolean }) {
   const sp = optColor(SPONGES, d.sponge) ?? "#f1dca6";
   const cr = optColor(CREAMS, d.cream) ?? "#fbf6ec";
   const ex = d.extras.map((x) => ({ c: optColor(EXTRAS, x) ?? "#ddd", id: x }));
@@ -271,10 +278,10 @@ function Inside({ d, locale }: { d: Design; locale: Locale }) {
   const x0 = 40, w = 200, yb = 400; let y = yb;
   const placed = stack.map((s) => { y -= s.h; return { ...s, y }; });
   // one label per distinct ingredient, spread out so they never overlap
-  const labels: { label: string; ty: number; c: string }[] = [];
-  for (const p of [...placed].reverse()) if (!labels.find((l) => l.label === p.label)) labels.push({ label: p.label, ty: p.y + p.h / 2, c: p.c });
-  labels.sort((a, b) => a.ty - b.ty);
-  const ly = labels.map((l) => l.ty);
+  const legend: { label: string; ty: number; c: string }[] = [];
+  for (const p of [...placed].reverse()) if (!legend.find((l) => l.label === p.label)) legend.push({ label: p.label, ty: p.y + p.h / 2, c: p.c });
+  legend.sort((a, b) => a.ty - b.ty);
+  const ly = legend.map((l) => l.ty);
   for (let i = 1; i < ly.length; i++) ly[i] = Math.max(ly[i], ly[i - 1] + 22);
   const over = ly.length ? ly[ly.length - 1] - (yb - 6) : 0;
   if (over > 0) for (let i = 0; i < ly.length; i++) ly[i] -= over;
@@ -293,7 +300,7 @@ function Inside({ d, locale }: { d: Design; locale: Locale }) {
           </g>
         );
       })}
-      {labels.map((l, i) => (
+      {labels && legend.map((l, i) => (
         <g key={l.label}>
           <path d={`M${x0 + w + 9} ${l.ty}L${x0 + w + 24} ${l.ty}L${x0 + w + 34} ${ly[i]}H${x0 + w + 40}`} fill="none" stroke="#3b2a26" strokeWidth=".8" opacity=".45" />
           <circle cx={x0 + w + 48} cy={ly[i]} r="5" fill={l.c} stroke="rgb(0 0 0 / .15)" />
@@ -304,20 +311,20 @@ function Inside({ d, locale }: { d: Design; locale: Locale }) {
   );
 }
 
-export default function CakeArt({ design, view = "out", locale = "es", className, idPrefix = "ca" }: { design: Design; view?: "out" | "in"; locale?: Locale; className?: string; idPrefix?: string }) {
+export default function CakeArt({ design, view = "out", locale = "es", className, idPrefix = "ca", labels = true }: { design: Design; view?: "out" | "in"; locale?: Locale; className?: string; idPrefix?: string; labels?: boolean }) {
   // grow the frame upwards when tall cakes, toppers or candles would be cut off
   const T = tiers(design), topY = T[T.length - 1].yt - T[T.length - 1].ry;
   const need = topY - (design.decor.includes("topper") ? 64 : design.decor.includes("velas") ? 56 : design.decor.includes("flores") ? 26 : 22);
   const vy = Math.min(60, need), vh = 480 - vy, vw = 320 * (vh / 420);
   return (
-    <svg viewBox={view === "in" ? "10 150 470 280" : `${200 - vw / 2} ${vy} ${vw} ${vh}`} className={className} role="img" aria-hidden>
+    <svg viewBox={view === "in" ? (labels ? "10 150 470 280" : "16 150 252 280") : `${200 - vw / 2} ${vy} ${vw} ${vh}`} className={className} role="img" aria-hidden>
       <defs>
         <linearGradient id="standG" x1="0" x2="1"><stop offset="0" stopColor="#dedad8" /><stop offset=".35" stopColor="#ffffff" /><stop offset="1" stopColor="#cfcac8" /></linearGradient>
         <linearGradient id="shadeR" x1="0" x2="1"><stop offset="0" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#2a1410" stopOpacity=".16" /></linearGradient>
         <linearGradient id="meringue" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor="#fbf1e2" /><stop offset=".6" stopColor="#e6b77a" /><stop offset="1" stopColor="#a8682a" /></linearGradient>
         <linearGradient id="photoG" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor="#f7d6c9" /><stop offset=".5" stopColor="#bfd9e8" /><stop offset="1" stopColor="#f2e1a5" /></linearGradient>
       </defs>
-      {view === "in" ? <Inside d={design} locale={locale} /> : <Outside d={design} ids={idPrefix} />}
+      {view === "in" ? <Inside d={design} locale={locale} labels={labels} /> : <Outside d={design} ids={idPrefix} />}
     </svg>
   );
 }
