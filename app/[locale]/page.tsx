@@ -8,6 +8,7 @@ import HeroScene from "@/components/HeroScene";
 import CategoryStrip from "@/components/CategoryStrip";
 import Vitrina, { TALL } from "@/components/Vitrina";
 import BuilderCta from "@/components/BuilderCta";
+import InstaCarousel from "@/components/InstaCarousel";
 import CakeSpin from "@/components/CakeSpin";
 import LazyVideo from "@/components/LazyVideo";
 import WeddingGallery from "@/components/WeddingGallery";
@@ -94,6 +95,18 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <section id="contacto" className="scroll-mt-16 py-20 md:py-32">
         <div className="mx-auto max-w-2xl px-5">
           <WeddingForm locale={locale} />
+        </div>
+      </section>
+
+      {/* INSTAGRAM */}
+      <section id="instagram" aria-labelledby="ig-h" className="overflow-hidden bg-stage py-20 md:py-28">
+        <div className="mx-auto max-w-6xl px-5 text-center">
+          <h2 id="ig-h" className="font-serif-d text-4xl md:text-6xl">{d.ig_title}</h2>
+          <p className="mx-auto mt-3 max-w-md text-lg text-cocoa/70">{d.ig_sub}</p>
+        </div>
+        <div className="mt-10 md:mt-14"><InstaCarousel labels={{ prev: d.prev, next: d.next, open: d.ig_open }} /></div>
+        <div className="mt-8 text-center">
+          <a href={SHOP.instagram} target="_blank" rel="noopener noreferrer" className="btn border border-cocoa/25 px-7 hover:bg-cocoa hover:text-white">{d.ig_follow}</a>
         </div>
       </section>
 
