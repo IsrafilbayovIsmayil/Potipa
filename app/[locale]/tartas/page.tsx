@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Vitrina, { TALL } from "@/components/Vitrina";
+import BuilderCta from "@/components/BuilderCta";
 import Encargos from "@/components/Encargos";
 import { isLocale, t } from "@/lib/i18n";
 
@@ -30,6 +31,7 @@ export default async function Tartas({ params }: { params: Promise<{ locale: str
             <p className="mx-auto mt-3 max-w-md text-lg text-cocoa/75">{d.big_sub}</p>
           </div>
           <div className="mt-10"><Vitrina locale={locale} items={TALL} tall /></div>
+          <BuilderCta locale={locale} />
         </div>
       </section>
       <section id="celebrar" className="scroll-mt-20 bg-cream py-20 md:py-28">

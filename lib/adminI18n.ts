@@ -32,9 +32,9 @@ const es = {
   dev_linked: "Vinculado {a} · visto {b}", dev_revoke: "Quitar acceso", dev_revoke_confirm: "¿Quitar el acceso a «{label}»? Se desconectará al instante.", dev_removed: "Quitados:",
   // customer message
   lang_chip: "Idioma del cliente",
-  view_orders: "Pedidos", view_enq: "Consultas", enq_empty: "Aún no hay consultas de bodas.", enq_new: "Nueva", enq_done: "Atendida",
+  view_orders: "Pedidos", view_enq: "Consultas", enq_empty: "Aún no hay consultas.", enq_new: "Nueva", enq_done: "Atendida",
   enq_mark: "Marcar como atendida", enq_reopen: "Volver a pendiente", enq_date: "Fecha del evento", enq_guests: "Invitados", enq_venue: "Lugar", enq_flavour: "Sabor", enq_nodate: "sin fecha",
-  enq_hist: "Atendidas", enq_wa: "Hola {n}, soy de PoTiPa. Hemos recibido tu consulta para tu tarta. ¿Cuándo podemos hablar?",
+  enq_custom: "Diseño propio", enq_boda: "Boda", enq_photos: "Fotos de ejemplo", enq_pickup: "Recogida", enq_hist: "Atendidas", enq_wa: "Hola {n}, soy de PoTiPa. Hemos recibido tu consulta para tu tarta. ¿Cuándo podemos hablar?",
 };
 export type AdminDict = typeof es;
 const ru: AdminDict = {
@@ -65,7 +65,7 @@ const ru: AdminDict = {
   lang_chip: "Язык клиента",
   view_orders: "Заказы", view_enq: "Заявки", enq_empty: "Заявок на торты пока нет.", enq_new: "Новая", enq_done: "Обработана",
   enq_mark: "Отметить обработанной", enq_reopen: "Вернуть в новые", enq_date: "Дата праздника", enq_guests: "Гостей", enq_venue: "Место", enq_flavour: "Вкус", enq_nodate: "дата не указана",
-  enq_hist: "Обработанные", enq_wa: "Hola {n}, soy de PoTiPa. Hemos recibido tu consulta para tu tarta. ¿Cuándo podemos hablar?",
+  enq_custom: "Свой дизайн", enq_boda: "Свадьба", enq_photos: "Фото-примеры", enq_pickup: "Забрать", enq_hist: "Обработанные", enq_wa: "Hola {n}, soy de PoTiPa. Hemos recibido tu consulta para tu tarta. ¿Cuándo podemos hablar?",
 };
 export const AD: Record<AdminLang, AdminDict> = { es, ru };
 export const adminTag = (l: AdminLang) => (l === "ru" ? "ru-RU" : "es-ES");

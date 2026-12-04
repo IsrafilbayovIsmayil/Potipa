@@ -3,7 +3,7 @@ import { locales, LOCALE_TAG } from "@/lib/i18n";
 import { SITE } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "/tartas"].flatMap((path) =>
+  return ["", "/tartas", "/tartas/crear"].flatMap((path) =>
     locales.map((l) => ({
       url: `${SITE}/${l}${path}`,
       changeFrequency: "weekly" as const,

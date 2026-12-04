@@ -7,6 +7,7 @@ import WeddingForm from "@/components/WeddingForm";
 import HeroScene from "@/components/HeroScene";
 import CategoryStrip from "@/components/CategoryStrip";
 import Vitrina, { TALL } from "@/components/Vitrina";
+import BuilderCta from "@/components/BuilderCta";
 import CakeSpin from "@/components/CakeSpin";
 import LazyVideo from "@/components/LazyVideo";
 import WeddingGallery from "@/components/WeddingGallery";
@@ -48,6 +49,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <p className="mx-auto mt-3 max-w-md text-lg text-cocoa/75">{d.big_sub}</p>
           </div>
           <div className="mt-10"><Vitrina locale={locale} items={TALL} tall /></div>
+          <BuilderCta locale={locale} />
         </div>
       </section>
 

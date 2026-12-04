@@ -1,10 +1,11 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { neon } from "@neondatabase/serverless";
+import { cleanDesign, type Design } from "./builder";
 
 export interface Enquiry {
   id: string; createdAt: string; locale: string;
-  handled?: boolean; name: string; phone: string; date: string; venue: string; guests: string; flavour: string; message: string;
+  handled?: boolean; kind?: "boda" | "custom"; design?: Design; photos?: string[]; name: string; phone: string; date: string; venue: string; guests: string; flavour: string; message: string;
 }
 export type NewEnquiry = Omit<Enquiry, "id" | "createdAt">;
 
@@ -26,7 +27,16 @@ export function validateEnquiry(b: Record<string, unknown>): { ok: true; data: N
   if (phone.replace(/[^\d]/g, "").length < 7) return { ok: false, error: "phone" };
   const date = clip(b.date, 10);
   if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) return { ok: false, error: "date" };
-  return { ok: true, data: { locale: clip(b.locale, 2) || "es", name, phone, date, venue: clip(b.venue, 120), guests: clip(b.guests, 20), flavour: clip(b.flavour, 120), message: clip(b.message, 1500) } };
+  const kind = b.kind === "custom" ? "custom" : "boda";
+  const base = { locale: clip(b.locale, 2) || "es", name, phone, date, venue: clip(b.venue, 120), guests: clip(b.guests, 20), flavour: clip(b.flavour, 120), message: clip(b.message, 1500) };
+  if (kind === "boda") return { ok: true, data: base };
+  const design = cleanDesign(b.design);
+  if (!design) return { ok: false, error: "design" };
+  // only accept photos we stored ourselves (Vercel Blob, encargos/ folder)
+  const photos = (Array.isArray(b.photos) ? b.photos : [])
+    .filter((u): u is string => typeof u === "string" && /^https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/encargos\/[\w.-]+$/i.test(u))
+    .slice(0, 4);
+  return { ok: true, data: { ...base, kind, design, photos } };
 }
 
 export async function createEnquiry(input: NewEnquiry): Promise<Enquiry> {
