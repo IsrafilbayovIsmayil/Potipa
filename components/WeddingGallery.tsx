@@ -5,35 +5,79 @@ import { t, type Locale } from "@/lib/i18n";
 import { productById } from "@/lib/products";
 import { priceText } from "./ProductGrid";
 import { CAKE_IMG } from "@/lib/cakes";
+import LazyVideo from "./LazyVideo";
 
-/** Real wedding cakes, photographed where they were served, plus the two set wedding offers. */
+type D = ReturnType<typeof t>;
+type Tile = { key: string; node: (d: D) => React.ReactNode };
+
+const box = "overflow-hidden rounded-[24px] bg-blush";
+
+/** Real PoTiPa wedding work only: two clips, photos from their own posts, and the fixed blue cake on its board. */
+const TILES: Record<string, Tile> = {
+  orchid: { key: "orchid", node: (d) => <figure className={box}><LazyVideo src="/video/orquidea.mp4" poster="/video/orquidea.jpg" label={d.wg_v1} className="aspect-[9/16] h-auto w-full object-cover" /></figure> },
+  fair: { key: "fair", node: (d) => <figure className={box}><LazyVideo src="/video/feria.mp4" poster="/video/feria.jpg" label={d.wg_v2} className="aspect-[9/16] h-auto w-full object-cover" /></figure> },
+  column: { key: "column", node: (d) => <figure className={box}><Image src="/img/real/boda-columna.jpg" alt={d.wg_a3} width={562} height={1436} sizes="(min-width:768px) 33vw, 50vw" className="h-auto w-full" /></figure> },
+  palette: { key: "palette", node: (d) => <figure className={box}><Image src="/img/real/boda-paleta.jpg" alt={d.wg_a4} width={562} height={710} sizes="(min-width:768px) 33vw, 50vw" className="h-auto w-full" /></figure> },
+  flower: { key: "flower", node: (d) => <figure className={box}><Image src="/img/real/boda-flor.jpg" alt={d.wg_a5} width={562} height={709} sizes="(min-width:768px) 33vw, 50vw" className="h-auto w-full" /></figure> },
+  vintage: { key: "vintage", node: (d) => <figure className={box}><Image src={CAKE_IMG["real-boda-vintage"].src} alt={d.wg_alt1} width={1170} height={1170} sizes="(min-width:768px) 33vw, 50vw" className="h-auto w-full" /></figure> },
+  blue: {
+    key: "blue",
+    node: (d) => (
+      <figure className={`${box} relative flex justify-center px-5 pb-8 pt-9 md:pb-12 md:pt-16`}>
+        <span aria-hidden className="contact-shadow absolute bottom-5 left-1/2 h-4 w-2/3 -translate-x-1/2" />
+        <Image src={CAKE_IMG.azul.src} alt={d.wg_a6} width={CAKE_IMG.azul.w} height={CAKE_IMG.azul.h} sizes="(min-width:768px) 28vw, 42vw" className="relative h-auto w-full" />
+      </figure>
+    ),
+  },
+};
+
+// Column plans chosen so the stacks come out at similar heights.
+const DESKTOP = [["orchid", "palette", "vintage"], ["column", "blue"], ["offers", "fair", "flower"]];
+const MOBILE = [["orchid", "palette", "blue", "vintage"], ["column", "fair", "flower"]];
+
 export default function WeddingGallery({ locale }: { locale: Locale }) {
   const d = t(locale);
   const offers = ["boda-50", "boda-100"].map((id) => productById(id)!).filter(Boolean);
-  return (
-    <div className="mt-12 grid gap-4 md:mt-16 md:grid-cols-12 md:items-start md:gap-6">
-      <figure className="self-start overflow-hidden rounded-[28px] bg-blush md:col-span-7 md:row-span-2">
-        <Image src={CAKE_IMG["real-boda-vintage"].src} alt={d.wg_alt1} width={1170} height={1170} sizes="(min-width:768px) 58vw, 100vw" className="h-auto w-full" />
-      </figure>
-      <figure className="relative flex items-end justify-center overflow-hidden rounded-[28px] bg-blush px-6 pb-8 pt-10 md:col-span-5">
-        <span aria-hidden className="contact-shadow absolute bottom-6 left-1/2 h-5 w-1/2 -translate-x-1/2" />
-        <Image src={CAKE_IMG["boda-50"].src} alt={d.wg_alt2} width={CAKE_IMG["boda-50"].w} height={CAKE_IMG["boda-50"].h} sizes="(min-width:768px) 30vw, 70vw" className="relative h-auto max-h-[440px] w-auto max-w-full" />
-      </figure>
-      <div className="flex flex-col justify-center rounded-[28px] bg-white p-7 text-cocoa ring-1 ring-black/10 md:col-span-5 md:p-9">
-        <p className="font-script text-3xl text-coral">{d.wg_kicker}</p>
-        <ul className="mt-3 divide-y divide-black/10">
-          {offers.map((p) => (
-            <li key={p.id} className="flex items-baseline justify-between gap-4 py-4">
-              <span>
-                <span className="block font-serif-d text-2xl leading-tight md:text-3xl">{p.name[locale]}</span>
-                {p.serves && <span className="mt-1 block text-sm text-cocoa/75">{p.serves[locale]}</span>}
-              </span>
-              <span className="shrink-0 font-serif-d text-2xl text-coral">{priceText(p, locale)}</span>
-            </li>
-          ))}
-        </ul>
-        <Link href="#contacto" className="btn mt-6 self-start bg-coral px-7 text-cocoa transition-colors hover:bg-cocoa">{d.w_cta2}</Link>
-      </div>
+  const Offers = (
+    <div className="flex flex-col justify-center rounded-[24px] bg-white p-7 text-cocoa ring-1 ring-black/10 md:p-8">
+      <p className="font-script text-3xl text-coral">{d.wg_kicker}</p>
+      <ul className="mt-3 divide-y divide-black/10">
+        {offers.map((p) => (
+          <li key={p.id} className="flex items-baseline justify-between gap-4 py-4">
+            <span>
+              <span className="block font-serif-d text-2xl leading-tight">{p.name[locale]}</span>
+              {p.serves && <span className="mt-1 block text-sm text-cocoa/75">{p.serves[locale]}</span>}
+            </span>
+            <span className="shrink-0 font-serif-d text-2xl text-coral">{priceText(p, locale)}</span>
+          </li>
+        ))}
+      </ul>
+      <Link href="#contacto" className="btn mt-6 self-start bg-coral px-7 text-white transition-colors hover:bg-coral-dark">{d.w_cta2}</Link>
     </div>
+  );
+  const render = (k: string) => (k === "offers" ? <div key="offers">{Offers}</div> : <div key={k}>{TILES[k].node(d)}</div>);
+
+  return (
+    <>
+      <ul className="mx-auto mt-8 flex max-w-3xl flex-col items-center justify-center gap-x-5 gap-y-1.5 text-[15px] text-cocoa sm:flex-row md:text-base">
+        {[d.wsv1, d.wsv2, d.wsv3].map((s, i) => (
+          <li key={s} className="flex items-center gap-5">
+            {i > 0 && <span aria-hidden className="hidden h-1.5 w-1.5 rounded-full bg-coral/70 sm:block" />}
+            {s}
+          </li>
+        ))}
+      </ul>
+
+      {/* desktop: three stacks */}
+      <div className="mt-12 hidden gap-5 md:mt-14 md:grid md:grid-cols-3">
+        {DESKTOP.map((col, i) => <div key={i} className="flex flex-col gap-5">{col.map(render)}</div>)}
+      </div>
+
+      {/* mobile: two stacks, offers card full width underneath */}
+      <div className="mt-10 grid grid-cols-2 gap-3 md:hidden">
+        {MOBILE.map((col, i) => <div key={i} className="flex flex-col gap-3">{col.map(render)}</div>)}
+      </div>
+      <div className="mt-4 md:hidden">{Offers}</div>
+    </>
   );
 }
