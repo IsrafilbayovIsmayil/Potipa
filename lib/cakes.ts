@@ -1,6 +1,7 @@
 /** Real cakes, whole (crown, flowers and stand kept), cut out from the shop's own photos so they stand on the page with no box around them. */
 export const CAKE_IMG: Record<string, { src: string; w: number; h: number }> = {
-  "azul": { src: "/img/cake/azul.webp", w: 792, h: 1200 },
+  "azul": { src: "/img/cake/azul.webp", w: 783, h: 939 },
+  "boda-blanca": { src: "/img/cake/boda-blanca.webp", w: 614, h: 1200 },
   "boda-100": { src: "/img/cake/boda-100.webp", w: 740, h: 967 },
   "boda-50": { src: "/img/cake/boda-50.webp", w: 631, h: 1038 },
   "bomba": { src: "/img/cake/bomba.webp", w: 684, h: 885 },

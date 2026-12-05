@@ -16,7 +16,7 @@ type Slide = { script: string; title: string; word: string; cake: keyof typeof C
 export default function HeroScene({ locale }: { locale: Locale }) {
   const d = t(locale);
   const slides: Slide[] = [
-    { script: d.w_script, title: `${d.w_t1} ${d.w_t2}`, word: d.gw1, cake: "azul", href: "#contacto", cta: d.w_cta2 },
+    { script: d.w_script, title: `${d.w_t1} ${d.w_t2}`, word: d.gw1, cake: "boda-blanca", href: "#contacto", cta: d.w_cta2 },
     { script: d.hs2, title: d.ht2, word: d.gw2, cake: "boda-100", href: "#contacto", cta: d.w_cta2 },
     { script: d.hs3, title: d.ht3, word: d.gw3, cake: "tarta-birthday", href: "#contacto", cta: d.w_cta2 },
     { script: d.hs4, title: d.ht4, word: d.gw4, cake: "red-velvet", href: `/${locale}/tartas`, cta: d.nav_cakes },
