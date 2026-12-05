@@ -73,12 +73,10 @@ export default function WeddingGallery({ locale }: { locale: Locale }) {
       {/* featured: one real wedding, the long monogram cake */}
       <div className="mt-12 md:mt-14">
         <p className="mb-5 text-center font-script text-3xl text-coral md:mb-7 md:text-4xl">{d.wg_story}</p>
-        <div className="grid gap-3 md:grid-cols-12 md:gap-5">
-          <figure className={`${box} md:col-span-8`}><Image src="/img/real/boda-mr-pareja.webp" alt={d.wg_m1} width={1200} height={837} sizes="(min-width:768px) 66vw, 100vw" className="h-full w-full object-cover" /></figure>
-          <div className="grid grid-cols-2 gap-3 md:col-span-4 md:grid-cols-1 md:gap-5">
-            <figure className={box}><Image src="/img/real/boda-mr-frente.webp" alt={d.wg_m2} width={800} height={800} sizes="(min-width:768px) 33vw, 50vw" className="h-auto w-full" /></figure>
-            <figure className={box}><Image src="/img/real/boda-mr-monograma.webp" alt={d.wg_m3} width={800} height={800} sizes="(min-width:768px) 33vw, 50vw" className="h-auto w-full" /></figure>
-          </div>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
+          <figure className={`${box} col-span-2 md:col-span-1`}><Image src="/img/real/boda-mr-frente.webp" alt={d.wg_m2} width={800} height={800} sizes="(min-width:768px) 33vw, 100vw" className="h-auto w-full" /></figure>
+          <figure className={box}><Image src="/img/real/boda-mr-monograma.webp" alt={d.wg_m3} width={800} height={800} sizes="(min-width:768px) 33vw, 50vw" className="h-auto w-full" /></figure>
+          <figure className={box}><Image src="/img/real/boda-mr-lado.webp" alt={d.wg_m1} width={800} height={800} sizes="(min-width:768px) 33vw, 50vw" className="h-auto w-full" /></figure>
         </div>
       </div>
 
@@ -92,6 +90,23 @@ export default function WeddingGallery({ locale }: { locale: Locale }) {
         {MOBILE.map((col, i) => <div key={i} className="flex flex-col gap-3">{col.map(render)}</div>)}
       </div>
       <div className="mt-4 md:hidden">{Offers}</div>
+
+      {/* how a wedding order works — wording from the shop's own post */}
+      <div className="mt-20 md:mt-28">
+        <h3 className="text-center font-serif-d text-4xl md:text-5xl">{d.wp_title}</h3>
+        <p className="mx-auto mt-4 max-w-xl text-center text-lg text-cocoa/75">{d.wp_lead}</p>
+        <ol className="mt-10 grid gap-8 md:mt-12 md:grid-cols-3 md:gap-10">
+          {([[d.wp1_t, d.wp1], [d.wp2_t, d.wp2], [d.wp3_t, d.wp3]] as const).map(([title, text], i) => (
+            <li key={title} className="flex gap-4 md:flex-col md:gap-3">
+              <span aria-hidden className="w-9 shrink-0 text-center font-serif-d text-5xl leading-none text-coral md:w-auto md:text-left md:text-6xl">{i + 1}</span>
+              <span>
+                <span className="block font-serif-d text-2xl">{title}</span>
+                <span className="mt-1.5 block text-cocoa/75">{text}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
     </>
   );
 }
