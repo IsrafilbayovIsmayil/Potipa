@@ -19,6 +19,7 @@ const TILES: Record<string, Tile> = {
   column: { key: "column", node: (d) => <figure className={box}><Image src="/img/real/boda-columna.jpg" alt={d.wg_a3} width={562} height={1436} sizes="(min-width:768px) 33vw, 50vw" className="h-auto w-full" /></figure> },
   palette: { key: "palette", node: (d) => <figure className={box}><Image src="/img/real/boda-paleta.jpg" alt={d.wg_a4} width={562} height={710} sizes="(min-width:768px) 33vw, 50vw" className="h-auto w-full" /></figure> },
   flower: { key: "flower", node: (d) => <figure className={box}><Image src="/img/real/boda-flor.jpg" alt={d.wg_a5} width={562} height={709} sizes="(min-width:768px) 33vw, 50vw" className="h-auto w-full" /></figure> },
+  detail: { key: "detail", node: (d) => <figure className={box}><Image src="/img/real/boda-azul-detalle.jpg" alt={d.wg_a7} width={900} height={1200} sizes="(min-width:768px) 33vw, 50vw" className="h-auto w-full" /></figure> },
   vintage: { key: "vintage", node: (d) => <figure className={box}><Image src={CAKE_IMG["real-boda-vintage"].src} alt={d.wg_alt1} width={1170} height={1170} sizes="(min-width:768px) 33vw, 50vw" className="h-auto w-full" /></figure> },
   blue: {
     key: "blue",
@@ -32,8 +33,8 @@ const TILES: Record<string, Tile> = {
 };
 
 // Column plans chosen so the stacks come out at similar heights.
-const DESKTOP = [["orchid", "palette", "vintage"], ["column", "blue"], ["offers", "fair", "flower"]];
-const MOBILE = [["orchid", "palette", "blue", "vintage"], ["column", "fair", "flower"]];
+const DESKTOP = [["orchid", "palette", "detail"], ["column", "vintage", "flower"], ["offers", "fair", "blue"]];
+const MOBILE = [["orchid", "palette", "blue", "flower"], ["column", "fair", "detail", "vintage"]];
 
 export default function WeddingGallery({ locale }: { locale: Locale }) {
   const d = t(locale);
@@ -67,6 +68,19 @@ export default function WeddingGallery({ locale }: { locale: Locale }) {
           </li>
         ))}
       </ul>
+
+
+      {/* featured: one real wedding, the long monogram cake */}
+      <div className="mt-12 md:mt-14">
+        <p className="mb-5 text-center font-script text-3xl text-coral md:mb-7 md:text-4xl">{d.wg_story}</p>
+        <div className="grid gap-3 md:grid-cols-12 md:gap-5">
+          <figure className={`${box} md:col-span-8`}><Image src="/img/real/boda-mr-pareja.webp" alt={d.wg_m1} width={1200} height={837} sizes="(min-width:768px) 66vw, 100vw" className="h-full w-full object-cover" /></figure>
+          <div className="grid grid-cols-2 gap-3 md:col-span-4 md:grid-cols-1 md:gap-5">
+            <figure className={box}><Image src="/img/real/boda-mr-frente.webp" alt={d.wg_m2} width={800} height={800} sizes="(min-width:768px) 33vw, 50vw" className="h-auto w-full" /></figure>
+            <figure className={box}><Image src="/img/real/boda-mr-monograma.webp" alt={d.wg_m3} width={800} height={800} sizes="(min-width:768px) 33vw, 50vw" className="h-auto w-full" /></figure>
+          </div>
+        </div>
+      </div>
 
       {/* desktop: three stacks */}
       <div className="mt-12 hidden gap-5 md:mt-14 md:grid md:grid-cols-3">
