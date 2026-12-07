@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { t, type Locale } from "@/lib/i18n";
 import { CAKE_IMG } from "@/lib/cakes";
+import { waLink } from "@/lib/wa";
 
 const MS = 7000;
 
@@ -18,8 +19,8 @@ export default function HeroScene({ locale }: { locale: Locale }) {
   const slides: Slide[] = [
     { script: d.w_script, title: `${d.w_t1} ${d.w_t2}`, word: d.gw1, cake: "boda-blanca", href: "#contacto", cta: d.w_cta2 },
     { script: d.hs2, title: d.ht2, word: d.gw2, cake: "boda-100", href: "#contacto", cta: d.w_cta2 },
-    { script: d.hs3, title: d.ht3, word: d.gw3, cake: "tarta-birthday", href: "#contacto", cta: d.w_cta2 },
-    { script: d.hs4, title: d.ht4, word: d.gw4, cake: "red-velvet", href: `/${locale}/tartas`, cta: d.nav_cakes },
+    { script: d.hs3, title: d.ht3, word: d.gw3, cake: "tarta-birthday", href: `/${locale}/tartas/crear`, cta: d.build_cta },
+    { script: d.hs4, title: d.ht4, word: d.gw4, cake: "red-velvet", href: waLink(d.wa_hi), cta: d.wa_order },
   ];
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -51,7 +52,9 @@ export default function HeroScene({ locale }: { locale: Locale }) {
       aria-roledescription="carousel"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      onTouchStart={(e) => { sx.current = e.touches[0].clientX; }}
+      onTouchStart={(e) => { sx.current = e.touches[0].clientX; setDone(true); }}
+      onPointerDown={() => setDone(true)}
+      onFocusCapture={() => setDone(true)}
       onTouchEnd={(e) => { if (sx.current == null) return; const dx = e.changedTouches[0].clientX - sx.current; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); sx.current = null; }}
       className="relative isolate h-[calc(100svh-61px-96px)] min-h-[560px] max-h-[820px] md:h-[calc(100svh-61px-120px)] overflow-hidden bg-stage text-cocoa"
     >
@@ -64,8 +67,8 @@ export default function HeroScene({ locale }: { locale: Locale }) {
             {/* floor the cake stands on */}
             <div aria-hidden className="floor absolute inset-x-0 bottom-0 h-[24%]" />
             {/* giant word standing on the floor, behind the cake */}
-            <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-[24%] flex justify-center overflow-hidden px-2 md:justify-end md:pr-[3%]">
-              <span key={on ? `w${i}` : "w"} className={`giant-word ${on && prev !== -1 ? "word-in" : ""}`}>{sl.word}</span>
+            <div aria-hidden className="pointer-events-none absolute bottom-[24%] right-0 hidden justify-end overflow-hidden pr-[3%] md:left-[44%] md:flex">
+              <span key={on ? `w${i}` : "w"} style={{ fontSize: `min(${Math.min(17, 80 / Math.max(4, sl.word.length)).toFixed(1)}vw, 18rem)` }} className={`giant-word ${on && prev !== -1 ? "word-in" : ""}`}>{sl.word}</span>
             </div>
             {/* the cake itself, whole, standing on the floor */}
             <div className="absolute inset-x-4 bottom-[13%] top-[40%] md:inset-x-auto md:bottom-[13%] md:left-[46%] md:right-[3%] md:top-[8%]">
@@ -81,10 +84,11 @@ export default function HeroScene({ locale }: { locale: Locale }) {
 
       <div className="relative z-30 mx-auto flex h-full max-w-6xl flex-col px-5 pt-8 md:justify-center md:pt-0">
         <div key={`t${i}`} className="max-w-xl text-center md:-mt-10 md:max-w-[44%] md:text-left">
-          <p className="rise font-script text-3xl text-coral md:text-4xl">{cur.script}</p>
-          <h1 className="rise mt-1 font-serif-d text-[2.6rem] leading-[1.02] [animation-delay:.08s] sm:text-6xl md:text-7xl lg:text-[5.4rem]">{cur.title}</h1>
+          <h1 className="rise font-serif-d text-[2.6rem] leading-[1.02] [animation-delay:.08s] sm:text-6xl md:text-7xl lg:text-[5.4rem]">{cur.title}</h1>
           <div className="rise mt-5 flex flex-wrap justify-center gap-2 [animation-delay:.2s] sm:gap-3 md:mt-8 md:justify-start">
-            <Link href={cur.href} className="btn bg-coral px-5 text-white sm:px-7 transition-colors hover:bg-cocoa">{cur.cta}</Link>
+            {cur.href.startsWith("http")
+              ? <a href={cur.href} target="_blank" rel="noopener noreferrer" className="btn bg-coral px-5 text-white sm:px-7 transition-colors hover:bg-cocoa">{cur.cta}</a>
+              : <Link href={cur.href} className="btn bg-coral px-5 text-white sm:px-7 transition-colors hover:bg-cocoa">{cur.cta}</Link>}
             <span className="inline-flex"><Link href="#tartas" className="btn border border-cocoa/30 px-5 text-cocoa sm:px-7 transition-colors hover:border-cocoa hover:bg-cocoa hover:text-white">{d.hero_see}</Link></span>
           </div>
         </div>
@@ -95,7 +99,7 @@ export default function HeroScene({ locale }: { locale: Locale }) {
           <div className="flex items-center gap-5">
             {slides.map((_, k) => (
               <button key={k} onClick={() => go(k)} aria-label={`${String(k + 1).padStart(2, "0")} de ${String(slides.length).padStart(2, "0")}`} aria-current={k === i}
-                className={`group min-h-11 py-2.5 text-left text-xs tabular-nums transition-colors ${k === i ? "text-cocoa" : "text-cocoa/60 hover:text-cocoa"}`}>
+                className={`group min-h-11 py-2.5 text-left text-xs tabular-nums transition-colors ${k === i ? "text-cocoa" : "text-cocoa/65 hover:text-cocoa"}`}>
                 {String(k + 1).padStart(2, "0")}
                 <span className="mt-1.5 block h-px w-12 origin-left scale-x-[.67] overflow-hidden bg-cocoa/20 transition-transform duration-300 group-hover:scale-x-100 md:w-16 md:scale-x-75">
                   {k === i && <span key={`p${i}${paused}`} className="block h-full origin-left bg-coral" style={{ animation: paused || still || done ? "none" : `prog ${MS}ms linear both` }} />}

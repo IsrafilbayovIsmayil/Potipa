@@ -23,6 +23,14 @@
       "skillPath": "jury/SKILL.md",
       "source": "juliobsz/skills",
       "sourceType": "github"
+    },
+    "oil-motion": {
+      "commit": "e89f2344c6f532d3da2c71e66ddf84c801cc1662",
+      "computedHash": "66ffdc2a498ef1757a2ecf528d2bfe419066acaa9bf32e2333f3ed7dbaf938e9",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "oil-oil/oil-motion",
+      "sourceType": "github"
     }
   },
   "version": 2

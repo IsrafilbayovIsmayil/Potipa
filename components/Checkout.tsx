@@ -95,7 +95,7 @@ export default function Checkout({ locale }: { locale: Locale }) {
               <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-xl bg-blush"><Image src={p.image} alt="" fill sizes="80px" className="object-cover" /></div>
               <div className="min-w-0 flex-1">
                 <p className="font-display text-lg leading-tight">{p.name[locale]}</p>
-                <p className="text-xs text-cocoa/60">
+                <p className="text-xs text-cocoa/65">
                   {[l.flavour && p.flavours?.find((f) => f.id === l.flavour)?.label[locale], l.inscription && `«${l.inscription}»`].filter(Boolean).join(" · ")}
                 </p>
                 {p.kind === "custom" && <span className="mt-1 inline-block rounded-full bg-blush px-2 py-0.5 text-[10px]">{d.custom_badge}</span>}
@@ -114,22 +114,22 @@ export default function Checkout({ locale }: { locale: Locale }) {
         </ul>
         <div className="mt-4 flex items-baseline justify-between border-t border-cocoa/10 pt-4">
           <span className="text-cocoa/70">{d.subtotal}</span>
-          <span className="font-display text-2xl">{eur(total, locale)}{hasEstimate && <span className="ml-2 text-xs font-sans text-cocoa/60">{d.plus_tbc}</span>}</span>
+          <span className="font-display text-2xl">{eur(total, locale)}{hasEstimate && <span className="ml-2 text-xs font-sans text-cocoa/65">{d.plus_tbc}</span>}</span>
         </div>
-        <p className="mt-1 text-right text-xs text-cocoa/60">{d.pay_note}</p>
+        <p className="mt-1 text-right text-xs text-cocoa/65">{d.pay_note}</p>
       </section>
 
       <form onSubmit={submit} className="space-y-4 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-cocoa/5 md:col-span-2 md:self-start">
         <h2 className="font-serif-d text-3xl">{d.your_data}</h2>
         <input type="text" name="website" value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
-        <label className="block text-sm"><span className="mb-1 block text-xs text-cocoa/60">{d.name}</span>
+        <label className="block text-sm"><span className="mb-1 block text-xs text-cocoa/65">{d.name}</span>
           <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" maxLength={80} className="w-full rounded-xl border border-cocoa/20 px-4 py-2.5 outline-none focus:border-coral" /></label>
-        <label className="block text-sm"><span className="mb-1 block text-xs text-cocoa/60">{d.phone}</span>
+        <label className="block text-sm"><span className="mb-1 block text-xs text-cocoa/65">{d.phone}</span>
           <input value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" inputMode="tel" autoComplete="tel" maxLength={24} className="w-full rounded-xl border border-cocoa/20 px-4 py-2.5 outline-none focus:border-coral" /></label>
 
         <div>
-          <p className="mb-1 text-xs text-cocoa/60">{d.pickup}</p>
-          <p className="mb-2 text-xs text-cocoa/60">{d.earliest} {leadText}</p>
+          <p className="mb-1 text-xs text-cocoa/65">{d.pickup}</p>
+          <p className="mb-2 text-xs text-cocoa/65">{d.earliest} {leadText}</p>
           <div className="grid grid-cols-2 gap-2">
             <select value={date} onChange={(e) => { setDate(e.target.value); setTime(""); }} aria-label={d.date} className="rounded-xl border border-cocoa/20 bg-white px-3 py-2.5 outline-none focus:border-coral">
               {days.map((x) => <option key={x.date} value={x.date}>{dayLabel(x.date)}</option>)}
@@ -141,7 +141,7 @@ export default function Checkout({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <label className="block text-sm"><span className="mb-1 block text-xs text-cocoa/60">{d.notes}</span>
+        <label className="block text-sm"><span className="mb-1 block text-xs text-cocoa/65">{d.notes}</span>
           <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} maxLength={500} className="w-full rounded-xl border border-cocoa/20 px-4 py-2.5 outline-none focus:border-coral" /></label>
 
         {needsConfirm && <p className="rounded-xl bg-blush/60 p-3 text-xs">{d.custom_note}</p>}

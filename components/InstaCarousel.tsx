@@ -98,7 +98,7 @@ export default function InstaCarousel({ labels }: { labels: { prev: string; next
         <button onClick={() => go(-1)} aria-label={labels.prev} className="grid h-11 w-11 place-items-center rounded-full border border-cocoa/20 transition hover:border-cocoa/50">
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M15 5l-7 7 7 7" /></svg>
         </button>
-        <span className="w-14 text-center text-sm tabular-nums text-black/55" aria-live="polite">{active + 1} / {N}</span>
+        <span className="w-14 text-center text-sm tabular-nums text-black/65" aria-live="polite">{active + 1} / {N}</span>
         <button onClick={() => go(1)} aria-label={labels.next} className="grid h-11 w-11 place-items-center rounded-full border border-cocoa/20 transition hover:border-cocoa/50">
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M9 5l7 7-7 7" /></svg>
         </button>

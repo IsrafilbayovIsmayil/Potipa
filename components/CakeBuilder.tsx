@@ -1,7 +1,10 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import CakeArt, { sliceLegend } from "@/components/CakeArt";
-import { BORDERS, BUILDER_T, COLOURS, CREAMS, DEFAULT_DESIGN, DRIPS, EXTRAS, EXTRAS_DECOR, FINISHES, MAX_EXTRAS, SIZES, SPONGES, TOPPINGS, type Design, type Opt } from "@/lib/builder";
+import { BORDERS, BUILDER_T, COLOURS, CREAMS, DEFAULT_DESIGN, DRIPS, EXTRAS, EXTRAS_DECOR, FINISHES, MAX_EXTRAS, SIZES, SPONGES, TOPPINGS, describe, type Design, type Opt } from "@/lib/builder";
+import Link from "next/link";
+import { waLink } from "@/lib/wa";
+import { WaIcon } from "./Header";
 import { eur } from "@/lib/products";
 import type { Locale } from "@/lib/i18n";
 import { SHOP } from "@/lib/shop";
@@ -34,7 +37,7 @@ export default function CakeBuilder({ locale }: { locale: Locale }) {
   const [state, setState] = useState<"idle" | "sending" | "ok" | "err">("idle");
   const set = <K extends keyof Design>(k: K, v: Design[K]) => setD((x) => ({ ...x, [k]: v }));
   const toggle = (k: "extras" | "toppings" | "decor", id: string, max: number) =>
-    setD((x) => { const cur = x[k]; return { ...x, [k]: cur.includes(id) ? cur.filter((y) => y !== id) : cur.length >= max ? [...cur.slice(1), id] : [...cur, id] }; });
+    setD((x) => { const cur = x[k]; return { ...x, [k]: cur.includes(id) ? cur.filter((y) => y !== id) : cur.length >= max ? cur : [...cur, id] }; });
   const size = SIZES.find((s) => s.id === d.size)!;
   const ctrl = useRef<HTMLDivElement>(null);
   const tabs = useRef<HTMLOListElement>(null);
@@ -77,7 +80,7 @@ export default function CakeBuilder({ locale }: { locale: Locale }) {
   }
 
   
-  const input = "w-full rounded-xl border border-black/30 bg-white px-4 py-3.5 text-[15px] outline-none transition focus:border-coral";
+  const input = "scroll-mt-[calc(27svh+140px)] md:scroll-mt-28 w-full rounded-xl border border-black/30 bg-white px-4 py-3.5 text-[15px] outline-none transition focus:border-coral";
   const label = "mb-1.5 block text-xs font-semibold text-black/65";
 
   if (state === "ok") return (
@@ -85,7 +88,10 @@ export default function CakeBuilder({ locale }: { locale: Locale }) {
       <CakeArt design={d} className="mx-auto h-72 w-auto" idPrefix="ok" />
       <h2 className="mt-4 font-serif-d text-4xl md:text-5xl">{T.ok_t}</h2>
       <p className="mt-3 text-black/70">{T.ok_d}</p>
-      <button onClick={() => { setState("idle"); setStep(0); setPhotos([]); }} className="btn mt-8 border border-cocoa/30 px-7 hover:bg-cocoa hover:text-white">{T.again}</button>
+      <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <a href={waLink(T.wa_intro)} target="_blank" rel="noopener noreferrer" className="btn gap-2 bg-coral px-7 text-white hover:bg-coral-dark"><WaIcon className="h-5 w-5" />{T.wa_send}</a>
+        <button onClick={() => { setState("idle"); setStep(0); setPhotos([]); }} className="btn border border-cocoa/30 px-7 hover:bg-cocoa hover:text-white">{T.again}</button>
+      </div>
     </div>
   );
 
@@ -107,10 +113,10 @@ export default function CakeBuilder({ locale }: { locale: Locale }) {
         <div className="mt-1 flex items-center justify-between gap-3 md:mt-4">
           <div role="tablist" className="inline-flex rounded-full bg-stage-2 p-1 text-sm">
             {(["out", "in"] as const).map((v) => (
-              <button key={v} role="tab" aria-selected={view === v} onClick={() => setView(v)} className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs transition md:px-4 md:text-sm ${view === v ? "bg-white font-semibold shadow-sm" : "text-black/60"}`}>{v === "out" ? T.v_out : T.v_in}</button>
+              <button key={v} role="tab" aria-selected={view === v} onClick={() => setView(v)} className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs transition md:px-4 md:text-sm ${view === v ? "bg-white font-semibold shadow-sm" : "text-black/65"}`}>{v === "out" ? T.v_out : T.v_in}</button>
             ))}
           </div>
-          <p className="text-right leading-tight">{size.fromCents == null ? <span className="block text-sm font-semibold text-coral-dark md:text-base">{T.price_quote}</span> : <span className="flex items-baseline justify-end gap-1.5 whitespace-nowrap"><span className="text-xs text-black/60 md:text-sm">{T.from}</span><span className="font-script text-[1.8rem] leading-none text-coral md:text-4xl">{eur(size.fromCents, locale)}</span></span>}<span className="text-[11px] text-black/60 md:text-xs">{size.serves[locale]}</span></p>
+          <p className="text-right leading-tight">{size.fromCents == null ? <span className="block text-sm font-semibold text-coral-dark md:text-base">{T.price_quote}</span> : <span className="flex items-baseline justify-end gap-1.5 whitespace-nowrap"><span className="text-xs text-black/65 md:text-sm">{T.from}</span><span className="text-2xl font-semibold leading-none text-coral-dark md:text-3xl">{eur(size.fromCents, locale)}</span></span>}<span className="text-[11px] text-black/65 md:text-xs">{size.serves[locale]}</span></p>
         </div>
       </div>
 
@@ -122,8 +128,8 @@ export default function CakeBuilder({ locale }: { locale: Locale }) {
           {STEPS.map((s, i) => (
             <li key={s} className="relative">
               <button onClick={() => goStep(i)} aria-current={step === i ? "step" : undefined} className="group flex w-full flex-col items-center gap-1.5 rounded-xl px-0.5 py-0.5 text-center">
-                <span className={`grid h-[35px] w-[35px] place-items-center rounded-full border text-sm font-semibold transition ${step === i ? "border-cocoa bg-cocoa text-white" : i < step ? "border-cocoa bg-white text-cocoa" : "border-black/20 bg-white text-black/50 group-hover:border-black/45"}`}>{i < step ? "✓" : i + 1}</span>
-                <span className={`whitespace-nowrap text-[11px] leading-tight sm:text-xs md:text-[13px] ${step === i ? "font-semibold text-cocoa" : "max-[379px]:sr-only text-black/55"}`}>{T[s]}</span>
+                <span className={`grid h-[35px] w-[35px] place-items-center rounded-full border text-sm font-semibold transition ${step === i ? "border-cocoa bg-cocoa text-white" : i < step ? "border-cocoa bg-white text-cocoa" : "border-black/20 bg-white text-black/65 group-hover:border-black/45"}`}>{i < step ? "✓" : i + 1}</span>
+                <span className={`whitespace-nowrap text-[11px] leading-tight sm:text-xs md:text-[13px] ${step === i ? "font-semibold text-cocoa" : "max-[379px]:sr-only text-black/65"}`}>{T[s]}</span>
               </button>
             </li>
           ))}
@@ -133,23 +139,34 @@ export default function CakeBuilder({ locale }: { locale: Locale }) {
           {step === 0 && (
             <Group title={T.s_size}>
               <div className="grid gap-2.5 sm:grid-cols-2">
-                {SIZES.map((s) => (
+                {SIZES.filter((s) => s.tiers === 1).map((s) => (
                   <button key={s.id} onClick={() => set("size", s.id)} aria-pressed={d.size === s.id}
                     className={`rounded-2xl border-2 bg-white px-4 py-3.5 text-left transition ${d.size === s.id ? "border-coral" : "border-black/10 hover:border-black/30"}`}>
                     <span className="block font-semibold">{s.label[locale]}</span>
-                    <span className="block text-sm text-black/60">{s.serves[locale]}</span>
+                    <span className="block text-sm text-black/65">{s.serves[locale]}</span>
                     <span className="mt-1 block text-sm text-coral-dark">{s.fromCents == null ? T.price_quote : `${T.from} ${eur(s.fromCents, locale)}`}</span>
                   </button>
                 ))}
               </div>
-              <p className="mt-3 text-sm text-black/60">{T.price_note}</p>
+              <p className="mt-3 text-sm text-black/65">{T.price_note}</p>
+              <Link href={`/${locale}#bodas`} className="u-line mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-coral-dark">{T.wedding_link}</Link>
             </Group>
           )}
 
           {step === 1 && (<>
             <Group title={T.s_sponge}><Chips list={SPONGES} sel={[d.sponge]} onPick={(id) => set("sponge", id)} locale={locale} /></Group>
             <Group title={T.s_cream}><Chips list={CREAMS} sel={[d.cream]} onPick={(id) => set("cream", id)} locale={locale} /></Group>
-            <Group title={T.s_extras} hint={T.s_extras_hint}><Chips list={EXTRAS} sel={d.extras} onPick={(id) => toggle("extras", id, MAX_EXTRAS)} locale={locale} /></Group>
+            <Group title={T.s_extras} hint={T.s_extras_hint}>
+              <div className="space-y-4">
+                {([[T.g_layers, (x: string) => !/^(mousse|ch|m)-/.test(x)], [T.g_mousse, (x: string) => x.startsWith("mousse-")], [T.g_cheese, (x: string) => x.startsWith("ch-")], [T.g_jam, (x: string) => x.startsWith("m-")]] as const).map(([lab, f]) => (
+                  <div key={lab}>
+                    <p className="mb-2 text-xs font-semibold text-black/65">{lab}</p>
+                    <Chips list={EXTRAS.filter((o) => f(o.id))} sel={d.extras} onPick={(id) => toggle("extras", id, MAX_EXTRAS)} locale={locale} full={d.extras.length >= MAX_EXTRAS} />
+                  </div>
+                ))}
+              </div>
+              {d.extras.length >= MAX_EXTRAS && <p className="mt-3 text-sm text-black/65" role="status">{T.limit_note}</p>}
+            </Group>
           </>)}
 
           {step === 2 && (<>
@@ -171,7 +188,10 @@ export default function CakeBuilder({ locale }: { locale: Locale }) {
           {step === 3 && (<>
             <Group title={T.s_border_top}><Chips list={BORDERS} sel={[d.borderTop]} onPick={(id) => set("borderTop", id)} locale={locale} /></Group>
             <Group title={T.s_border_bottom}><Chips list={BORDERS} sel={[d.borderBottom]} onPick={(id) => set("borderBottom", id)} locale={locale} /></Group>
-            <Group title={T.s_toppings} hint={T.s_toppings_hint}><Chips list={TOPPINGS} sel={d.toppings} onPick={(id) => toggle("toppings", id, 3)} locale={locale} /></Group>
+            <Group title={T.s_toppings} hint={T.s_toppings_hint}>
+              <Chips list={TOPPINGS} sel={d.toppings} onPick={(id) => toggle("toppings", id, 3)} locale={locale} full={d.toppings.length >= 3} />
+              {d.toppings.length >= 3 && <p className="mt-3 text-sm text-black/65" role="status">{T.limit_note}</p>}
+            </Group>
             <Group title={T.s_decor}><Chips list={EXTRAS_DECOR} sel={d.decor} onPick={(id) => toggle("decor", id, 7)} locale={locale} /></Group>
             <div className={`grid gap-4 ${d.decor.includes("topper") ? "sm:grid-cols-2" : ""}`}>
               <div><label className={label} htmlFor="b-text">{T.s_text}</label><input id="b-text" maxLength={40} value={d.text} onChange={(e) => set("text", e.target.value)} placeholder={T.s_text_ph} className={input} /></div>
@@ -180,6 +200,27 @@ export default function CakeBuilder({ locale }: { locale: Locale }) {
           </>)}
 
           {step === 4 && (
+            <div className="space-y-6">
+              <div className="rounded-2xl border border-black/10 bg-white p-5">
+                <p className="font-serif-d text-2xl">{T.summary}</p>
+                <dl className="mt-3 divide-y divide-black/5 text-sm">
+                  {describe(d, locale).map((r) => {
+                    const back = [T.s_size].includes(r.k) ? 0 : [T.s_sponge, T.s_cream, T.s_extras].includes(r.k) ? 1 : [T.s_colour, T.s_drip].includes(r.k) ? 2 : 3;
+                    return (
+                      <div key={r.k} className="flex items-baseline gap-3 py-2">
+                        <dt className="w-28 shrink-0 text-black/65">{r.k}</dt>
+                        <dd className="min-w-0 flex-1">{r.v}</dd>
+                        <button type="button" onClick={() => goStep(back)} className="u-line shrink-0 text-xs font-semibold text-coral-dark">{T.edit}</button>
+                      </div>
+                    );
+                  })}
+                </dl>
+              </div>
+              <a href={waLink([T.wa_intro, ...describe(d, locale).map((r) => `• ${r.k}: ${r.v}`), `${size.fromCents == null ? T.price_quote : `${T.from} ${eur(size.fromCents, locale)}`}`].join("\n"))} target="_blank" rel="noopener noreferrer"
+                className="flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-coral text-base font-bold text-white transition-colors hover:bg-coral-dark">
+                <WaIcon className="h-5 w-5" />{T.wa_send}
+              </a>
+              <p className="text-center text-sm text-black/65">{T.or_web}</p>
             <form onSubmit={submit} className="space-y-4">
               <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
               <Group title={T.photos} note={canUpload === false ? T.photos_wa : T.photos_hint}>
@@ -195,7 +236,7 @@ export default function CakeBuilder({ locale }: { locale: Locale }) {
                     </span>
                   ))}
                   {photos.length < MAX_PHOTOS && (
-                    <label className={`grid h-20 w-20 cursor-pointer place-items-center rounded-xl border border-dashed border-black/30 text-center text-xs text-black/60 hover:border-coral ${uploading ? "animate-pulse" : ""}`}>
+                    <label className={`grid h-20 w-20 cursor-pointer place-items-center rounded-xl border border-dashed border-black/30 text-center text-xs text-black/65 hover:border-coral ${uploading ? "animate-pulse" : ""}`}>
                       <input type="file" accept="image/*" multiple className="sr-only" disabled={uploading} onChange={(e) => { addPhotos(e.target.files); e.target.value = ""; }} />
                       <span><span className="block text-2xl leading-none">+</span>{uploading ? T.photos_up : T.photos_add}</span>
                     </label>
@@ -211,8 +252,9 @@ export default function CakeBuilder({ locale }: { locale: Locale }) {
               </div>
               <div><label className={label} htmlFor="b-msg">{T.msg}</label><textarea id="b-msg" name="message" rows={3} placeholder={T.msg_ph} className={input} /></div>
               {state === "err" && <p role="alert" className="text-sm text-coral-dark">{T.err}</p>}
-              <button disabled={state === "sending" || uploading} className="h-14 w-full rounded-xl bg-coral text-base font-bold text-white transition hover:bg-coral-dark disabled:opacity-60">{state === "sending" ? T.sending : T.send}</button>
+              <button disabled={state === "sending" || uploading} className="h-14 w-full rounded-xl border border-cocoa/30 text-base font-bold text-cocoa transition hover:border-cocoa hover:bg-cocoa hover:text-white disabled:opacity-60">{state === "sending" ? T.sending : T.send}</button>
             </form>
+            </div>
           )}
         </div>
 
@@ -228,21 +270,21 @@ export default function CakeBuilder({ locale }: { locale: Locale }) {
 function Group({ title, hint, note, children }: { title: string; hint?: string; note?: string; children: React.ReactNode }) {
   return (
     <fieldset>
-      <legend className="mb-3 font-serif-d text-2xl">{title}{hint && <span className="ml-2 align-middle font-sans text-xs text-black/55">{hint}</span>}</legend>
-      {note && <p className="-mt-1.5 mb-3 text-sm text-black/60">{note}</p>}
+      <legend className="mb-3 font-serif-d text-2xl">{title}{hint && <span className="ml-2 align-middle font-sans text-xs text-black/65">{hint}</span>}</legend>
+      {note && <p className="-mt-1.5 mb-3 text-sm text-black/65">{note}</p>}
       {children}
     </fieldset>
   );
 }
 
-function Chips({ list, sel, onPick, locale }: { list: Opt[]; sel: string[]; onPick: (id: string) => void; locale: Locale }) {
+function Chips({ list, sel, onPick, locale, full = false }: { list: Opt[]; sel: string[]; onPick: (id: string) => void; locale: Locale; full?: boolean }) {
   return (
     <div className="flex flex-wrap gap-2">
       {list.map((o) => {
         const on = sel.includes(o.id);
         return (
-          <button key={o.id} type="button" onClick={() => onPick(o.id)} aria-pressed={on}
-            className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-sm transition ${on ? "border-cocoa bg-cocoa text-white" : "border-black/15 bg-white hover:border-black/35"}`}>
+          <button key={o.id} type="button" onClick={() => onPick(o.id)} aria-pressed={on} disabled={full && !on}
+            className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-sm transition ${on ? "border-cocoa bg-cocoa text-white" : "border-black/15 bg-white hover:border-black/35 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-black/15"}`}>
             {o.color && <span aria-hidden className="h-4 w-4 rounded-full ring-1 ring-black/15" style={{ background: o.color }} />}
             {o.label[locale]}
           </button>

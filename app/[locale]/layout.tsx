@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "../globals.css";
 import { CartProvider } from "@/components/CartProvider";
 import Header from "@/components/Header";
+import SiteFooter from "@/components/SiteFooter";
 import { isLocale, locales, t } from "@/lib/i18n";
 import { SITE } from "@/lib/seo";
 
@@ -20,6 +21,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <CartProvider>
           <Header locale={locale} />
           {children}
+          <SiteFooter locale={locale} />
         </CartProvider>
       </body>
     </html>

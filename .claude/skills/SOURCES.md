@@ -16,3 +16,13 @@ Design references: `.claude/design-md/<brand>.md` — the DESIGN.md files from h
 
 React Bits: `components.json` registers `@react-bits`; `.mcp.json` adds the shadcn MCP server (`npx shadcn@latest mcp init --client claude`). Add components with `npx shadcn@latest add @react-bits/<Name>-TS-TW` or ask the agent via the MCP.
 MCP, configured per user: 21st MCP — https://21st.dev/mcp (needs an API key).
+
+## Added 2026-12-07
+
+| Skill | Upstream | Notes |
+|---|---|---|
+| impeccable | https://github.com/pbakaus/impeccable (.claude/skills/impeccable) | `npx impeccable install` could not reach impeccable.style from the build box, so the Claude provider folder was copied from the repo. The engine binary downloads itself from GitHub Releases on first run. Design hook on: `.claude/settings.json` + `.impeccable/config.json` (`impeccable hooks off` to stop it). |
+| oil-motion | https://github.com/oil-oil/oil-motion | `npx skills add oil-oil/oil-motion -a claude-code --copy`; generation needs its own API key (see its references/api-key-setup.md) |
+| animate | https://github.com/cth9191/animate (plugins/animate/skills/animate) | copied by hand as the README says; needs Playwright + Chromium and ffmpeg |
+| blender-to-web, blender-by-parts | https://github.com/cth9191/blender-to-web | `python install.py --skills-dir .claude/skills`; needs Blender 5.x; for the web tools run `npm install` in `.claude/skills/blender-to-web/scripts` |
+| AnyMachine | https://github.com/apekshik/anymachine | not a skill: a Blender pipeline. Its PIPELINE.md and README are in `.claude/references/anymachine/` |

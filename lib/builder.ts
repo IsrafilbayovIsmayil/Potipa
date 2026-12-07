@@ -167,6 +167,7 @@ export function describe(d: Design, loc: Locale): { k: string; v: string }[] {
 
 export const BUILDER_T: Record<Locale, Record<string, string>> = {
   es: {
+    g_layers: "Capas", g_mousse: "Mousses", g_cheese: "Cheesecakes", g_jam: "Mermeladas", limit_note: "Máximo 3. Quita una para elegir otra.", summary: "Tu tarta", edit: "Cambiar", wa_send: "Enviar por WhatsApp", or_web: "O envíalo desde aquí y te contactamos", wedding_link: "¿Es para una boda? Pide presupuesto", wa_intro: "Hola, he diseñado una tarta en vuestra web:", 
     photos_wa: "Mándanos tus fotos de ejemplo por WhatsApp.", photos_wa_cta: "Enviar fotos por WhatsApp", photos_wa_msg: "Hola, acabo de diseñar una tarta en la web. Os mando fotos de ejemplo:", title: "Diseña tu tarta", sub: "Elige tamaño, sabores y decoración. Te llamamos para confirmar los detalles y el precio.",
     s_size: "Tamaño", s_sponge: "Bizcocho", s_cream: "Crema", s_extras: "Capas extra", s_extras_hint: "Hasta 3",
     s_colour: "Color", s_finish: "Acabado", s_drip: "Chorreado", s_border_top: "Borde superior", s_border_bottom: "Borde inferior",
@@ -182,6 +183,7 @@ export const BUILDER_T: Record<Locale, Record<string, string>> = {
     cta_home: "Diseña tu tarta", cta_home_sub: "Elige sabores, colores y decoración, y mándanos tu idea.",
   },
   ca: {
+    g_layers: "Capes", g_mousse: "Mousses", g_cheese: "Cheesecakes", g_jam: "Melmelades", limit_note: "Màxim 3. Treu-ne una per triar-ne una altra.", summary: "El teu pastís", edit: "Canviar", wa_send: "Enviar per WhatsApp", or_web: "O envia'l des d'aquí i et contactem", wedding_link: "És per a un casament? Demana pressupost", wa_intro: "Hola, he dissenyat un pastís al vostre web:", 
     photos_wa: "Envia'ns les fotos d'exemple per WhatsApp.", photos_wa_cta: "Enviar fotos per WhatsApp", photos_wa_msg: "Hola, acabo de dissenyar un pastís a la web. Us envio fotos d'exemple:", title: "Dissenya el teu pastís", sub: "Tria mida, sabors i decoració. Et truquem per confirmar els detalls i el preu.",
     s_size: "Mida", s_sponge: "Pa de pessic", s_cream: "Crema", s_extras: "Capes extra", s_extras_hint: "Fins a 3",
     s_colour: "Color", s_finish: "Acabat", s_drip: "Degoteig", s_border_top: "Vora superior", s_border_bottom: "Vora inferior",
@@ -197,6 +199,7 @@ export const BUILDER_T: Record<Locale, Record<string, string>> = {
     cta_home: "Dissenya el teu pastís", cta_home_sub: "Tria sabors, colors i decoració, i envia'ns la teva idea.",
   },
   en: {
+    g_layers: "Layers", g_mousse: "Mousses", g_cheese: "Cheesecakes", g_jam: "Jams", limit_note: "Up to 3. Remove one to pick another.", summary: "Your cake", edit: "Change", wa_send: "Send on WhatsApp", or_web: "Or send it from here and we will contact you", wedding_link: "Is it for a wedding? Ask for a quote", wa_intro: "Hi, I designed a cake on your website:", 
     photos_wa: "Send us your example photos on WhatsApp.", photos_wa_cta: "Send photos on WhatsApp", photos_wa_msg: "Hi, I just designed a cake on your website. Here are some example photos:", title: "Design your cake", sub: "Choose the size, flavours and decoration. We'll call you to confirm the details and the price.",
     s_size: "Size", s_sponge: "Sponge", s_cream: "Cream", s_extras: "Extra fillings", s_extras_hint: "Up to 3",
     s_colour: "Colour", s_finish: "Finish", s_drip: "Drip", s_border_top: "Top border", s_border_bottom: "Bottom border",
@@ -212,6 +215,7 @@ export const BUILDER_T: Record<Locale, Record<string, string>> = {
     cta_home: "Design your cake", cta_home_sub: "Pick flavours, colours and decoration, and send us your idea.",
   },
   ru: {
+    g_layers: "Слои", g_mousse: "Муссы", g_cheese: "Чизкейки", g_jam: "Джемы", limit_note: "Не больше 3. Уберите один вариант, чтобы выбрать другой.", summary: "Ваш торт", edit: "Изменить", wa_send: "Отправить в WhatsApp", or_web: "Или отправьте отсюда, и мы свяжемся с вами", wedding_link: "Это на свадьбу? Узнайте цену", wa_intro: "Здравствуйте, я собрал(а) торт на вашем сайте:", 
     photos_wa: "Пришлите фото-примеры в WhatsApp.", photos_wa_cta: "Отправить фото в WhatsApp", photos_wa_msg: "Здравствуйте, я собрал(а) торт на сайте. Отправляю фото-примеры:", title: "Соберите свой торт", sub: "Выберите размер, вкус и декор. Мы перезвоним, чтобы уточнить детали и цену.",
     s_size: "Размер", s_sponge: "Бисквит", s_cream: "Крем", s_extras: "Прослойки", s_extras_hint: "До 3",
     s_colour: "Цвет", s_finish: "Отделка", s_drip: "Подтёки (дрип)", s_border_top: "Верхний бордюр", s_border_bottom: "Нижний бордюр",

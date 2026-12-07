@@ -41,7 +41,7 @@
   --color-peg: #b8915e;
   --color-peg-dark: #8c6a3f;
   --color-string: rgb(26 26 26 / .28);
-  --color-word-top: rgb(232 83 83 / .16);
+  --color-word-top: rgb(232 83 83 / .11);
   --color-word-bottom: rgb(232 83 83 / .04);
   --color-spot: rgb(255 246 238 / .5);
   --color-floor: #f4ebe7;
@@ -63,7 +63,8 @@ body { font-family: var(--font-sans); background: var(--color-cream); color: var
   @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
   .hero-in { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
 }
-:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--color-coral-dark); outline-offset: 3px; transition: none; }
+.bg-cocoa :focus-visible, footer :focus-visible { outline-color: var(--color-crema, #fff); }
 @keyframes pulse-ring { 0%,100% { box-shadow: 0 0 0 0 var(--color-pulse);} 50% { box-shadow: 0 0 0 14px var(--color-pulse-0);} }
 .pulse-ring { animation: pulse-ring 1.4s infinite; }
 
@@ -126,7 +127,7 @@ li:nth-child(even) .tag{transform:rotate(2.5deg)}
 /* ---- Hero: giant word prop, cursor light, lights-on reveal ---- */
 .giant-word{font-family:var(--font-serif);font-weight:500;line-height:.74;letter-spacing:-.04em;white-space:nowrap;
   font-size:clamp(6rem,30vw,26rem);
-  background:linear-gradient(to bottom,var(--color-word-top),var(--color-word-bottom));-webkit-background-clip:text;background-clip:text;color:transparent;
+  color:var(--color-word-top);
   }
 @keyframes wordin{from{opacity:0;transform:translateY(18%)}to{opacity:1;transform:none}}
 .word-in{animation:wordin 1.3s cubic-bezier(.2,.7,.2,1) .05s both}
@@ -146,3 +147,10 @@ li:nth-child(even) .tag{transform:rotate(2.5deg)}
 .sheet-bg{animation:sheetbg .2s ease-out both}
 .sheet{animation:sheetin .28s cubic-bezier(.2,.7,.2,1) both;will-change:transform}
 @media (prefers-reduced-motion:reduce){.sheet,.sheet-bg{animation:none}}
+
+/* ---- Browser surfaces in the palette ---- */
+::selection{background:rgb(232 83 83 / .22);color:inherit}
+html{caret-color:var(--color-coral);scrollbar-color:rgb(60 30 25 / .28) transparent;accent-color:var(--color-coral)}
+::placeholder{color:rgb(0 0 0 / .55);opacity:1}
+a:active,button:active,.btn:active{transform:translateY(1px)}
+a[aria-disabled="true"]:active,button:disabled:active{transform:none}

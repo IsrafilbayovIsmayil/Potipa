@@ -27,7 +27,7 @@ export default async function Tartas({ params }: { params: Promise<{ locale: str
           </div>
           <div className="mt-12"><Vitrina locale={locale} /></div>
           <div className="mt-20 text-center md:mt-28">
-            <h3 className="font-serif-d text-4xl md:text-6xl">{d.big_title}</h3>
+            <h2 className="font-serif-d text-4xl md:text-6xl">{d.big_title}</h2>
             <p className="mx-auto mt-3 max-w-md text-lg text-cocoa/75">{d.big_sub}</p>
           </div>
           <div className="mt-10"><Vitrina locale={locale} items={TALL} tall /></div>

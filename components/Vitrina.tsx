@@ -67,7 +67,7 @@ export default function Vitrina({ locale, items = HOUSE, tall = false }: { local
                     </span>
                     <span className="tag relative z-10 mt-7 block w-full max-w-[11rem] origin-top rounded-sm bg-cream px-3 pb-2.5 pt-3 text-center text-cocoa shadow-[0_8px_18px_-8px_var(--color-shadow)] transition-transform duration-500">
                       <span className="block font-serif-d text-xl leading-tight">{p.name[locale]}</span>
-                      <span className="mt-0.5 block font-script text-2xl leading-none text-coral">{priceText(p, locale)}</span>
+                      <span className="mt-1 block text-[15px] font-semibold leading-none text-coral-dark">{priceText(p, locale)}</span>
                       {p.serves && <span className="mt-1 block text-xs text-cocoa/70">{p.serves[locale]}</span>}
                     </span>
                   </button>

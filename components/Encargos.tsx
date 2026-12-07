@@ -39,7 +39,7 @@ export default function Encargos({ locale }: { locale: Locale }) {
                     </span>
                     <span className="mt-3 block font-serif-d text-2xl leading-tight">{p.name[locale]}</span>
                     <span className="mt-1 flex items-baseline justify-between gap-2">
-                      <span className="font-script text-2xl leading-none text-coral">{priceText(p, locale)}</span>
+                      <span className="text-[15px] font-semibold leading-none text-coral-dark">{priceText(p, locale)}</span>
                       {p.serves && <span className="text-xs text-cocoa/70">{p.serves[locale]}</span>}
                     </span>
                   </button>

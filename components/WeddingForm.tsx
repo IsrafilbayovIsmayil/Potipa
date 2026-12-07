@@ -25,11 +25,10 @@ export default function WeddingForm({ locale }: { locale: Locale }) {
     const wa = `https://wa.me/${SHOP.whatsapp}`;
     return (
       <div className="rounded-3xl bg-white p-8 text-center ring-1 ring-black/10">
-        <p className="font-script text-4xl text-coral">{d.w_script}</p>
-        <h2 className="mt-2 font-serif-d text-4xl">{d.f_ok_t}</h2>
+        <h2 className="font-serif-d text-4xl">{d.f_ok_t}</h2>
         <p className="mt-3 text-black/65">{d.f_ok_d}</p>
-        <p className="mt-6 text-sm text-black/60">{d.f_photos}</p>
-        <a href={wa} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex h-12 items-center justify-center rounded-full border border-black/10 px-6 text-sm font-semibold hover:border-gold hover:text-gold">{d.f_photos_cta}</a>
+        <p className="mt-6 text-sm text-black/65">{d.f_photos}</p>
+        <a href={wa} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex h-12 items-center justify-center rounded-full bg-coral px-6 text-sm font-semibold text-white transition-colors hover:bg-cocoa">{d.f_photos_cta}</a>
       </div>
     );
   }
