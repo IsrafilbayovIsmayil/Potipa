@@ -1,3 +1,4 @@
+import type { Locale } from "./i18n";
 /**
  * Shared, real data for the design mock-ups under /[locale]/lab.
  * Everything here comes from lib/products.ts (the shop's own posters and prices).
@@ -20,9 +21,9 @@ export const WEDDING = withImg(["boda-50", "boda-100"]);
 export const ALL_FIXED = PRODUCTS.filter((p) => p.category === "tartas" && p.priceCents != null && PRODUCT_CUT[p.id]);
 
 /** Split a poster description ("Bizcocho de almendra, crema de frambuesa, ... 2,5 kg.") into its layers. */
-export function layersOf(p: Product): string[] {
-  const txt = p.desc.es.replace(/\s*\d+[,.]?\d*\s*kg\.?\s*$/i, "").replace(/\.$/, "");
-  return txt.split(/,\s*|\s+y\s+/).map((s) => s.trim()).filter(Boolean).map((s) => s[0].toUpperCase() + s.slice(1));
+export function layersOf(p: Product, locale: Locale = "es"): string[] {
+  const txt = p.desc[locale].replace(/\s*\d+[,.]?\d*\s*(kg|кг)\.?\s*$/i, "").replace(/\.$/, "");
+  return txt.split(/,\s*|\s+(?:y|i|and|и)\s+/).map((s) => s.trim()).filter(Boolean).map((s) => s[0].toUpperCase() + s.slice(1));
 }
 
 /** A believable colour for each layer, from what the layer is made of. */

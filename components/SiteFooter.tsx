@@ -8,11 +8,11 @@ import { WaIcon } from "./Header";
 export default function SiteFooter({ locale }: { locale: Locale }) {
   const d = t(locale);
   return (
-    <footer data-site-chrome className="bg-cocoa text-crema">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.3fr_1fr_1fr] md:py-16">
+    <footer data-site-chrome className="bg-[#1c1414] text-[#f4ecea]">
+      <div className="mx-auto grid max-w-[1400px] gap-10 px-5 py-16 md:grid-cols-[1.2fr_1fr_1fr] md:px-10">
         <div>
           <p className="font-serif-d text-3xl leading-tight md:text-4xl">{d.f_made}</p>
-          <a href={waLink(d.wa_hi)} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-full bg-coral px-6 font-semibold text-white transition-colors hover:bg-white hover:text-cocoa">
+          <a href={waLink(d.wa_hi)} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex h-12 items-center gap-2 whitespace-nowrap bg-coral px-6 font-semibold text-white transition-colors hover:bg-white hover:text-cocoa">
             <WaIcon className="h-5 w-5" />{d.foot_cta}
           </a>
         </div>
@@ -31,7 +31,7 @@ export default function SiteFooter({ locale }: { locale: Locale }) {
         </div>
       </div>
       <div className="border-t border-crema/15">
-        <p className="mx-auto max-w-6xl px-5 py-5 text-xs text-crema/70">
+        <p className="mx-auto max-w-[1400px] px-5 py-5 md:px-10 text-xs text-crema/70">
           © {new Date().getFullYear()} PoTiPa, {SHOP.tagline[locale]}, Blanes · <Link href={`/${locale}/tartas`} className="u-line">{d.nav_cakes}</Link> · <Link href={`/${locale}/tartas/crear`} className="u-line">{d.build_cta}</Link>
         </p>
       </div>
