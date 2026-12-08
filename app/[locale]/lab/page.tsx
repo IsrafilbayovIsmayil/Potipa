@@ -5,6 +5,7 @@ import { HIDE_SITE_CHROME } from "@/lib/lab";
 export const metadata: Metadata = { title: "Maquetas | PoTiPa", robots: { index: false, follow: false } };
 
 const DIRECTIONS = [
+  { slug: "atelier", name: "Atelier", line: "Bodas y tartas a medida primero, como la colección de una casa de moda: blanco, aire y el salmón del logo." },
   { slug: "blonda", name: "Blonda", line: "La blonda de papel y la base PoTiPa bajo cada tarta: encaje como fondo y bordes, salmón como hilo." },
   { slug: "corte", name: "Corte", line: "Cada tarta alta junto a su corte, con las cinco capas nombradas como en los carteles." },
   { slug: "encargo", name: "Libreta de encargos", line: "La página es el talonario de pedidos: rellenas el encargo y sale como mensaje de WhatsApp." },

@@ -15,6 +15,9 @@ Tourists and walk-in café guests are not a primary audience for the site (confi
 
 ## Product Purpose
 
+**Primary goal (stated by the developer, 2026-12-08): sell large wedding cakes and made-to-order cakes.** Every page leads with weddings and custom cakes; the everyday cakes, the shop and everything else come after. The look is premium (fashion-house restraint, in the spirit of Prada) in the shop's own colours and logo.
+
+
 The website of PoTiPa, Pastelería & Dolcería, an artisan pastry shop at Rambla de Joaquim Ruyra 3, Blanes (Girona). It shows the cakes the shop really makes, with real prices, and gets people to place an order or ask for a wedding quote. Success is a message from a customer who already knows which cake or what kind of design they want.
 
 ## Positioning
