@@ -20,7 +20,7 @@ export default function Header({ locale }: { locale: Locale }) {
   useEffect(() => setOpen(false), [path]);
   const links = [[`/${locale}#bodas`, d.nav_weddings], [`/${locale}/tartas`, d.nav_cakes], [`/${locale}#visita`, d.nav_contact]] as const;
   return (
-    <header className="sticky top-0 z-40 border-b border-black/10 bg-white text-cocoa">
+    <header data-site-chrome className="sticky top-0 z-40 border-b border-black/10 bg-white text-cocoa">
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2.5">
         <Link href={`/${locale}`} className="group flex items-center gap-2.5" aria-label="PoTiPa">
           <Image src="/img/logo.png" alt="" width={38} height={38} className="rounded-full transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110" />

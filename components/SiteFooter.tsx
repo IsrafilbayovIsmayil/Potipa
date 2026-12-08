@@ -8,7 +8,7 @@ import { WaIcon } from "./Header";
 export default function SiteFooter({ locale }: { locale: Locale }) {
   const d = t(locale);
   return (
-    <footer className="bg-cocoa text-crema">
+    <footer data-site-chrome className="bg-cocoa text-crema">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.3fr_1fr_1fr] md:py-16">
         <div>
           <p className="font-serif-d text-3xl leading-tight md:text-4xl">{d.f_made}</p>
