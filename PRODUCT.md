@@ -26,7 +26,7 @@ The website of PoTiPa, Pastelería & Dolcería, an artisan pastry shop at Rambla
 
 ## Operating Context
 
-- Orders are agreed mainly on **WhatsApp** (+34 664 337 999). The shop's Instagram posts say "escríbenos por mensaje privado". The site's forms (wedding enquiry, cake builder) send enquiries to the admin with push notifications, but WhatsApp is where the conversation happens.
+- Orders come in through **Instagram direct messages** (@potipa.blanes), **WhatsApp** (+34 664 337 999) and **in person** in the shop. The developer believes most come through Instagram and WhatsApp; to be confirmed with the owner (2026-12-08). The site leads with WhatsApp (pre-filled messages) and links Instagram everywhere it shows contact details. The site's forms (wedding enquiry, cake builder) send enquiries to the admin with push notifications.
 - Opening hours: Tuesday to Saturday 10:00–14:00 and 16:30–20:00, Sunday 10:00–14:00, closed Monday (lib/shop.ts).
 - Instagram: @potipa.blanes.
 - Languages: Spanish (default), Catalan, English, Russian.
