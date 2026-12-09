@@ -11,105 +11,105 @@ export interface Opt { id: string; label: L; color?: string }
 
 export interface SizeOpt extends Opt { tiers: 1 | 2 | 3; h: number; w: number; fromCents: number | null; serves: L }
 export const SIZES: SizeOpt[] = [
-  { id: "s6", tiers: 1, w: 0.72, h: 0.78, fromCents: 5000, label: { es: "Pequeña", ca: "Petita", en: "Small", ru: "Маленький" }, serves: { es: "5–6 personas", ca: "5–6 persones", en: "Serves 5–6", ru: "5–6 человек" } },
-  { id: "s12", tiers: 1, w: 0.86, h: 0.86, fromCents: 6000, label: { es: "Mediana", ca: "Mitjana", en: "Medium", ru: "Средний" }, serves: { es: "10–12 personas", ca: "10–12 persones", en: "Serves 10–12", ru: "10–12 человек" } },
-  { id: "s15", tiers: 1, w: 0.86, h: 1.12, fromCents: 10000, label: { es: "Alta, 2,5 kg", ca: "Alta, 2,5 kg", en: "Tall, 2.5 kg", ru: "Высокий, 2,5 кг" }, serves: { es: "15 personas", ca: "15 persones", en: "Serves 15", ru: "15 человек" } },
-  { id: "t2", tiers: 2, w: 1, h: 0.82, fromCents: 32500, label: { es: "Dos pisos", ca: "Dos pisos", en: "Two tiers", ru: "Два яруса" }, serves: { es: "unas 50 personas", ca: "unes 50 persones", en: "Serves about 50", ru: "около 50 человек" } },
-  { id: "t3", tiers: 3, w: 1, h: 0.74, fromCents: 58000, label: { es: "Tres pisos", ca: "Tres pisos", en: "Three tiers", ru: "Три яруса" }, serves: { es: "unas 100 personas", ca: "unes 100 persones", en: "Serves about 100", ru: "около 100 человек" } },
+  { id: "s6", tiers: 1, w: 0.72, h: 0.78, fromCents: 5000, label: { es: "Pequeña", ca: "Petita", en: "Small", ru: "Маленький", uk: "Маленький" }, serves: { es: "5–6 personas", ca: "5–6 persones", en: "Serves 5–6", ru: "5–6 человек", uk: "5–6 осіб" } },
+  { id: "s12", tiers: 1, w: 0.86, h: 0.86, fromCents: 6000, label: { es: "Mediana", ca: "Mitjana", en: "Medium", ru: "Средний", uk: "Середній" }, serves: { es: "10–12 personas", ca: "10–12 persones", en: "Serves 10–12", ru: "10–12 человек", uk: "10–12 осіб" } },
+  { id: "s15", tiers: 1, w: 0.86, h: 1.12, fromCents: 10000, label: { es: "Alta, 2,5 kg", ca: "Alta, 2,5 kg", en: "Tall, 2.5 kg", ru: "Высокий, 2,5 кг", uk: "Високий, 2,5 кг" }, serves: { es: "15 personas", ca: "15 persones", en: "Serves 15", ru: "15 человек", uk: "15 осіб" } },
+  { id: "t2", tiers: 2, w: 1, h: 0.82, fromCents: 32500, label: { es: "Dos pisos", ca: "Dos pisos", en: "Two tiers", ru: "Два яруса", uk: "Два яруси" }, serves: { es: "unas 50 personas", ca: "unes 50 persones", en: "Serves about 50", ru: "около 50 человек", uk: "близько 50 осіб" } },
+  { id: "t3", tiers: 3, w: 1, h: 0.74, fromCents: 58000, label: { es: "Tres pisos", ca: "Tres pisos", en: "Three tiers", ru: "Три яруса", uk: "Три яруси" }, serves: { es: "unas 100 personas", ca: "unes 100 persones", en: "Serves about 100", ru: "около 100 человек", uk: "близько 100 осіб" } },
 ];
 
 export const SPONGES: Opt[] = [
-  { id: "vainilla", color: "#f1dca6", label: { es: "Vainilla", ca: "Vainilla", en: "Vanilla", ru: "Ванильный" } },
-  { id: "chocolate", color: "#5b3626", label: { es: "Chocolate", ca: "Xocolata", en: "Chocolate", ru: "Шоколадный" } },
-  { id: "almendra", color: "#e8cf9a", label: { es: "Almendra", ca: "Ametlla", en: "Almond", ru: "Миндальный" } },
-  { id: "pistacho", color: "#b9bf6a", label: { es: "Pistacho", ca: "Pistatxo", en: "Pistachio", ru: "Фисташковый" } },
-  { id: "coco", color: "#f4ead4", label: { es: "Coco", ca: "Coco", en: "Coconut", ru: "Кокосовый" } },
-  { id: "cremoso", color: "#ecd3a0", label: { es: "Cremoso", ca: "Cremós", en: "Creamy", ru: "Сливочный" } },
-  { id: "redvelvet", color: "#9e2b31", label: { es: "Red velvet", ca: "Red velvet", en: "Red velvet", ru: "Red velvet" } },
-  { id: "zanahoria", color: "#c98a4b", label: { es: "Zanahoria", ca: "Pastanaga", en: "Carrot", ru: "Морковный" } },
+  { id: "vainilla", color: "#f1dca6", label: { es: "Vainilla", ca: "Vainilla", en: "Vanilla", ru: "Ванильный", uk: "Ванільний" } },
+  { id: "chocolate", color: "#5b3626", label: { es: "Chocolate", ca: "Xocolata", en: "Chocolate", ru: "Шоколадный", uk: "Шоколадний" } },
+  { id: "almendra", color: "#e8cf9a", label: { es: "Almendra", ca: "Ametlla", en: "Almond", ru: "Миндальный", uk: "Мигдальний" } },
+  { id: "pistacho", color: "#b9bf6a", label: { es: "Pistacho", ca: "Pistatxo", en: "Pistachio", ru: "Фисташковый", uk: "Фісташковий" } },
+  { id: "coco", color: "#f4ead4", label: { es: "Coco", ca: "Coco", en: "Coconut", ru: "Кокосовый", uk: "Кокосовий" } },
+  { id: "cremoso", color: "#ecd3a0", label: { es: "Cremoso", ca: "Cremós", en: "Creamy", ru: "Сливочный", uk: "Вершковий" } },
+  { id: "redvelvet", color: "#9e2b31", label: { es: "Red velvet", ca: "Red velvet", en: "Red velvet", ru: "Red velvet", uk: "Red velvet" } },
+  { id: "zanahoria", color: "#c98a4b", label: { es: "Zanahoria", ca: "Pastanaga", en: "Carrot", ru: "Морковный", uk: "Морквяний" } },
 ];
 
 export const CREAMS: Opt[] = [
-  { id: "nata", color: "#fbf6ec", label: { es: "Crema de nata", ca: "Crema de nata", en: "Fresh cream", ru: "Крем на сливках" } },
-  { id: "nutella", color: "#7a4a2e", label: { es: "Crema de Nutella", ca: "Crema de Nutella", en: "Nutella cream", ru: "Крем с Nutella" } },
-  { id: "pistacho", color: "#c3cf6c", label: { es: "Crema natural de pistacho", ca: "Crema natural de pistatxo", en: "Natural pistachio cream", ru: "Натуральный фисташковый крем" } },
-  { id: "frambuesa", color: "#ee7a9a", label: { es: "Crema de frambuesa", ca: "Crema de gerds", en: "Raspberry cream", ru: "Малиновый крем" } },
-  { id: "arandano", color: "#a48ccd", label: { es: "Crema de arándano", ca: "Crema de nabiu", en: "Blueberry cream", ru: "Черничный крем" } },
-  { id: "yogur", color: "#fbf8f0", label: { es: "Crema de yogur", ca: "Crema de iogurt", en: "Yoghurt cream", ru: "Йогуртовый крем" } },
-  { id: "lima", color: "#e9efb8", label: { es: "Lima con chocolate blanco", ca: "Llima amb xocolata blanca", en: "Lime with white chocolate", ru: "Лайм с белым шоколадом" } },
+  { id: "nata", color: "#fbf6ec", label: { es: "Crema de nata", ca: "Crema de nata", en: "Fresh cream", ru: "Крем на сливках", uk: "Крем на вершках" } },
+  { id: "nutella", color: "#7a4a2e", label: { es: "Crema de Nutella", ca: "Crema de Nutella", en: "Nutella cream", ru: "Крем с Nutella", uk: "Крем з Nutella" } },
+  { id: "pistacho", color: "#c3cf6c", label: { es: "Crema natural de pistacho", ca: "Crema natural de pistatxo", en: "Natural pistachio cream", ru: "Натуральный фисташковый крем", uk: "Натуральний фісташковий крем" } },
+  { id: "frambuesa", color: "#ee7a9a", label: { es: "Crema de frambuesa", ca: "Crema de gerds", en: "Raspberry cream", ru: "Малиновый крем", uk: "Малиновий крем" } },
+  { id: "arandano", color: "#a48ccd", label: { es: "Crema de arándano", ca: "Crema de nabiu", en: "Blueberry cream", ru: "Черничный крем", uk: "Чорничний крем" } },
+  { id: "yogur", color: "#fbf8f0", label: { es: "Crema de yogur", ca: "Crema de iogurt", en: "Yoghurt cream", ru: "Йогуртовый крем", uk: "Йогуртовий крем" } },
+  { id: "lima", color: "#e9efb8", label: { es: "Lima con chocolate blanco", ca: "Llima amb xocolata blanca", en: "Lime with white chocolate", ru: "Лайм с белым шоколадом", uk: "Лайм із білим шоколадом" } },
 ];
 
 export const EXTRAS: Opt[] = [
-  { id: "trufa", color: "#3e2418", label: { es: "Trufa", ca: "Trufa", en: "Truffle", ru: "Трюфель" } },
-  { id: "crujiente", color: "#c79a5a", label: { es: "Capa crujiente", ca: "Capa cruixent", en: "Crunchy layer", ru: "Хрустящий слой" } },
-  { id: "crujiente-limon", color: "#e6c95c", label: { es: "Crujiente de limón", ca: "Cruixent de llimona", en: "Crunchy lemon layer", ru: "Хрустящий лимонный слой" } },
-  { id: "caramelo", color: "#b8732e", label: { es: "Caramelo casero", ca: "Caramel casolà", en: "Homemade caramel", ru: "Домашняя карамель" } },
-  { id: "praline", color: "#9a6a3e", label: { es: "Praliné de avellanas", ca: "Praliné d'avellanes", en: "Hazelnut praline", ru: "Ореховое пралине" } },
-  { id: "mousse-choco", color: "#6b4030", label: { es: "Mousse de chocolate", ca: "Mousse de xocolata", en: "Chocolate mousse", ru: "Шоколадный мусс" } },
-  { id: "mousse-avellana", color: "#b98d62", label: { es: "Mousse de avellanas", ca: "Mousse d'avellanes", en: "Hazelnut mousse", ru: "Мусс из фундука" } },
-  { id: "ch-frambuesa", color: "#f3a7b8", label: { es: "Cheesecake de frambuesa", ca: "Cheesecake de gerds", en: "Raspberry cheesecake", ru: "Малиновый чизкейк" } },
-  { id: "ch-fresa", color: "#f5b3b3", label: { es: "Cheesecake de fresa", ca: "Cheesecake de maduixa", en: "Strawberry cheesecake", ru: "Клубничный чизкейк" } },
-  { id: "ch-pina", color: "#f6e08a", label: { es: "Cheesecake de piña", ca: "Cheesecake de pinya", en: "Pineapple cheesecake", ru: "Ананасовый чизкейк" } },
-  { id: "ch-lavanda", color: "#cdbfe3", label: { es: "Cheesecake de lavanda", ca: "Cheesecake de lavanda", en: "Lavender cheesecake", ru: "Лавандовый чизкейк" } },
-  { id: "m-frambuesa", color: "#b8213f", label: { es: "Mermelada de frambuesa", ca: "Melmelada de gerds", en: "Raspberry jam", ru: "Малиновый джем" } },
-  { id: "m-fresa", color: "#c92b3a", label: { es: "Mermelada de fresa", ca: "Melmelada de maduixa", en: "Strawberry jam", ru: "Клубничный джем" } },
-  { id: "m-arandano", color: "#4b2e6b", label: { es: "Mermelada de arándano", ca: "Melmelada de nabiu", en: "Blueberry jam", ru: "Черничный джем" } },
-  { id: "m-frutas", color: "#e0703a", label: { es: "Mermelada de frutas", ca: "Melmelada de fruites", en: "Fruit jam", ru: "Фруктовый джем" } },
+  { id: "trufa", color: "#3e2418", label: { es: "Trufa", ca: "Trufa", en: "Truffle", ru: "Трюфель", uk: "Трюфель" } },
+  { id: "crujiente", color: "#c79a5a", label: { es: "Capa crujiente", ca: "Capa cruixent", en: "Crunchy layer", ru: "Хрустящий слой", uk: "Хрусткий шар" } },
+  { id: "crujiente-limon", color: "#e6c95c", label: { es: "Crujiente de limón", ca: "Cruixent de llimona", en: "Crunchy lemon layer", ru: "Хрустящий лимонный слой", uk: "Хрусткий лимонний шар" } },
+  { id: "caramelo", color: "#b8732e", label: { es: "Caramelo casero", ca: "Caramel casolà", en: "Homemade caramel", ru: "Домашняя карамель", uk: "Домашня карамель" } },
+  { id: "praline", color: "#9a6a3e", label: { es: "Praliné de avellanas", ca: "Praliné d'avellanes", en: "Hazelnut praline", ru: "Ореховое пралине", uk: "Горіхове праліне" } },
+  { id: "mousse-choco", color: "#6b4030", label: { es: "Mousse de chocolate", ca: "Mousse de xocolata", en: "Chocolate mousse", ru: "Шоколадный мусс", uk: "Шоколадний мус" } },
+  { id: "mousse-avellana", color: "#b98d62", label: { es: "Mousse de avellanas", ca: "Mousse d'avellanes", en: "Hazelnut mousse", ru: "Мусс из фундука", uk: "Мус із фундука" } },
+  { id: "ch-frambuesa", color: "#f3a7b8", label: { es: "Cheesecake de frambuesa", ca: "Cheesecake de gerds", en: "Raspberry cheesecake", ru: "Малиновый чизкейк", uk: "Малиновий чизкейк" } },
+  { id: "ch-fresa", color: "#f5b3b3", label: { es: "Cheesecake de fresa", ca: "Cheesecake de maduixa", en: "Strawberry cheesecake", ru: "Клубничный чизкейк", uk: "Полуничний чизкейк" } },
+  { id: "ch-pina", color: "#f6e08a", label: { es: "Cheesecake de piña", ca: "Cheesecake de pinya", en: "Pineapple cheesecake", ru: "Ананасовый чизкейк", uk: "Ананасовий чизкейк" } },
+  { id: "ch-lavanda", color: "#cdbfe3", label: { es: "Cheesecake de lavanda", ca: "Cheesecake de lavanda", en: "Lavender cheesecake", ru: "Лавандовый чизкейк", uk: "Лавандовий чизкейк" } },
+  { id: "m-frambuesa", color: "#b8213f", label: { es: "Mermelada de frambuesa", ca: "Melmelada de gerds", en: "Raspberry jam", ru: "Малиновый джем", uk: "Малиновий джем" } },
+  { id: "m-fresa", color: "#c92b3a", label: { es: "Mermelada de fresa", ca: "Melmelada de maduixa", en: "Strawberry jam", ru: "Клубничный джем", uk: "Полуничний джем" } },
+  { id: "m-arandano", color: "#4b2e6b", label: { es: "Mermelada de arándano", ca: "Melmelada de nabiu", en: "Blueberry jam", ru: "Черничный джем", uk: "Чорничний джем" } },
+  { id: "m-frutas", color: "#e0703a", label: { es: "Mermelada de frutas", ca: "Melmelada de fruites", en: "Fruit jam", ru: "Фруктовый джем", uk: "Фруктовий джем" } },
 ];
 export const MAX_EXTRAS = 3;
 
 /** Coating colours seen on PoTiPa cakes, plus a free picker in the UI. */
 export const COLOURS: Opt[] = [
-  { id: "blanco", color: "#f8f4ee", label: { es: "Blanco", ca: "Blanc", en: "White", ru: "Белый" } },
-  { id: "rosa", color: "#ea4f8f", label: { es: "Rosa fucsia", ca: "Rosa fúcsia", en: "Fuchsia pink", ru: "Фуксия" } },
-  { id: "salmon", color: "#e98f8c", label: { es: "Rosa salmón", ca: "Rosa salmó", en: "Salmon pink", ru: "Лососевый" } },
-  { id: "pistacho", color: "#b6c733", label: { es: "Verde pistacho", ca: "Verd pistatxo", en: "Pistachio green", ru: "Фисташковый" } },
-  { id: "lila", color: "#9b87c9", label: { es: "Lila", ca: "Lila", en: "Lilac", ru: "Сиреневый" } },
-  { id: "amarillo", color: "#f2d43a", label: { es: "Amarillo", ca: "Groc", en: "Yellow", ru: "Жёлтый" } },
-  { id: "azul", color: "#8fb7de", label: { es: "Azul", ca: "Blau", en: "Blue", ru: "Голубой" } },
-  { id: "chocolate", color: "#5a3424", label: { es: "Chocolate", ca: "Xocolata", en: "Chocolate", ru: "Шоколадный" } },
+  { id: "blanco", color: "#f8f4ee", label: { es: "Blanco", ca: "Blanc", en: "White", ru: "Белый", uk: "Білий" } },
+  { id: "rosa", color: "#ea4f8f", label: { es: "Rosa fucsia", ca: "Rosa fúcsia", en: "Fuchsia pink", ru: "Фуксия", uk: "Фуксія" } },
+  { id: "salmon", color: "#e98f8c", label: { es: "Rosa salmón", ca: "Rosa salmó", en: "Salmon pink", ru: "Лососевый", uk: "Лососевий" } },
+  { id: "pistacho", color: "#b6c733", label: { es: "Verde pistacho", ca: "Verd pistatxo", en: "Pistachio green", ru: "Фисташковый", uk: "Фісташковий" } },
+  { id: "lila", color: "#9b87c9", label: { es: "Lila", ca: "Lila", en: "Lilac", ru: "Сиреневый", uk: "Бузковий" } },
+  { id: "amarillo", color: "#f2d43a", label: { es: "Amarillo", ca: "Groc", en: "Yellow", ru: "Жёлтый", uk: "Жовтий" } },
+  { id: "azul", color: "#8fb7de", label: { es: "Azul", ca: "Blau", en: "Blue", ru: "Голубой", uk: "Блакитний" } },
+  { id: "chocolate", color: "#5a3424", label: { es: "Chocolate", ca: "Xocolata", en: "Chocolate", ru: "Шоколадный", uk: "Шоколадний" } },
 ];
 
 export const FINISHES: Opt[] = [
-  { id: "liso", label: { es: "Lisa", ca: "Llisa", en: "Smooth", ru: "Гладкое" } },
-  { id: "espatula", label: { es: "Texturizada con espátula", ca: "Texturada amb espàtula", en: "Spatula texture", ru: "Фактура шпателем" } },
-  { id: "coco", label: { es: "Coco rallado", ca: "Coco ratllat", en: "Grated coconut", ru: "Кокосовая стружка" } },
-  { id: "merengue", label: { es: "Merengue flameado", ca: "Merenga flamejada", en: "Torched meringue", ru: "Обжаренное безе" } },
+  { id: "liso", label: { es: "Lisa", ca: "Llisa", en: "Smooth", ru: "Гладкое", uk: "Гладке" } },
+  { id: "espatula", label: { es: "Texturizada con espátula", ca: "Texturada amb espàtula", en: "Spatula texture", ru: "Фактура шпателем", uk: "Фактура шпателем" } },
+  { id: "coco", label: { es: "Coco rallado", ca: "Coco ratllat", en: "Grated coconut", ru: "Кокосовая стружка", uk: "Кокосова стружка" } },
+  { id: "merengue", label: { es: "Merengue flameado", ca: "Merenga flamejada", en: "Torched meringue", ru: "Обжаренное безе", uk: "Обсмажене безе" } },
 ];
 
 export const DRIPS: Opt[] = [
-  { id: "none", label: { es: "Sin chorreado", ca: "Sense degoteig", en: "No drip", ru: "Без подтёков" } },
-  { id: "rosa", color: "#f07aa8", label: { es: "Rosa", ca: "Rosa", en: "Pink", ru: "Розовые" } },
-  { id: "blanco", color: "#fbf7f0", label: { es: "Chocolate blanco", ca: "Xocolata blanca", en: "White chocolate", ru: "Белый шоколад" } },
-  { id: "chocolate", color: "#4a2a1c", label: { es: "Chocolate", ca: "Xocolata", en: "Chocolate", ru: "Шоколад" } },
-  { id: "caramelo", color: "#c27c34", label: { es: "Caramelo", ca: "Caramel", en: "Caramel", ru: "Карамель" } },
-  { id: "dorado", color: "#d4a93c", label: { es: "Dorado", ca: "Daurat", en: "Gold", ru: "Золотые" } },
+  { id: "none", label: { es: "Sin chorreado", ca: "Sense degoteig", en: "No drip", ru: "Без подтёков", uk: "Без патьоків" } },
+  { id: "rosa", color: "#f07aa8", label: { es: "Rosa", ca: "Rosa", en: "Pink", ru: "Розовые", uk: "Рожеві" } },
+  { id: "blanco", color: "#fbf7f0", label: { es: "Chocolate blanco", ca: "Xocolata blanca", en: "White chocolate", ru: "Белый шоколад", uk: "Білий шоколад" } },
+  { id: "chocolate", color: "#4a2a1c", label: { es: "Chocolate", ca: "Xocolata", en: "Chocolate", ru: "Шоколад", uk: "Шоколад" } },
+  { id: "caramelo", color: "#c27c34", label: { es: "Caramelo", ca: "Caramel", en: "Caramel", ru: "Карамель", uk: "Карамель" } },
+  { id: "dorado", color: "#d4a93c", label: { es: "Dorado", ca: "Daurat", en: "Gold", ru: "Золотые", uk: "Золоті" } },
 ];
 
 export const BORDERS: Opt[] = [
-  { id: "none", label: { es: "Sin borde", ca: "Sense vora", en: "No border", ru: "Без бордюра" } },
-  { id: "rosetas", label: { es: "Rosetas de crema", ca: "Rosetes de crema", en: "Cream rosettes", ru: "Кремовые розетки" } },
-  { id: "volantes", label: { es: "Volantes", ca: "Volants", en: "Ruffles", ru: "Рюши" } },
-  { id: "conchas", label: { es: "Borde de conchas", ca: "Vora de petxines", en: "Shell border", ru: "Ракушки из крема" } },
+  { id: "none", label: { es: "Sin borde", ca: "Sense vora", en: "No border", ru: "Без бордюра", uk: "Без бордюру" } },
+  { id: "rosetas", label: { es: "Rosetas de crema", ca: "Rosetes de crema", en: "Cream rosettes", ru: "Кремовые розетки", uk: "Кремові розетки" } },
+  { id: "volantes", label: { es: "Volantes", ca: "Volants", en: "Ruffles", ru: "Рюши", uk: "Рюші" } },
+  { id: "conchas", label: { es: "Borde de conchas", ca: "Vora de petxines", en: "Shell border", ru: "Ракушки из крема", uk: "Мушлі з крему" } },
 ];
 
 export const TOPPINGS: Opt[] = [
-  { id: "fresas", label: { es: "Fresas", ca: "Maduixes", en: "Strawberries", ru: "Клубника" } },
-  { id: "frambuesas", label: { es: "Frambuesas", ca: "Gerds", en: "Raspberries", ru: "Малина" } },
-  { id: "arandanos", label: { es: "Arándanos", ca: "Nabius", en: "Blueberries", ru: "Черника" } },
-  { id: "moras", label: { es: "Moras de gominola", ca: "Mores de goma", en: "Jelly berries", ru: "Мармеладные ягоды" } },
-  { id: "bombones", label: { es: "Bombones dorados", ca: "Bombons daurats", en: "Gold chocolates", ru: "Золотые конфеты" } },
-  { id: "bolas-coco", label: { es: "Bolitas de coco", ca: "Boletes de coco", en: "Coconut truffles", ru: "Кокосовые шарики" } },
+  { id: "fresas", label: { es: "Fresas", ca: "Maduixes", en: "Strawberries", ru: "Клубника", uk: "Полуниця" } },
+  { id: "frambuesas", label: { es: "Frambuesas", ca: "Gerds", en: "Raspberries", ru: "Малина", uk: "Малина" } },
+  { id: "arandanos", label: { es: "Arándanos", ca: "Nabius", en: "Blueberries", ru: "Черника", uk: "Чорниця" } },
+  { id: "moras", label: { es: "Moras de gominola", ca: "Mores de goma", en: "Jelly berries", ru: "Мармеладные ягоды", uk: "Мармеладні ягоди" } },
+  { id: "bombones", label: { es: "Bombones dorados", ca: "Bombons daurats", en: "Gold chocolates", ru: "Золотые конфеты", uk: "Золоті цукерки" } },
+  { id: "bolas-coco", label: { es: "Bolitas de coco", ca: "Boletes de coco", en: "Coconut truffles", ru: "Кокосовые шарики", uk: "Кокосові кульки" } },
 ];
 
 export const EXTRAS_DECOR: Opt[] = [
-  { id: "corazones", label: { es: "Corazones grabados", ca: "Cors gravats", en: "Embossed hearts", ru: "Сердечки на боку" } },
-  { id: "lazos", label: { es: "Lazos", ca: "Llaços", en: "Ribbon bows", ru: "Банты" } },
-  { id: "flores", label: { es: "Flores", ca: "Flors", en: "Flowers", ru: "Цветы" } },
-  { id: "encaje", label: { es: "Encaje", ca: "Puntes", en: "Lace", ru: "Кружево" } },
-  { id: "foto", label: { es: "Foto comestible", ca: "Foto comestible", en: "Edible photo print", ru: "Съедобное фото" } },
-  { id: "topper", label: { es: "Topper con nombre", ca: "Topper amb nom", en: "Name topper", ru: "Топпер с именем" } },
-  { id: "velas", label: { es: "Velas", ca: "Espelmes", en: "Candles", ru: "Свечи" } },
+  { id: "corazones", label: { es: "Corazones grabados", ca: "Cors gravats", en: "Embossed hearts", ru: "Сердечки на боку", uk: "Сердечка збоку" } },
+  { id: "lazos", label: { es: "Lazos", ca: "Llaços", en: "Ribbon bows", ru: "Банты", uk: "Банти" } },
+  { id: "flores", label: { es: "Flores", ca: "Flors", en: "Flowers", ru: "Цветы", uk: "Квіти" } },
+  { id: "encaje", label: { es: "Encaje", ca: "Puntes", en: "Lace", ru: "Кружево", uk: "Мереживо" } },
+  { id: "foto", label: { es: "Foto comestible", ca: "Foto comestible", en: "Edible photo print", ru: "Съедобное фото", uk: "Їстівне фото" } },
+  { id: "topper", label: { es: "Topper con nombre", ca: "Topper amb nom", en: "Name topper", ru: "Топпер с именем", uk: "Топер з ім'ям" } },
+  { id: "velas", label: { es: "Velas", ca: "Espelmes", en: "Candles", ru: "Свечи", uk: "Свічки" } },
 ];
 
 export interface Design {
@@ -229,5 +229,21 @@ export const BUILDER_T: Record<Locale, Record<string, string>> = {
     send: "Отправить мой дизайн", sending: "Отправляем…", ok_t: "Дизайн получен!", ok_d: "Мы перезвоним или напишем в WhatsApp, чтобы уточнить детали и цену.",
     err: "Не получилось отправить. Попробуйте ещё раз или напишите нам в WhatsApp.", next: "Дальше", back: "Назад", again: "Собрать ещё один",
     cta_home: "Соберите свой торт", cta_home_sub: "Выберите вкус, цвет и декор и пришлите нам свою идею.",
+  },
+  uk: {
+    g_layers: "Шари", g_mousse: "Муси", g_cheese: "Чизкейки", g_jam: "Джеми", limit_note: "Не більше 3. Приберіть один варіант, щоб обрати інший.", summary: "Ваш торт", edit: "Змінити", wa_send: "Надіслати у WhatsApp", or_web: "Або надішліть звідси, і ми зв'яжемося з вами", wedding_link: "Це на весілля? Дізнайтеся ціну", wa_intro: "Вітаю, я зібрав(ла) торт на вашому сайті:", 
+    photos_wa: "Надішліть фото-приклади у WhatsApp.", photos_wa_cta: "Надіслати фото у WhatsApp", photos_wa_msg: "Вітаю, я зібрав(ла) торт на сайті. Надсилаю фото-приклади:", title: "Зберіть свій торт", sub: "Оберіть розмір, смак і декор. Ми зателефонуємо, щоб уточнити деталі й ціну.",
+    s_size: "Розмір", s_sponge: "Бісквіт", s_cream: "Крем", s_extras: "Прошарки", s_extras_hint: "До 3",
+    s_colour: "Колір", s_finish: "Оздоблення", s_drip: "Патьоки (дрип)", s_border_top: "Верхній бордюр", s_border_bottom: "Нижній бордюр",
+    s_toppings: "Прикраса зверху", s_toppings_hint: "До 3", s_decor: "Деталі", s_text: "Напис на торті", s_text_ph: "Наприклад: З днем народження, Алекса",
+    s_topper: "Ім'я на топері", s_topper_ph: "Наприклад: Люся 30",
+    st_size: "Розмір", st_inside: "Начинка", st_outside: "Покриття", st_decor: "Декор", st_send: "Надіслати",
+    v_out: "Ззовні", v_in: "У розрізі", custom: "Свій колір",
+    from: "Від", price_note: "Орієнтовна ціна. Точну вартість назвемо, коли подивимося дизайн.", price_quote: "Ціна за дизайном",
+    photos: "Фото-приклади", photos_hint: "Завантажте до 4 фото тортів, які вам подобаються.", photos_add: "Додати фото", photos_up: "Завантажуємо…", photos_err: "Не вдалося завантажити фото.",
+    date: "Дата, коли заберете", name: "Ваше ім'я", phone: "Телефон або WhatsApp", msg: "Що ще нам важливо знати", msg_ph: "Алергії, кольори, ідея…",
+    send: "Надіслати мій дизайн", sending: "Надсилаємо…", ok_t: "Дизайн отримано!", ok_d: "Ми зателефонуємо або напишемо у WhatsApp, щоб уточнити деталі й ціну.",
+    err: "Не вдалося надіслати. Спробуйте ще раз або напишіть нам у WhatsApp.", next: "Далі", back: "Назад", again: "Зібрати ще один",
+    cta_home: "Зберіть свій торт", cta_home_sub: "Оберіть смак, колір і декор і надішліть нам свою ідею.",
   },
 };

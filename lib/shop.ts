@@ -1,6 +1,6 @@
 export const SHOP = {
   name: "PoTiPa",
-  tagline: { es: "Pastelería & Dolcería", ca: "Pastisseria & Dolceria", en: "Bakery & Dolceria", ru: "Кондитерская и десерты" },
+  tagline: { es: "Pastelería & Dolcería", ca: "Pastisseria & Dolceria", en: "Bakery & Dolceria", ru: "Кондитерская и десерты", uk: "Кондитерська та десерти" },
   address: "Rambla de Joaquim Ruyra, 3, 17300 Blanes (Girona)",
   phone: "+34 664 33 79 99", // confirmed by the cafe
   whatsapp: "34664337999", // confirmed

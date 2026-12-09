@@ -98,6 +98,7 @@ export function waGreeting(locale: Locale, name: string, n: number): string {
     case "ca": return `Hola ${name}, som PoTiPa. Sobre la teva comanda #${n}: `;
     case "en": return `Hi ${name}, this is PoTiPa. About your order #${n}: `;
     case "ru": return `Здравствуйте, ${name}! Это PoTiPa. По вашему заказу №${n}: `;
+    case "uk": return `Вітаю, ${name}! Це PoTiPa. Щодо вашого замовлення №${n}: `;
     default: return `Hola ${name}, somos PoTiPa. Sobre tu pedido #${n}: `;
   }
 }

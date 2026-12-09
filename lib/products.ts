@@ -213,7 +213,7 @@ const RAW: RawProduct[] = [
 
 export const PRODUCTS: Product[] = RAW.map((r) => {
   const x = TX[r.id];
-  const full = (es: L2, tx?: { en: string; ru: string } | null): L => ({ ...es, en: tx?.en ?? es.es, ru: tx?.ru ?? es.es });
+  const full = (es: L2, tx?: { en: string; ru: string; uk: string } | null): L => ({ ...es, en: tx?.en ?? es.es, ru: tx?.ru ?? es.es, uk: tx?.uk ?? es.es });
   return {
     ...r,
     name: full(r.name, x?.name),
@@ -226,4 +226,4 @@ export const PRODUCTS: Product[] = RAW.map((r) => {
 
 export const productById = (id: string) => PRODUCTS.find((p) => p.id === id);
 export const eur = (cents: number, locale: Locale = "es") =>
-  new Intl.NumberFormat(LOCALE_TAG[locale] ?? "es-ES", { style: "currency", currency: "EUR", minimumFractionDigits: cents % 100 ? 2 : 0 }).format(cents / 100);
+  new Intl.NumberFormat(LOCALE_TAG[locale] ?? "es-ES", { style: "currency", currency: "EUR", currencyDisplay: "narrowSymbol", minimumFractionDigits: cents % 100 ? 2 : 0 }).format(cents / 100);

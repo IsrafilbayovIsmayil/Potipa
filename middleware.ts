@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const SUPPORTED: Record<string, string> = { es: "es", ca: "ca", en: "en", ru: "ru", uk: "ru" }; // Ukrainian speakers get Russian (closest we offer)
+const SUPPORTED: Record<string, string> = { es: "es", ca: "ca", en: "en", ru: "ru", uk: "uk" };
 
 export function middleware(req: NextRequest) {
   if (req.nextUrl.pathname === "/") {
